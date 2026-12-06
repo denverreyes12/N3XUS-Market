@@ -76,12 +76,12 @@ $members = q('SELECT * FROM team_members ORDER BY sort_order, id')->fetchAll();
 
 admin_start('Team', 'team.php', '<a href="' . e(url('about.php#team')) . '" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">' . icon('external', 'w-4 h-4') . ' View About page</a>');
 ?>
-<div class="grid gap-6 xl:grid-cols-[1fr_380px] xl:items-start">
+<div class="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px] xl:items-start">
     <div>
         <?php if (!$members): ?>
             <div class="empty-state"><?= icon('users', 'w-8 h-8 text-ink-faint') ?><h2>No team members</h2><p>Add the group members with the form.</p></div>
         <?php else: ?>
-            <ul class="grid gap-3 sm:grid-cols-2">
+            <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <?php foreach ($members as $m): $photoUrl = team_photo_url($m['photo']); ?>
                     <li class="panel flex gap-4 p-4<?= $editId === (int)$m['id'] ? ' border-y2k-light' : '' ?>">
                         <?php if ($photoUrl): ?>

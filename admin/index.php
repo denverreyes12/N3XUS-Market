@@ -33,7 +33,7 @@ admin_start('Dashboard', 'index.php');
 ?>
 <p class="text-sm text-ink-dim">Good to see you, <?= e($admin['first_name']) ?>. Here's how the store is doing.</p>
 
-<section class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key numbers">
+<section class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key numbers">
     <div class="stat-card">
         <p class="flex items-center gap-2 text-sm text-ink-dim"><?= icon('chart', 'w-4 h-4') ?> Revenue (all time)</p>
         <p class="stat-value"><?= e(money($totals['revenue'])) ?></p>
@@ -85,7 +85,7 @@ admin_start('Dashboard', 'index.php');
     <script type="application/json" id="initial-stats"><?= json_encode($stats, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 </section>
 
-<div class="mt-6 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+<div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
     <section class="panel panel-pad" aria-labelledby="pending-title">
         <div class="flex items-center justify-between gap-3">
             <h2 id="pending-title" class="font-semibold text-white">Payments to verify</h2>

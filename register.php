@@ -79,7 +79,7 @@ require __DIR__ . '/includes/header.php';
                 <div class="alert alert-error" role="alert"><?= icon('alert', 'w-5 h-5 shrink-0') ?><span>Please fix the <?= count($errors) === 1 ? 'field' : count($errors) . ' fields' ?> marked below.</span></div>
             <?php endif; ?>
 
-            <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div class="field">
                     <label class="label" for="first_name">First name</label>
                     <input class="input" id="first_name" name="first_name" value="<?= old($old, 'first_name') ?>" autocomplete="given-name" required maxlength="50"<?= field_aria($errors, 'first_name') ?>>
@@ -99,7 +99,7 @@ require __DIR__ . '/includes/header.php';
                 <p class="help" id="email-live" aria-live="polite"></p>
             </div>
 
-            <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div class="field">
                     <label class="label" for="password">Password</label>
                     <div class="input-group">
@@ -117,7 +117,7 @@ require __DIR__ . '/includes/header.php';
                     <?= field_error($errors, 'password_confirm') ?>
                 </div>
             </div>
-            <ul class="grid gap-1.5 text-[0.8125rem] sm:grid-cols-2" data-password-rules="password" data-confirm="password_confirm" aria-label="Password requirements">
+            <ul class="grid grid-cols-1 gap-1.5 text-[0.8125rem] sm:grid-cols-2" data-password-rules="password" data-confirm="password_confirm" aria-label="Password requirements">
                 <li data-rule="len" class="text-ink-faint">✓ At least 8 characters</li>
                 <li data-rule="upper" class="text-ink-faint">✓ One uppercase letter</li>
                 <li data-rule="lower" class="text-ink-faint">✓ One lowercase letter</li>

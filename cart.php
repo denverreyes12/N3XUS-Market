@@ -23,7 +23,7 @@ require __DIR__ . '/includes/header.php';
             <a href="<?= e(url('products.php')) ?>" class="btn btn-primary mt-2">Browse products</a>
         </div>
     <?php else: ?>
-        <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
+        <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
             <section aria-label="Items in your cart">
                 <ul class="space-y-3">
                     <?php foreach ($cart['items'] as $p): ?>

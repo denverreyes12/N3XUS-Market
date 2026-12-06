@@ -14,7 +14,7 @@ require __DIR__ . '/includes/header.php';
         <h1 class="display text-4xl text-white sm:text-5xl">License</h1>
         <p class="mt-3 text-ink-dim">One simple license for every pack. Last updated <?= e(date('F Y')) ?>.</p>
 
-        <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <section class="panel panel-pad" aria-labelledby="can-title">
                 <h2 id="can-title" class="flex items-center gap-2 font-semibold text-success"><?= icon('check-circle', 'w-5 h-5') ?> You can</h2>
                 <ul class="mt-3 space-y-2 text-sm text-ink-dim">

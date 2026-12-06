@@ -7,7 +7,7 @@
 $year = date('Y');
 ?>
 <footer class="relative z-10 mt-24 border-t border-white/10 bg-void/90">
-    <div class="container-site grid gap-10 py-14 md:grid-cols-12">
+    <div class="container-site grid grid-cols-1 gap-10 py-14 md:grid-cols-12">
         <div class="md:col-span-5">
             <p class="display text-3xl text-white"><?= e(APP_SHORT_NAME) ?></p>
             <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-dim">
@@ -76,7 +76,7 @@ $year = date('Y');
 
 <!-- Product quick view (filled from api/product.php) -->
 <dialog id="quick-view" class="modal" aria-labelledby="qv-title">
-    <div class="relative grid max-h-[calc(100dvh-2rem)] overflow-y-auto md:grid-cols-2">
+    <div class="relative grid grid-cols-1 max-h-[calc(100dvh-2rem)] overflow-y-auto md:grid-cols-2">
         <button type="button" class="dialog-close absolute right-3 top-3 z-10 bg-void/70" data-dialog-close aria-label="Close preview"><?= icon('x', 'w-5 h-5') ?></button>
         <div class="flex items-center bg-deep">
             <img data-qv-image src="" alt="" class="aspect-[4/3] w-full object-cover" width="800" height="600">

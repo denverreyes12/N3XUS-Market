@@ -9,6 +9,8 @@
  * Design tokens below are documented in DESIGN.md.
  */
 module.exports = {
+  // Hover styles only on devices that can hover (no sticky hover after a tap on phones)
+  future: { hoverOnlyWhenSupported: true },
   content: ['./*.php', './includes/**/*.php', './admin/**/*.php', './assets/js/**/*.js'],
   // Classes built from database values (category slugs) must be listed so they are kept.
   safelist: ['graphics', 'presets', 'templates', 'video', 'audio', 'mockups'].flatMap((c) => [`text-cat-${c}`, `bg-cat-${c}`, `border-cat-${c}`]),

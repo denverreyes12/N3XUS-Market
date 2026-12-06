@@ -87,7 +87,7 @@ admin_start($user['first_name'] . ' ' . $user['last_name'], 'users.php');
     </section>
 <?php endif; ?>
 
-<div class="mt-4 grid gap-6 xl:grid-cols-[1fr_340px] xl:items-start">
+<div class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_340px] xl:items-start">
     <div class="space-y-6">
         <section class="panel panel-pad">
             <div class="flex flex-wrap items-center gap-4">
@@ -98,7 +98,7 @@ admin_start($user['first_name'] . ' ' . $user['last_name'], 'users.php');
                 </div>
                 <div class="flex gap-2"><?= status_badge($user['role']) ?><?= status_badge($user['status']) ?></div>
             </div>
-            <dl class="mt-5 grid gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-4">
+            <dl class="mt-5 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-4">
                 <div><dt class="text-ink-faint">Joined</dt><dd class="mt-0.5 text-white"><?= e(format_date($user['created_at'])) ?></dd></div>
                 <div><dt class="text-ink-faint">Last login</dt><dd class="mt-0.5 text-white"><?= e(format_date($user['last_login_at'], true)) ?></dd></div>
                 <div><dt class="text-ink-faint">Spent</dt><dd class="mt-0.5 text-white"><?= e(money($spent)) ?></dd></div>

@@ -138,7 +138,7 @@ require __DIR__ . '/includes/header.php';
         </dl>
     </header>
 
-    <div class="mt-8 grid gap-6 lg:grid-cols-[240px_1fr] lg:items-start">
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[240px_1fr] lg:items-start">
         <?php require __DIR__ . '/includes/partials/account-nav.php'; ?>
 
         <section aria-labelledby="tab-heading">
@@ -148,7 +148,7 @@ require __DIR__ . '/includes/header.php';
                 <form method="post" action="<?= e(url('account.php')) ?>" class="panel panel-pad max-w-2xl space-y-5" novalidate>
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="profile">
-                    <div class="grid gap-5 sm:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div class="field">
                             <label class="label" for="first_name">First name</label>
                             <input class="input" id="first_name" name="first_name" value="<?= old($old, 'first_name') ?>" autocomplete="given-name" required maxlength="50"<?= field_aria($errors, 'first_name') ?>>
@@ -238,7 +238,7 @@ require __DIR__ . '/includes/header.php';
                             <input class="input" type="password" id="current_password" name="current_password" autocomplete="current-password" required maxlength="200"<?= field_aria($errors, 'current_password') ?>>
                             <?= field_error($errors, 'current_password') ?>
                         </div>
-                        <div class="grid gap-5 sm:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                             <div class="field">
                                 <label class="label" for="password">New password</label>
                                 <div class="input-group">
@@ -253,7 +253,7 @@ require __DIR__ . '/includes/header.php';
                                 <?= field_error($errors, 'password_confirm') ?>
                             </div>
                         </div>
-                        <ul class="grid gap-1.5 text-[0.8125rem] sm:grid-cols-2" data-password-rules="password" data-confirm="password_confirm" aria-label="Password requirements">
+                        <ul class="grid grid-cols-1 gap-1.5 text-[0.8125rem] sm:grid-cols-2" data-password-rules="password" data-confirm="password_confirm" aria-label="Password requirements">
                             <li data-rule="len" class="text-ink-faint">✓ At least 8 characters</li>
                             <li data-rule="upper" class="text-ink-faint">✓ One uppercase letter</li>
                             <li data-rule="lower" class="text-ink-faint">✓ One lowercase letter</li>
@@ -284,7 +284,7 @@ require __DIR__ . '/includes/header.php';
                             </select>
                             <?= field_error($errors, 'security_question') ?>
                         </div>
-                        <div class="grid gap-5 sm:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                             <div class="field">
                                 <label class="label" for="security_answer">New answer</label>
                                 <input class="input" id="security_answer" name="security_answer" required maxlength="60" autocomplete="off"<?= field_aria($errors, 'security_answer') ?>>

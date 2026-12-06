@@ -29,7 +29,7 @@ return [
             'Lightroom presets for a moody, cinematic, deep-blue night look.',
             'Professional Lightroom presets that give your photos a moody, cinematic, deep-blue atmosphere. Built for night photography, city lights and neon signage. Each preset protects skin tones while pushing shadows into rich navy.',
             ['12 presets (.XMP desktop)', '12 presets (.DNG mobile)', 'Install guide for desktop + mobile', 'Before/after sample RAW file'],
-            'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 'assets/products/midnight-blue-presets.jpg', 538, 150],
+            'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 'assets/products/midnight-blue-presets-1200.jpg', 538, 150],
         ['N3-003', 'graphics', 'Cyber Social Pack', 149, 0,
             'Complete social media kit with futuristic cyber layouts — 15 feed posts and 15 stories.',
             'A complete social media kit featuring futuristic cyber layouts. It includes 15 feed posts and 15 story templates that share one visual system, so your grid looks consistent. Swap colours from a single adjustment layer.',

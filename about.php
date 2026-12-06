@@ -45,7 +45,7 @@ require __DIR__ . '/includes/header.php';
         </dl>
     </section>
 
-    <section class="container-site mt-20 grid gap-4 lg:grid-cols-3" aria-label="Why we built it">
+    <section class="container-site mt-20 grid grid-cols-1 gap-4 lg:grid-cols-3" aria-label="Why we built it">
         <article class="panel panel-pad reveal">
             <h2 class="flex items-center gap-2 text-lg font-semibold text-white"><?= icon('alert', 'w-5 h-5 text-y2k-magenta') ?> The problem</h2>
             <p class="mt-3 text-sm leading-relaxed text-ink-dim">Good creative assets are usually priced for agencies, sold in dollars and spread across many sites. Students making org pubmats, school films or their first client work often end up with low-quality freebies or pirated files.</p>
@@ -67,11 +67,10 @@ require __DIR__ . '/includes/header.php';
 
     <section class="container-site mt-20" aria-labelledby="pillars-title">
         <h2 id="pillars-title" class="display text-3xl text-white sm:text-4xl">What we do</h2>
-        <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             <?php foreach ($pillars as [$ico, $title, $text]): ?>
                 <article class="panel panel-pad reveal">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-y2k-blue/15 text-y2k-light"><?= icon($ico, 'w-5 h-5') ?></span>
-                    <h3 class="mt-4 font-tech text-xl tracking-[0.08em] text-white"><?= e(strtoupper($title)) ?></h3>
+                    <h3 class="flex items-center gap-3 font-tech text-xl tracking-[0.08em] text-white"><?= icon($ico, 'w-5 h-5 text-y2k-light') ?><?= e(strtoupper($title)) ?></h3>
                     <p class="mt-2 text-sm leading-relaxed text-ink-dim"><?= e($text) ?></p>
                 </article>
             <?php endforeach; ?>
@@ -88,14 +87,14 @@ require __DIR__ . '/includes/header.php';
         <?php if (!$team): ?>
             <p class="mt-8 text-ink-dim">Team details are coming soon.</p>
         <?php else: ?>
-            <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <?php foreach ($team as $m): $photo = team_photo_url($m['photo']); ?>
                     <li class="panel group overflow-hidden reveal">
                         <div class="relative aspect-square overflow-hidden bg-deep">
                             <?php if ($photo): ?>
                                 <img src="<?= e($photo) ?>" alt="Photo of <?= e($m['name']) ?>" width="600" height="600" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
                             <?php else: ?>
-                                <div class="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(91,140,255,0.28),transparent_60%),radial-gradient(circle_at_80%_90%,rgba(255,94,168,0.18),transparent_55%)]" role="img" aria-label="<?= e($m['name']) ?> (photo coming soon)">
+                                <div class="flex h-full w-full items-center justify-center bg-panel-2" role="img" aria-label="<?= e($m['name']) ?> (photo coming soon)">
                                     <span class="font-tech text-6xl tracking-[0.08em] text-white/85" aria-hidden="true"><?= e(initials($m['name'])) ?></span>
                                 </div>
                             <?php endif; ?>

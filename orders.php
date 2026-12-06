@@ -53,7 +53,7 @@ require __DIR__ . '/includes/header.php';
         <h1 class="display mt-1 text-4xl text-white"><?= $order ? 'Order details' : 'Orders &amp; downloads' ?></h1>
     </header>
 
-    <div class="mt-8 grid gap-6 lg:grid-cols-[240px_1fr] lg:items-start">
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[240px_1fr] lg:items-start">
         <?php require __DIR__ . '/includes/partials/account-nav.php'; ?>
 
         <section aria-label="<?= $order ? 'Order details' : 'Your orders' ?>">
@@ -97,7 +97,7 @@ require __DIR__ . '/includes/header.php';
                         </p>
                     <?php endif; ?>
 
-                    <dl class="mt-6 grid gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-3">
+                    <dl class="mt-6 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-3">
                         <div><dt class="text-ink-faint">Payment method</dt><dd class="mt-0.5 text-white"><?= e($methods[$order['payment_method']][0] ?? $order['payment_method']) ?></dd></div>
                         <div><dt class="text-ink-faint">Reference</dt><dd class="mt-0.5 break-all font-mono text-white"><?= e($order['payment_ref']) ?></dd></div>
                         <div><dt class="text-ink-faint">Total</dt><dd class="mt-0.5 font-semibold text-white"><?= e(money($order['total'])) ?></dd></div>

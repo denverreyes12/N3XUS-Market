@@ -39,7 +39,7 @@ admin_start('Order ' . $order['order_no'], 'orders.php');
 ?>
 <?= admin_back('orders.php', 'All orders') ?>
 
-<div class="mt-4 grid gap-6 xl:grid-cols-[1fr_360px] xl:items-start">
+<div class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_360px] xl:items-start">
     <div class="space-y-6">
         <section class="panel panel-pad">
             <div class="flex flex-wrap items-start justify-between gap-3">
@@ -49,7 +49,7 @@ admin_start('Order ' . $order['order_no'], 'orders.php');
                 </div>
                 <?= status_badge($order['status']) ?>
             </div>
-            <dl class="mt-5 grid gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-3">
+            <dl class="mt-5 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-3">
                 <div><dt class="text-ink-faint">Payment method</dt><dd class="mt-0.5 text-white"><?= e($methods[$order['payment_method']][0] ?? $order['payment_method']) ?></dd></div>
                 <div><dt class="text-ink-faint">Reference to verify</dt><dd class="mt-0.5 break-all font-mono text-white"><?= e($order['payment_ref']) ?></dd></div>
                 <div><dt class="text-ink-faint">Amount</dt><dd class="mt-0.5 font-semibold text-white"><?= e(money($order['total'])) ?></dd></div>

@@ -24,11 +24,8 @@ require __DIR__ . '/includes/header.php';
         <div class="hero-vignette" aria-hidden="true"></div>
 
         <div class="container-site relative z-10 flex flex-col items-center text-center">
-            <div class="transform-box mb-8 reveal">
-                <span class="bb bb-tl"></span><span class="bb bb-tr"></span><span class="bb bb-bl"></span><span class="bb bb-br"></span>
-                <span class="tech-label text-sm text-y2k-light"><?= e(APP_NAME) ?></span>
-            </div>
-            <h1 id="hero-title" class="hero-title reveal">Make something<br>worth looking at.</h1>
+            <!-- The Figma-style selection box (brand motif) frames the key word of the headline -->
+            <h1 id="hero-title" class="hero-title reveal">Make <span class="transform-box hero-select"><span class="bb bb-tl" aria-hidden="true"></span><span class="bb bb-tr" aria-hidden="true"></span><span class="bb bb-bl" aria-hidden="true"></span><span class="bb bb-br" aria-hidden="true"></span>something</span><br>worth looking at.</h1>
             <p class="reveal mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-dim sm:text-lg">
                 <?= e(setting('hero_tagline', APP_TAGLINE)) ?>
             </p>
@@ -36,7 +33,7 @@ require __DIR__ . '/includes/header.php';
             <form action="<?= e(url('products.php')) ?>" method="get" role="search" class="reveal mt-9 flex w-full max-w-xl items-center gap-2 rounded-2xl border border-white/15 bg-void/70 p-2 backdrop-blur">
                 <label for="hero-search" class="sr-only">Search products</label>
                 <?= icon('search', 'ml-2 w-5 h-5 shrink-0 text-ink-faint') ?>
-                <input id="hero-search" type="search" name="q" maxlength="80" placeholder="Search presets, LUTs, mockups…" class="min-h-[44px] w-full bg-transparent px-1 text-[0.9375rem] text-white placeholder:text-ink-faint focus:outline-none">
+                <input id="hero-search" type="search" name="q" maxlength="80" placeholder="Search presets, LUTs, mockups…" class="min-h-[44px] w-full bg-transparent px-1 text-base text-white placeholder:text-ink-faint focus:outline-none">
                 <button type="submit" class="btn btn-primary shrink-0">Search</button>
             </form>
 
@@ -53,7 +50,7 @@ require __DIR__ . '/includes/header.php';
             <h2 id="cat-title" class="display text-3xl text-white sm:text-4xl">Shop by category</h2>
             <p class="text-sm text-ink-dim"><?= number_format((int)$stats['downloads']) ?> downloads and counting</p>
         </div>
-        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <?php foreach ($categories as $c): ?>
                 <li>
                     <a href="<?= e(url('products.php?category=' . urlencode($c['slug']))) ?>" class="group flex min-h-[76px] items-center gap-4 rounded-2xl border border-white/10 bg-panel/70 px-5 py-4 transition-colors hover:border-white/25 hover:bg-panel-2">
@@ -97,7 +94,7 @@ require __DIR__ . '/includes/header.php';
     <!-- How it works (a real sequence, so the numbers carry meaning) -->
     <section class="container-site py-16" aria-labelledby="how-title">
         <h2 id="how-title" class="display text-3xl text-white sm:text-4xl">How buying works</h2>
-        <ol class="mt-8 grid gap-6 md:grid-cols-3">
+        <ol class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             <li class="border-t border-white/15 pt-5">
                 <span class="font-tech text-sm text-y2k-light">Step 1</span>
                 <h3 class="mt-2 text-lg font-semibold text-white">Add packs to your cart</h3>

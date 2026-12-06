@@ -73,3 +73,15 @@ Newest phases are at the bottom.
 | D44 | Team cards show the photo from `team_members.photo` if the file exists, otherwise a large initials tile. | The site looks finished before the photos arrive. Drop `member1.jpg` … `member6.jpg` in `assets/img/team/` and they appear. |
 | D45 | `assets/img/profile.png` (personal photo) was **deleted** from the project folder. It was never committed. | Section 5 asked for it to be removed. |
 | D46 | Tool icons are served as 192 px WebP copies in `assets/img/tools/` (1.8–7 KB each). The original PNGs in `assets/icons/` are kept. | The originals are up to 3840 px / 375 KB each. You asked to keep originals and compress copies. |
+
+## Phase 6 — Design polish, assets
+
+| # | Decision | Why |
+|---|---|---|
+| D47 | `PRODUCT.md` and `DESIGN.md` (project root) describe who the store is for and the design system (tokens, components, rules). The Y2K glow, rings, scanlines and grid are kept as the brand's chosen look. | The brief asked to keep the dark Y2K/cyber identity. The docs let any teammate add pages that match. |
+| D48 | The home hero no longer has a small "N3XUS Market" label above the headline. The Figma-style selection box now frames the word "something" in the headline itself. | A label above a heading just repeats the logo in the nav. The brand motif now does real work. |
+| D49 | Every responsive grid starts with `grid-cols-1`. | **Bug fix:** a one-column grid sized itself to a long truncated category description, so the home page was 515 px wide on a 375 px phone (sideways scrolling). |
+| D50 | Inputs use 16 px text on phones (15 px from 640 px up). Hover effects only apply on devices that can hover (`hoverOnlyWhenSupported`, plus the product-card lift wrapped in `@media (hover: hover)`). | iPhones zoom the page when an input is under 16 px. On touch screens a tap left cards stuck in their hover state. |
+| D51 | About page: the pillar icons sit next to their headings (no icon tiles), and initials placeholders use a flat panel colour instead of coloured glows. The `/products.php` grid got a hidden "Results" heading. | Cleaner hierarchy. Fixes the skipped heading level (h1 → h3) for screen readers. |
+| D52 | The product photo `midnight-blue-presets.jpg` (2000 px, 334 KB) gets a 1200 px copy (142 KB) that the seed now uses. The original is kept. Background noise texture opacity went from 0.06 to 0.10 so it is actually visible. | Faster loading on free hosting, and the originals are kept as you asked. |
+| D53 | The unused legacy `css/style.css` was removed. Every page uses the compiled `assets/css/app.css`. | Dead code from the original single-page site. Nothing referenced it. |

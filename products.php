@@ -74,6 +74,7 @@ require __DIR__ . '/includes/header.php';
 
     <p class="mt-4 text-sm text-ink-dim" aria-live="polite"><span id="result-count"><?= $result['total'] === 1 ? '1 product' : $result['total'] . ' products' ?></span></p>
 
+    <h2 class="sr-only">Results</h2>
     <div id="product-results" class="product-grid mt-4" aria-busy="false"<?= $result['total'] ? '' : ' hidden' ?>>
         <?= render_product_cards($result['items'], $owned, $wishIds, 'products.php' . (array_filter($params) ? '?' . http_build_query(array_filter($params)) : '')) ?>
     </div>

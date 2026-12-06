@@ -122,7 +122,7 @@
   .label { @apply text-sm font-medium text-ink-white; }
   .label .optional { @apply font-normal text-ink-faint; }
   .input, .select, .textarea {
-    @apply w-full rounded-xl border border-line-strong bg-void/60 px-4 py-3 text-[0.9375rem] text-ink-white placeholder:text-ink-faint transition-[border-color,box-shadow,background-color] duration-200;
+    @apply w-full rounded-xl border border-line-strong bg-void/60 px-4 py-3 text-base sm:text-[0.9375rem] text-ink-white placeholder:text-ink-faint transition-[border-color,box-shadow,background-color] duration-200;
     min-height: 48px;
   }
   .input:hover, .select:hover, .textarea:hover { @apply border-white/30; }
@@ -246,7 +246,7 @@
   .atmosphere-glow { position: absolute; top: -10%; left: 50%; width: 120vw; height: 120vw; max-width: 1600px; max-height: 1600px; transform: translateX(-50%); background: radial-gradient(ellipse at center, rgba(61,107,217,0.20) 0%, rgba(45,79,184,0.06) 45%, transparent 70%); }
   .atmosphere-grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); }
   .atmosphere-scan { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.22) 50%); background-size: 100% 4px; mix-blend-mode: overlay; }
-  .atmosphere-noise { position: absolute; inset: 0; background-image: url('../img/noise-tile.png'); background-size: 128px 128px; opacity: 0.06; mix-blend-mode: overlay; }
+  .atmosphere-noise { position: absolute; inset: 0; background-image: url('../img/noise-tile.png'); background-size: 128px 128px; opacity: 0.1; mix-blend-mode: overlay; }
   #tech-particles { @apply pointer-events-none fixed inset-0 opacity-40; z-index: -5; }
 
   /* Custom cursor: only on devices with a precise mouse (added by JS) */
@@ -262,17 +262,22 @@
   .bb { @apply absolute h-[7px] w-[7px] border border-white bg-void; }
   .bb-tl { top: -4px; left: -4px; } .bb-tr { top: -4px; right: -4px; }
   .bb-bl { bottom: -4px; left: -4px; } .bb-br { bottom: -4px; right: -4px; }
+  /* Selection box around one word of the hero headline */
+  .hero-select { @apply mx-1 px-3 py-0 align-baseline sm:px-4; line-height: inherit; text-shadow: none; }
 
   /* ---------- Product card ---------- */
   .product-grid { @apply grid gap-5 sm:gap-6; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
   .product-card {
     @apply relative flex flex-col overflow-hidden rounded-2xl border border-line bg-panel/80 transition-[transform,border-color,box-shadow] duration-300 ease-out-expo;
   }
-  .product-card:hover { @apply border-y2k-light/50 shadow-lift; transform: translateY(-4px); }
   .product-card:focus-within { @apply border-y2k-light/60; }
   .product-media { @apply relative block aspect-[4/3] overflow-hidden bg-deep; }
   .product-media img { @apply h-full w-full object-cover transition-transform duration-500 ease-out-expo; }
-  .product-card:hover .product-media img { transform: scale(1.04); }
+  /* Lift only where a real pointer can hover (a tap on a phone would leave it stuck) */
+  @media (hover: hover) {
+    .product-card:hover { @apply border-y2k-light/50 shadow-lift; transform: translateY(-4px); }
+    .product-card:hover .product-media img { transform: scale(1.04); }
+  }
   .product-tag { @apply absolute right-3 top-3 rounded-full border border-white/20 bg-void/80 px-2.5 py-1 font-tech text-[0.75rem] uppercase tracking-[0.12em] text-ink-white backdrop-blur; }
   .product-body { @apply flex flex-1 flex-col gap-2 p-4 sm:p-5; }
   .product-title { @apply text-base font-semibold leading-snug text-white; }

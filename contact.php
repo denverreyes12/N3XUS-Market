@@ -64,7 +64,7 @@ require __DIR__ . '/includes/head.php';
 require __DIR__ . '/includes/header.php';
 ?>
 <main id="main" class="container-site flex-1 pb-20 pt-28 lg:pt-32">
-    <div class="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
             <h1 class="display text-4xl text-white sm:text-5xl">Support</h1>
             <p class="mt-4 max-w-md leading-relaxed text-ink-dim">Questions about an order, a download or what you can do with a license? Send us a message. We usually reply within one day.</p>
@@ -92,7 +92,7 @@ require __DIR__ . '/includes/header.php';
                 <input id="website" name="website" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div class="field">
                     <label class="label" for="name">Your name</label>
                     <input class="input" id="name" name="name" value="<?= old($old, 'name') ?>" autocomplete="name" required maxlength="100"<?= field_aria($errors, 'name') ?>>

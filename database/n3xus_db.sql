@@ -1,6 +1,6 @@
 -- ============================================================================
 -- N3XUS Market — full database export (schema + demo data)
--- Generated 2026-12-06 11:28 by tools/build_sql.php
+-- Generated 2026-12-06 11:31 by tools/build_sql.php
 --
 -- HOW TO IMPORT
 --   phpMyAdmin → select your (empty) database on the left → Import → choose this file → Go.
@@ -302,14 +302,14 @@ CREATE TABLE settings (
 SET FOREIGN_KEY_CHECKS = 0;
 
 INSERT INTO users (id, first_name, last_name, email, password_hash, role, status, security_question, security_answer_hash, created_at, last_login_at) VALUES
-(1, 'Admin', 'Account', 'admin@n3xus.test', '$2y$10$5GB.M5xX57pfGn5izU4QPuWOn0gpTIFiQ4jOITLRhXLNmSdgtlayu', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$SuSa9uE09/qkulNOfKna9upLMFTt7S6djuLPHzlKWt7Tm0erVweu.', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(2, 'Casey', 'Customer', 'customer@n3xus.test', '$2y$10$3HCp.FWuSInT0G.2tY/gP.f82AtyqhDmypDmUWeUViIHSvpvd8d.C', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$kI5oYhoUsJDJa3CTUnXiw.U5U/T/nDvCSXDY4oaIu3L4UsKEXv8qK', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(3, 'Alex', 'Demo', 'alex.demo@n3xus.test', '$2y$10$72Xbhx5W.JxT9JZD2lODHeffCmMHJIJUHHkIYpgOzluBV9RP9QEVG', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
-(4, 'Bea', 'Sample', 'bea.sample@n3xus.test', '$2y$10$VYQFf7xDCEwR0s57GM1Ga.2DYZkffAjbOACm3LQY1Z3Te1nE6HpDC', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
-(5, 'Carlo', 'Tester', 'carlo.tester@n3xus.test', '$2y$10$eYjgzHc7ris07sw0TVJLaejkmkFSdy2PlOmJ/llpN4.vh7zLC3vI6', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
-(6, 'Dani', 'Example', 'dani.example@n3xus.test', '$2y$10$il/JSI7q3aF9e4sOd1bZI.nYcZ1ocGb2t8KtY0krkm9E7kMHeVONW', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
-(7, 'Eli', 'Placeholder', 'eli.placeholder@n3xus.test', '$2y$10$nPIkTCVw/KEwh//z/Pwbj.f0CDR8VbZ4P/8Avis10E9DpYmgfKG0e', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
-(8, 'Faye', 'Mockdata', 'faye.mockdata@n3xus.test', '$2y$10$8D1V8l/XRkkMEN9iD4ASc.auFYMHc65/DSkf6V39dw2oyw354hPIW', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
+(1, 'Admin', 'Account', 'admin@n3xus.test', '$2y$10$X7cYXRDuMHFRQcy54KUesu/d1ckxMf.ABTHlzBpIErNmJ.2GE9J56', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$L5IKUIsbwIH5lv69wZF1g.IIGFHYRd0k52f3H4Z127hePX.XHVw5a', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(2, 'Casey', 'Customer', 'customer@n3xus.test', '$2y$10$5lwUKZrZ9cIUWgO1FqwczeLbvPmKWFGRH/Kla7NdfkiaBag.sE70K', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$POiIhaB8mWW5b2DaO9sf8eGu1zNm2rFPVz5kHeBfmQz80NBta/uqm', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(3, 'Alex', 'Demo', 'alex.demo@n3xus.test', '$2y$10$rTkTJZmasVydUgBrR3renO2RJE/g03H0ZNfc7YJSodiwzL9Vfw6Au', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
+(4, 'Bea', 'Sample', 'bea.sample@n3xus.test', '$2y$10$hAHK.j7qazAlwDOoAdx7Sugvd2IwPqTL3cMrn5OY5OetlEWW2oigy', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
+(5, 'Carlo', 'Tester', 'carlo.tester@n3xus.test', '$2y$10$K4.vYSW52MK4kJZlGe3WQ.XZVEbUHxzQZPqYNRJpa7NHJvlYFhGee', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
+(6, 'Dani', 'Example', 'dani.example@n3xus.test', '$2y$10$Eh7WNIivwCMt7R/.Tsfmd.EpRnrtvaQa.TMmSvawRIQ52QyC65rZm', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
+(7, 'Eli', 'Placeholder', 'eli.placeholder@n3xus.test', '$2y$10$129U75oIEeDxYaZpSpIvb.IP2n2qrrXY5Lks1A0kAb//kLIVsekxq', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
+(8, 'Faye', 'Mockdata', 'faye.mockdata@n3xus.test', '$2y$10$5SIOSPDz7tFL26xqjrPdsu7sjH5k4LlGE3tXoWbulgdmSNFX40oy6', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
 
 INSERT INTO categories (id, name, slug, description, sort_order, created_at) VALUES
 (1, 'Graphics', 'graphics', 'Posters, textures, icons, stickers and type effects.', 1, NOW() - INTERVAL 302400 MINUTE),
@@ -327,7 +327,7 @@ Font links + quick-start guide', 199.00, 'assets/products/y2k-poster-pack.jpg', 
 (2, 'N3-002', 2, 'Midnight Blue Presets', 'midnight-blue-presets', 'Lightroom presets for a moody, cinematic, deep-blue night look.', 'Professional Lightroom presets that give your photos a moody, cinematic, deep-blue atmosphere. Built for night photography, city lights and neon signage. Each preset protects skin tones while pushing shadows into rich navy.', '12 presets (.XMP desktop)
 12 presets (.DNG mobile)
 Install guide for desktop + mobile
-Before/after sample RAW file', 129.00, 'assets/products/midnight-blue-presets.jpg', 'midnight-blue-presets.zip', 20971520, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 1, 'active', 538, NOW() - INTERVAL 216000 MINUTE),
+Before/after sample RAW file', 129.00, 'assets/products/midnight-blue-presets-1200.jpg', 'midnight-blue-presets.zip', 20971520, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 1, 'active', 538, NOW() - INTERVAL 216000 MINUTE),
 (3, 'N3-003', 1, 'Cyber Social Pack', 'cyber-social-pack', 'Complete social media kit with futuristic cyber layouts — 15 feed posts and 15 stories.', 'A complete social media kit featuring futuristic cyber layouts. It includes 15 feed posts and 15 story templates that share one visual system, so your grid looks consistent. Swap colours from a single adjustment layer.', '15 feed post PSDs (1080×1350)
 15 story PSDs (1080×1920)
 Global colour adjustment layer

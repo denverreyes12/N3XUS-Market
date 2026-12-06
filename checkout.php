@@ -98,7 +98,7 @@ require __DIR__ . '/includes/header.php';
         <div class="alert alert-error mt-4 max-w-3xl" role="alert"><?= icon('alert', 'w-5 h-5 shrink-0') ?><span><?= e($errors['form']) ?></span></div>
     <?php endif; ?>
 
-    <form method="post" action="<?= e(url('checkout.php')) ?>" class="mt-8 grid gap-8 lg:grid-cols-[1fr_380px] lg:items-start" novalidate>
+    <form method="post" action="<?= e(url('checkout.php')) ?>" class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_380px] lg:items-start" novalidate>
         <?= csrf_field() ?>
         <input type="hidden" name="expected_total" value="<?= e(number_format($cart['total'], 2, '.', '')) ?>">
 
@@ -113,7 +113,7 @@ require __DIR__ . '/includes/header.php';
                 <legend class="sr-only">Payment method</legend>
                 <h2 class="text-lg font-semibold text-white" aria-hidden="true">Payment method</h2>
                 <p id="pm-help" class="help mt-1">Pay with your chosen method first, then enter the reference number you received.</p>
-                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <?php foreach ($methods as $key => [$label, $hint]): ?>
                         <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-4 transition-colors hover:border-white/25 has-[:checked]:border-y2k-light has-[:checked]:bg-y2k-blue/10">
                             <input type="radio" class="mt-1 accent-[#5b8cff]" name="payment_method" value="<?= e($key) ?>"<?= $old['payment_method'] === $key ? ' checked' : '' ?> data-ref-hint="<?= e($hint) ?>">

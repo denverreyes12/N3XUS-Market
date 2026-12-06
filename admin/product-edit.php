@@ -124,7 +124,7 @@ admin_start($isNew ? 'New product' : 'Edit product', 'products.php',
 ?>
 <?= admin_back('products.php', 'All products') ?>
 
-<form method="post" enctype="multipart/form-data" class="mt-4 grid gap-6 xl:grid-cols-[1fr_340px]" novalidate>
+<form method="post" enctype="multipart/form-data" class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_340px]" novalidate>
     <?= csrf_field() ?>
     <?php if ($errors): ?>
         <div class="alert alert-error xl:col-span-2" role="alert"><?= icon('alert', 'w-5 h-5 shrink-0') ?><span>Please fix the <?= count($errors) === 1 ? 'field' : count($errors) . ' fields' ?> marked below. Uploaded files were not saved.</span></div>
@@ -138,7 +138,7 @@ admin_start($isNew ? 'New product' : 'Edit product', 'products.php',
                 <input class="input" id="name" name="name" value="<?= old($old, 'name') ?>" required maxlength="120" data-slug-source<?= field_aria($errors, 'name') ?>>
                 <?= field_error($errors, 'name') ?>
             </div>
-            <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div class="field">
                     <label class="label" for="slug">URL slug</label>
                     <input class="input font-mono text-sm" id="slug" name="slug" value="<?= old($old, 'slug') ?>" maxlength="140" data-slug-target<?= field_aria($errors, 'slug') ?>>
@@ -161,7 +161,7 @@ admin_start($isNew ? 'New product' : 'Edit product', 'products.php',
                 <textarea class="textarea" id="description" name="description" rows="7" required maxlength="5000"<?= field_aria($errors, 'description') ?>><?= old($old, 'description') ?></textarea>
                 <?= field_error($errors, 'description') ?>
             </div>
-            <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div class="field">
                     <label class="label" for="whats_included">What's included</label>
                     <textarea class="textarea" id="whats_included" name="whats_included" rows="5" maxlength="2000"<?= field_aria($errors, 'whats_included') ?>><?= old($old, 'whats_included') ?></textarea>
@@ -178,7 +178,7 @@ admin_start($isNew ? 'New product' : 'Edit product', 'products.php',
 
         <section class="panel panel-pad space-y-5">
             <h2 class="font-semibold text-white">Files</h2>
-            <div class="grid gap-6 sm:grid-cols-[200px_1fr]">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-[200px_1fr]">
                 <img id="image-preview" src="<?= e($preview ?? '') ?>" alt="Current product image" width="400" height="300" class="aspect-[4/3] w-full rounded-xl border border-line object-cover"<?= $preview ? '' : ' hidden' ?>>
                 <div class="field">
                     <label class="label" for="image">Preview image</label>

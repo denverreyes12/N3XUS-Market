@@ -36,7 +36,7 @@ if (is_post()) {
 
 admin_start('Settings', 'settings.php');
 ?>
-<div class="grid gap-6 xl:grid-cols-[1fr_340px] xl:items-start">
+<div class="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_340px] xl:items-start">
     <form method="post" class="panel panel-pad max-w-2xl space-y-5" novalidate>
         <?= csrf_field() ?>
         <?php foreach ($fields as $key => [$label, $help]): ?>

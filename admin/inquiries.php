@@ -62,7 +62,7 @@ if ($id) {
     admin_start('Message', 'inquiries.php');
     ?>
     <?= admin_back('inquiries.php', 'Inbox') ?>
-    <div class="mt-4 grid gap-6 xl:grid-cols-[1fr_320px] xl:items-start">
+    <div class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_320px] xl:items-start">
         <div class="space-y-6">
             <article class="panel panel-pad">
                 <div class="flex flex-wrap items-start justify-between gap-3">
