@@ -126,7 +126,7 @@ assets/         css (compiled + source), js, fonts, img, products (preview image
 storage/        downloads/ (product ZIPs, not web-accessible), logs/
 uploads/        admin-uploaded images (scripts can't run here)
 database/       n3xus_db.sql (schema + demo data), schema.sql, erd.md
-docs/           documentation, decisions, test report, deployment and presentation guides
+docs/           system documentation, deployment guide, test report
 tools/          build scripts (CSS, SQL seed) — never uploaded to the host
 ```
 
@@ -134,14 +134,10 @@ tools/          build scripts (CSS, SQL seed) — never uploaded to the host
 
 | File | What's in it |
 |---|---|
-| [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) | How the system works: flows, security, APIs, admin |
+| [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) | Project summary (purpose, users, features, pages, database, demo accounts) and how the system works |
 | [database/erd.md](database/erd.md) | Database diagram (Mermaid) and table guide |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Step-by-step InfinityFree deployment |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Full test checklist with PASS/FAIL |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Every design/technical decision and why |
-| [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) | Which screenshots to take for the report |
-| [docs/PRESENTATION_GUIDE.md](docs/PRESENTATION_GUIDE.md) | Demo script and likely questions |
-| [docs/TODO_FOR_TEAM.md](docs/TODO_FOR_TEAM.md) | Things only the team can do (photos, hosting) |
 | [PRODUCT.md](PRODUCT.md) / [DESIGN.md](DESIGN.md) | Who it's for, and the design system |
 
 ---
