@@ -40,7 +40,7 @@ $year = date('Y');
             <ul class="mt-4 space-y-2.5 text-sm text-ink-dim">
                 <li><a class="hover:text-white" href="<?= e(url('contact.php')) ?>">Contact us</a></li>
                 <li><a class="hover:text-white" href="<?= e(url('faq.php')) ?>">FAQ</a></li>
-                <li><a class="hover:text-white" href="<?= e(url('about.php')) ?>">Meet the team</a></li>
+                <li><a class="hover:text-white" href="<?= e(url('about.php#team')) ?>">Meet the team</a></li>
                 <li><a class="hover:text-white" href="<?= e(url('forgot-password.php')) ?>">Reset password</a></li>
             </ul>
         </nav>

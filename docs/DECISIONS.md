@@ -64,3 +64,12 @@ Newest phases are at the bottom.
 | D40 | Sales chart: inline SVG drawn by `admin.js` from `admin/api/stats.php`, with a server-rendered table as the text alternative. | No chart library or CDN. Works on free hosting and for screen readers. |
 | D41 | Orders can be exported as CSV (with a BOM for Excel, and formula-injection protection). | A useful report for the presentation, and spreadsheet-safe. |
 | D42 | The seeded admin is named "Admin Account" (was "Store Admin"). | The dashboard greeting read "Good to see you, Store." |
+
+## Phase 5 — About / Meet the Team, branding cleanup
+
+| # | Decision | Why |
+|---|---|---|
+| D43 | The old personal "About the Creator" page was replaced by **About N3XUS + Meet the Team**: the problem, mission, target users, the Design/Edit/Build pillars, team cards from the database, and the tools grid. | Section 5 of the brief: the site is a group project, so there's no single-person branding. |
+| D44 | Team cards show the photo from `team_members.photo` if the file exists, otherwise a large initials tile. | The site looks finished before the photos arrive. Drop `member1.jpg` … `member6.jpg` in `assets/img/team/` and they appear. |
+| D45 | `assets/img/profile.png` (personal photo) was **deleted** from the project folder. It was never committed. | Section 5 asked for it to be removed. |
+| D46 | Tool icons are served as 192 px WebP copies in `assets/img/tools/` (1.8–7 KB each). The original PNGs in `assets/icons/` are kept. | The originals are up to 3840 px / 375 KB each. You asked to keep originals and compress copies. |

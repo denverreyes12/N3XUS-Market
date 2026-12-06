@@ -26,9 +26,9 @@ desktop.ini
 .vscode/
 .idea/
 
-# --- TEMPORARY (Phase 0): oversized originals + personal photo kept OUT of git history.
-# Compressed/renamed replacements are committed in Phase 6; profile.png is deleted in Phase 5.
+# --- Oversized originals kept on disk but OUT of git (the site uses small copies).
+# profile.png (personal photo) was deleted in Phase 5. The hero video shows a personal logo (DECISIONS D4).
 assets/img/ping.jpg
 assets/img/noise.png
 assets/img/profile.png
-assets/videos/dnvr-title.mp4
+assets/videos/
