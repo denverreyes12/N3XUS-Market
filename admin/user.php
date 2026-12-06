@@ -87,7 +87,7 @@ admin_start($user['first_name'] . ' ' . $user['last_name'], 'users.php');
     </section>
 <?php endif; ?>
 
-<div class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_340px] xl:items-start">
+<div class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
     <div class="space-y-6">
         <section class="panel panel-pad">
             <div class="flex flex-wrap items-center gap-4">

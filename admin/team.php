@@ -76,7 +76,7 @@ $members = q('SELECT * FROM team_members ORDER BY sort_order, id')->fetchAll();
 
 admin_start('Team', 'team.php', '<a href="' . e(url('about.php#team')) . '" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">' . icon('external', 'w-4 h-4') . ' View About page</a>');
 ?>
-<div class="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px] xl:items-start">
+<div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
     <div>
         <?php if (!$members): ?>
             <div class="empty-state"><?= icon('users', 'w-8 h-8 text-ink-faint') ?><h2>No team members</h2><p>Add the group members with the form.</p></div>

@@ -85,7 +85,7 @@ admin_start('Dashboard', 'index.php');
     <script type="application/json" id="initial-stats"><?= json_encode($stats, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 </section>
 
-<div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
+<div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
     <section class="panel panel-pad" aria-labelledby="pending-title">
         <div class="flex items-center justify-between gap-3">
             <h2 id="pending-title" class="font-semibold text-white">Payments to verify</h2>

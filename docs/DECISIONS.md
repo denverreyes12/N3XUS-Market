@@ -85,3 +85,14 @@ Newest phases are at the bottom.
 | D51 | About page: the pillar icons sit next to their headings (no icon tiles), and initials placeholders use a flat panel colour instead of coloured glows. The `/products.php` grid got a hidden "Results" heading. | Cleaner hierarchy. Fixes the skipped heading level (h1 → h3) for screen readers. |
 | D52 | The product photo `midnight-blue-presets.jpg` (2000 px, 334 KB) gets a 1200 px copy (142 KB) that the seed now uses. The original is kept. Background noise texture opacity went from 0.06 to 0.10 so it is actually visible. | Faster loading on free hosting, and the originals are kept as you asked. |
 | D53 | The unused legacy `css/style.css` was removed. Every page uses the compiled `assets/css/app.css`. | Dead code from the original single-page site. Nothing referenced it. |
+
+## Phase 7 — Testing fixes
+
+| # | Decision | Why |
+|---|---|---|
+| D54 | Body text uses `overflow-wrap: break-word`. The product page's "What's included" lines can break anywhere. | **Bug fix (break-ui):** long URLs in an admin note and long file names pushed pages sideways on phones. |
+| D55 | Every fixed-plus-flexible grid uses `minmax(0, 1fr)` instead of `1fr` (store, account and admin layouts, including the admin shell). | **Bug fix:** a plain `1fr` column grows to fit its widest content (a long review URL, a wide table), making pages up to 2,691 px wide. |
+| D56 | `.table-wrap` is `position: relative`. The admin Customers email is capped at 16 rem, with the full email in a tooltip. | **Bug fix:** the screen-reader-only "Open" label is absolutely positioned, so it escaped the table's scroll box and made the page scroll sideways at 768 px and up. |
+| D57 | Product card titles clamp to 2 lines. | Long names (up to 120 characters) made cards uneven. The full name is on the product page and is still read by screen readers. |
+| D58 | The brand fonts are served as WOFF copies (Planet Kosmos 48 → 15 KB, Intranet 69 → 9 KB), and the originals stay as fallbacks. | Faster first load on free hosting. You asked to keep originals and compress copies. |
+| D59 | Lighthouse wasn't installed for the test (that would mean downloading a package). We measured the same signals in the browser instead: load timing, layout shift, page weight, headings, alt text, labels, contrast. | No downloads without your OK. The team can run Lighthouse in Chrome DevTools before presenting (see `docs/TEST_REPORT.md`). |

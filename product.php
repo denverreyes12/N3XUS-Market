@@ -46,7 +46,7 @@ require __DIR__ . '/includes/header.php';
         </ol>
     </nav>
 
-    <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+    <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
         <div>
             <a href="<?= e(product_image_url($product)) ?>" target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl border border-line bg-deep" aria-label="Open full-size preview of <?= e($product['name']) ?>">
                 <img src="<?= e(product_image_url($product)) ?>" alt="<?= e($product['name']) ?> preview image" width="1200" height="900" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" fetchpriority="high">
@@ -112,7 +112,7 @@ require __DIR__ . '/includes/header.php';
         </div>
     </div>
 
-    <div class="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+    <div class="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
         <section aria-labelledby="desc-title">
             <h2 id="desc-title" class="text-xl font-semibold text-white">About this pack</h2>
             <div class="prose-n3 mt-3"><p><?= nl2br(e($product['description'])) ?></p></div>
@@ -122,7 +122,7 @@ require __DIR__ . '/includes/header.php';
                 <h2 id="incl-title" class="text-xl font-semibold text-white">What's included</h2>
                 <ul class="mt-4 space-y-2.5 text-sm text-ink-dim">
                     <?php foreach ($included as $line): ?>
-                        <li class="flex gap-2.5"><?= icon('check', 'w-4 h-4 mt-0.5 shrink-0 text-success') ?><span><?= e($line) ?></span></li>
+                        <li class="flex gap-2.5"><?= icon('check', 'w-4 h-4 mt-0.5 shrink-0 text-success') ?><span class="min-w-0 [overflow-wrap:anywhere]"><?= e($line) ?></span></li>
                     <?php endforeach; ?>
                 </ul>
             </section>
@@ -131,7 +131,7 @@ require __DIR__ . '/includes/header.php';
 
     <section id="reviews" class="mt-16 scroll-mt-28" aria-labelledby="reviews-title">
         <h2 id="reviews-title" class="text-2xl font-semibold text-white">Reviews</h2>
-        <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[300px_1fr]">
+        <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
             <div class="space-y-5">
                 <div class="panel panel-pad">
                     <p class="text-5xl font-semibold text-white"><?= $reviews ? number_format((float)$product['avg_rating'], 1) : '–' ?></p>

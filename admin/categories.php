@@ -69,7 +69,7 @@ $categories = q('SELECT c.*, COUNT(p.id) AS total, COALESCE(SUM(p.status = \'act
 
 admin_start('Categories', 'categories.php');
 ?>
-<div class="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px] xl:items-start">
+<div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
     <div class="table-wrap">
         <table class="table table-cards">
             <thead><tr><th scope="col">Category</th><th scope="col">Slug</th><th scope="col" class="num">Products</th><th scope="col" class="num">Order</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>

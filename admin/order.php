@@ -39,7 +39,7 @@ admin_start('Order ' . $order['order_no'], 'orders.php');
 ?>
 <?= admin_back('orders.php', 'All orders') ?>
 
-<div class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_360px] xl:items-start">
+<div class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
     <div class="space-y-6">
         <section class="panel panel-pad">
             <div class="flex flex-wrap items-start justify-between gap-3">

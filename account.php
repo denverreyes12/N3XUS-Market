@@ -138,7 +138,7 @@ require __DIR__ . '/includes/header.php';
         </dl>
     </header>
 
-    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[240px_1fr] lg:items-start">
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start">
         <?php require __DIR__ . '/includes/partials/account-nav.php'; ?>
 
         <section aria-labelledby="tab-heading">

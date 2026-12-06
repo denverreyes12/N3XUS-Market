@@ -61,7 +61,7 @@ admin_start('Customers', 'users.php');
                                 <span class="avatar h-9 w-9 shrink-0 text-xs" aria-hidden="true"><?= e(initials($u['first_name'] . ' ' . $u['last_name'])) ?></span>
                                 <div class="min-w-0">
                                     <a class="font-medium text-white hover:text-y2k-light" href="<?= e(url('admin/user.php?id=' . (int)$u['id'])) ?>"><?= e($u['first_name'] . ' ' . $u['last_name']) ?></a><?= (int)$u['id'] === (int)$admin['id'] ? ' <span class="text-xs text-ink-faint">(you)</span>' : '' ?>
-                                    <p class="truncate text-xs text-ink-faint"><?= e($u['email']) ?></p>
+                                    <p class="max-w-[16rem] truncate text-xs text-ink-faint" title="<?= e($u['email']) ?>"><?= e($u['email']) ?></p>
                                 </div>
                             </div>
                         </td>

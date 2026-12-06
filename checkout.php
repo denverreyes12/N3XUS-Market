@@ -98,7 +98,7 @@ require __DIR__ . '/includes/header.php';
         <div class="alert alert-error mt-4 max-w-3xl" role="alert"><?= icon('alert', 'w-5 h-5 shrink-0') ?><span><?= e($errors['form']) ?></span></div>
     <?php endif; ?>
 
-    <form method="post" action="<?= e(url('checkout.php')) ?>" class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_380px] lg:items-start" novalidate>
+    <form method="post" action="<?= e(url('checkout.php')) ?>" class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start" novalidate>
         <?= csrf_field() ?>
         <input type="hidden" name="expected_total" value="<?= e(number_format($cart['total'], 2, '.', '')) ?>">
 

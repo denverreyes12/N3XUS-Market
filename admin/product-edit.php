@@ -124,7 +124,7 @@ admin_start($isNew ? 'New product' : 'Edit product', 'products.php',
 ?>
 <?= admin_back('products.php', 'All products') ?>
 
-<form method="post" enctype="multipart/form-data" class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_340px]" novalidate>
+<form method="post" enctype="multipart/form-data" class="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]" novalidate>
     <?= csrf_field() ?>
     <?php if ($errors): ?>
         <div class="alert alert-error xl:col-span-2" role="alert"><?= icon('alert', 'w-5 h-5 shrink-0') ?><span>Please fix the <?= count($errors) === 1 ? 'field' : count($errors) . ' fields' ?> marked below. Uploaded files were not saved.</span></div>
@@ -178,7 +178,7 @@ admin_start($isNew ? 'New product' : 'Edit product', 'products.php',
 
         <section class="panel panel-pad space-y-5">
             <h2 class="font-semibold text-white">Files</h2>
-            <div class="grid grid-cols-1 gap-6 sm:grid-cols-[200px_1fr]">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-[200px_minmax(0,1fr)]">
                 <img id="image-preview" src="<?= e($preview ?? '') ?>" alt="Current product image" width="400" height="300" class="aspect-[4/3] w-full rounded-xl border border-line object-cover"<?= $preview ? '' : ' hidden' ?>>
                 <div class="field">
                     <label class="label" for="image">Preview image</label>
