@@ -47,7 +47,7 @@ $year = date('Y');
     </div>
     <div class="container-site flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between">
         <p>© <?= $year ?> <?= e(APP_NAME) ?> · <?= e(APP_TEAM) ?>, <?= e(APP_COURSE) ?></p>
-        <p>Demo store for education only.</p>
+        <?php if (($notice = setting('announcement')) !== ''): ?><p><?= e($notice) ?></p><?php endif; ?>
     </div>
 </footer>
 

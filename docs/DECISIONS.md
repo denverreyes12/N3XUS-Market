@@ -48,3 +48,19 @@ Newest phases are at the bottom.
 | D29 | The CSRF failure for JavaScript calls returns **HTTP 403** (not 419). | Apache turns the non-standard 419 code into a 500 error. |
 | D30 | Contact form spam protection: CSRF + hidden honeypot field + max 5 messages per session per hour. | No CAPTCHA service needed (free hosting, privacy). |
 | D31 | The product page shows one large preview (opens full size) instead of a multi-image gallery. | Each product has one image in the schema. Admins replace it from Admin → Products. |
+
+## Phase 4 — Admin panel
+
+| # | Decision | Why |
+|---|---|---|
+| D32 | The admin panel uses the same CSS, `head.php` and `app.js` as the store, plus a small `admin.js`, with its own sidebar layout (`admin/includes/admin.php`). | One design system and one build. Admin pages hide the decorative effects (`no-effects`). |
+| D33 | Every admin page and admin API calls `require_admin()` first. Guests go to the admin login, customers get a 403 page (APIs: 401/403 JSON). `admin/includes/admin.php` also refuses to run for non-admins. | Defence in depth: forgetting one check can't expose a page. |
+| D34 | A correct customer password on the admin login is refused **and counted as a failed attempt**. | Stops using the admin login to probe customer passwords. |
+| D35 | Order status follows fixed transitions (pending → paid/completed/cancelled, paid → completed/refunded/cancelled, completed → refunded, cancelled → pending, refunded is final). | Prevents mistakes like un-refunding an order and silently unlocking downloads. |
+| D36 | Products that were ever ordered are **archived instead of deleted**. Categories with products can't be deleted. Customers with orders can't be deleted (suspend instead). | Keeps order history and downloads intact. The FKs (`ON DELETE RESTRICT`) enforce it too. |
+| D37 | Admins can't change their own role or status, or delete themselves. | The store can never be left without an admin by accident. |
+| D38 | Uploads are checked by content (`finfo` + `getimagesize`, ZIP magic bytes), size-limited, and saved under random names. Images go in `uploads/` (scripts can't run there, see `.htaccess`). Zips go in `storage/downloads/` (not web-accessible). | Blocks disguised scripts and path tricks. A failed save never leaves half an upload behind. |
+| D39 | Admin reset codes are shown once, right after they're created (stored only as a SHA-256 hash), as a copyable link valid for 24 h. | No email needed, and the code can't be read back later from the database. |
+| D40 | Sales chart: inline SVG drawn by `admin.js` from `admin/api/stats.php`, with a server-rendered table as the text alternative. | No chart library or CDN. Works on free hosting and for screen readers. |
+| D41 | Orders can be exported as CSV (with a BOM for Excel, and formula-injection protection). | A useful report for the presentation, and spreadsheet-safe. |
+| D42 | The seeded admin is named "Admin Account" (was "Store Admin"). | The dashboard greeting read "Good to see you, Store." |

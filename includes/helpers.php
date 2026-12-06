@@ -298,3 +298,12 @@ function api_methods(string ...$allowed): void
         json_response(false, 'Method not allowed.', null, 405);
     }
 }
+
+/** Team member photo URL if the file exists, else null (→ the page shows an initials avatar). */
+function team_photo_url(?string $photo): ?string
+{
+    if (!$photo || str_contains($photo, '..')) {
+        return null;
+    }
+    return is_file(APP_ROOT . '/' . $photo) ? asset($photo) : null;
+}

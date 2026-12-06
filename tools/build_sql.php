@@ -64,7 +64,7 @@ $out[] = "";
 // ---------------------------------------------------------------- users
 $users = [
     // id, first, last, email, password, role, question, answer, days_ago
-    [1, 'Store', 'Admin', 'admin@n3xus.test', 'Admin@12345', 'admin', 'What was the name of your first pet?', 'nexus', 200],
+    [1, 'Admin', 'Account', 'admin@n3xus.test', 'Admin@12345', 'admin', 'What was the name of your first pet?', 'nexus', 200],
     [2, 'Casey', 'Customer', 'customer@n3xus.test', 'Customer@12345', 'customer', 'What was the name of your first pet?', 'pixel', 90],
     [3, 'Alex', 'Demo', 'alex.demo@n3xus.test', 'Demo@12345', 'customer', null, null, 80],
     [4, 'Bea', 'Sample', 'bea.sample@n3xus.test', 'Demo@12345', 'customer', null, null, 72],
