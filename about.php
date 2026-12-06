@@ -28,7 +28,7 @@ $pillars = [
 ];
 
 $pageTitle = 'About';
-$pageDescription = APP_NAME . ' is a school project by ' . APP_TEAM . ' (' . APP_COURSE . '): an affordable digital asset store for student creators.';
+$pageDescription = APP_NAME . ' is a group project by ' . APP_TEAM . ' (' . APP_COURSE . '): an affordable digital asset store for student creators.';
 require __DIR__ . '/includes/head.php';
 require __DIR__ . '/includes/header.php';
 ?>
@@ -36,7 +36,7 @@ require __DIR__ . '/includes/header.php';
     <section class="container-site" aria-labelledby="about-title">
         <div class="max-w-3xl">
             <h1 id="about-title" class="display text-4xl text-white sm:text-6xl">About <?= e(APP_SHORT_NAME) ?></h1>
-            <p class="mt-5 text-lg leading-relaxed text-ink-dim"><?= e(APP_NAME) ?> is a digital marketplace for presets, templates, overlays, sound effects, mockups and graphics, priced for students and freelancers. It's the final project of <strong class="font-medium text-white"><?= e(APP_TEAM) ?></strong> for <strong class="font-medium text-white"><?= e(APP_COURSE) ?></strong>.</p>
+            <p class="mt-5 text-lg leading-relaxed text-ink-dim"><?= e(APP_NAME) ?> is a digital marketplace for presets, templates, overlays, sound effects, mockups and graphics, priced for students and freelancers. <br><strong class="font-medium text-white"><?= e(APP_TEAM) ?></strong> - <strong class="font-medium text-white"><?= e(APP_COURSE) ?></strong>.</p>
         </div>
         <dl class="mt-10 grid max-w-3xl grid-cols-3 gap-3">
             <div class="panel px-4 py-4 sm:px-5"><dt class="text-sm text-ink-dim">Packs</dt><dd class="mt-1 text-2xl font-semibold text-white sm:text-3xl"><?= (int)$facts['products'] ?></dd></div>

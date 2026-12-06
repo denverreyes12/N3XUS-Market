@@ -14,7 +14,7 @@ $year = date('Y');
                 <?= e(APP_NAME) ?> is a digital marketplace for affordable presets, templates, overlays, sound effects and graphics, built for student creators and freelancers.
             </p>
             <p class="mt-4 max-w-sm text-[0.8125rem] leading-relaxed text-ink-faint">
-                A school project by <?= e(APP_TEAM) ?> (<?= e(APP_COURSE) ?>). Payments are simulated: no real money is charged.
+                A group project by <?= e(APP_TEAM) ?> (<?= e(APP_COURSE) ?>).
             </p>
         </div>
         <nav class="md:col-span-2" aria-label="Marketplace">
@@ -47,7 +47,6 @@ $year = date('Y');
     </div>
     <div class="container-site flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between">
         <p>© <?= $year ?> <?= e(APP_NAME) ?> · <?= e(APP_TEAM) ?>, <?= e(APP_COURSE) ?></p>
-        <?php if (($notice = setting('announcement')) !== ''): ?><p><?= e($notice) ?></p><?php endif; ?>
     </div>
 </footer>
 
