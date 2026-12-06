@@ -135,7 +135,7 @@ No products, orders, cart, categories, or admin tables exist. **No `.sql` file i
 | `register.php:82, 91` | `DNVR_SYS // ACCESS`, "DENVER REYES" |
 | `index.php:80` | Video file name `dnvr-title.mp4` |
 
-**Hero video check:** I sampled six frames (0.3 s to 5.0 s). It's an abstract dark-blue scanline texture, and **no name or text is visible**. Only the file name is personal, so the video can stay under a new name.
+**Hero video check (corrected in Phase 1):** my first check sampled six dim frames and saw only a dark scanline texture. A second check with the brightness raised shows the video **contains the stylised "dnvr" star logo**, which is personal branding. The video was removed from the homepage and replaced by a CSS gradient hero. The original file stays on disk (not in git) until the team supplies a replacement (see `docs/TODO_FOR_TEAM.md`).
 
 "Creator Icon Pack" is a product name, not branding, so it stays.
 

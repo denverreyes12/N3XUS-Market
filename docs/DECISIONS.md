@@ -1,0 +1,23 @@
+# Decisions log
+
+Choices made while building N3XUS Market without stopping to ask, with the reason for each.
+Newest phases are at the bottom.
+
+## Phase 1 — Foundation
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | Brand renamed to **N3XUS Market**. The database is `n3xus_db`, the export is `database/n3xus_db.sql`, and demo emails end in `@n3xus.test`. The original brief said `v3rdict_db.sql`. | The team confirmed the rename, so nothing in the submission should still say V3RDICT. |
+| D2 | The brand name lives in `config/app.php` (`APP_NAME`, `APP_SHORT_NAME`), which is committed. Secrets live in `config/config.php`, which is gitignored. | Renaming the store is a one-line change, and passwords never reach GitHub. |
+| D3 | Product codes are `N3-001` … `N3-030` (column `sku`). Order numbers are `N3-<year>-<6 digits>`. | Matches the new brand. The brief's `v3-0xx` ids carried the old brand. |
+| D4 | **The hero video was removed** from the homepage and replaced by a CSS gradient/ring background. | A brightened frame check shows the video contains the personal "dnvr" logo. Section 5 says to fall back to a CSS hero until it's replaced. The original file is kept on disk, untracked. |
+| D5 | Code targets **PHP 8.0** (no 8.1+ syntax). | XAMPP on the dev machine ships PHP 8.0.30. InfinityFree runs 8.x, so this works on both. |
+| D6 | `BASE_URL` is auto-detected from the script path, with an optional override in `config.php`. | The same files work at `localhost/Final-Project/` and at a domain root, with no edits. |
+| D7 | Native `<dialog>` is used for the cart drawer, quick view, mobile menu and confirm prompts. | The browser handles focus trapping, Esc to close, and returning focus. That's less JS and more accessible than hand-made modals. |
+| D8 | jQuery was removed and the JS rewritten in vanilla (`assets/js/app.js`, one file). | No CDN dependency for core features and a smaller download. Every feature also works without JS (forms post normally). |
+| D9 | Fonts are self-hosted (Planet Kosmos, Intranet, Poppins 300–600 woff2). | No calls to Google at runtime, and it works offline and on hosts that block external requests. |
+| D10 | Tailwind is compiled with the **standalone CLI v3.4.17** into `assets/css/app.css`. The compiled file is committed, and the binary is gitignored. | No Node or build step on the host. |
+| D11 | Dates in the seed SQL are written as `NOW() - INTERVAL …`. | The admin dashboard always has "recent" sales to show, whenever the file is imported. |
+| D12 | The 10 original products keep their photos. The 20 new ones use generated SVG placeholders. **Y2K Poster Pack, Midnight Blue Presets and Premiere Transitions** are also marked featured. | The homepage shows 8 featured packs, mixing photo and placeholder cards. |
+| D13 | The demo `.zip` downloads (300 bytes each) **are committed**. | They're tiny and let the secure-download flow work right after deploying. Real product files should stay out of git (see `.gitignore`). |
+| D14 | The oversized originals (`ping.jpg` 10 MB, `noise.png` 7 MB, the hero video, `profile.png`) stay on disk but are gitignored. The site uses new small versions (`noise-tile.png` 7 KB). | You asked not to delete originals without asking, and they must not bloat the repo or the host. |

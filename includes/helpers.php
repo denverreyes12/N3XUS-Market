@@ -1,0 +1,210 @@
+<?php
+/**
+ * helpers.php — small functions used on almost every page.
+ */
+
+/**
+ * e() = "escape". ALWAYS wrap user/database values with e() when printing HTML.
+ * It turns <script> into &lt;script&gt; so injected code shows as text (prevents XSS).
+ */
+function e($value): string
+{
+    return htmlspecialchars((string)($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** Build a link inside the project, e.g. url('products.php?category=audio'). */
+function url(string $path = ''): string
+{
+    return BASE_URL . ltrim($path, '/');
+}
+
+/** Link to a static file and add a version stamp so browsers re-download it after changes. */
+function asset(string $path): string
+{
+    $file = APP_ROOT . '/' . ltrim($path, '/');
+    $version = is_file($file) ? '?v=' . filemtime($file) : '';
+    return url($path) . $version;
+}
+
+/** Send the browser to another page of this site and stop the script. */
+function redirect(string $path): void
+{
+    // Only internal paths are allowed — this prevents "open redirect" attacks.
+    header('Location: ' . url(ltrim(safe_internal_path($path), '/')));
+    exit;
+}
+
+/**
+ * Accepts things like "account.php" or "product.php?slug=x" and rejects
+ * full URLs ("https://evil.com"), protocol-relative ("//evil.com") and "javascript:".
+ */
+function safe_internal_path(?string $path, string $fallback = 'index.php'): string
+{
+    $path = trim((string)$path);
+    if ($path === '' || preg_match('~^(?:[a-z][a-z0-9+.-]*:|//|\\\\)~i', $path) || str_contains($path, "\n") || str_contains($path, "\r")) {
+        return $fallback;
+    }
+    // Strip a leading BASE_URL if the caller passed a full site path.
+    if (BASE_URL !== '/' && str_starts_with($path, BASE_URL)) {
+        $path = substr($path, strlen(BASE_URL));
+    }
+    $path = ltrim($path, '/');
+    return preg_match('~^[A-Za-z0-9_\-./?=&%#]+$~', $path) ? $path : $fallback;
+}
+
+function is_post(): bool
+{
+    return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+}
+
+/** Read a POST/GET value as a trimmed string ('' when missing — no "undefined index" warnings). */
+function input(string $key, string $default = ''): string
+{
+    $value = $_POST[$key] ?? $_GET[$key] ?? $default;
+    return is_string($value) ? trim($value) : $default;
+}
+
+function input_int(string $key, int $default = 0): int
+{
+    $value = $_POST[$key] ?? $_GET[$key] ?? null;
+    return (is_string($value) && preg_match('/^-?\d+$/', trim($value))) ? (int)$value : $default;
+}
+
+/** Format money: 1499.5 → "₱1,499.50" */
+function money($amount): string
+{
+    return CURRENCY_SYMBOL . number_format((float)$amount, 2);
+}
+
+/** "2026-12-06 14:30:00" → "Dec 6, 2026" (or with time) */
+function format_date(?string $datetime, bool $withTime = false): string
+{
+    if (!$datetime) {
+        return '—';
+    }
+    $ts = strtotime($datetime);
+    return $withTime ? date('M j, Y · g:i A', $ts) : date('M j, Y', $ts);
+}
+
+function str_limit(string $text, int $max): string
+{
+    return mb_strlen($text) > $max ? rtrim(mb_substr($text, 0, $max - 1)) . '…' : $text;
+}
+
+/** "Brand Identity Starter Kit!" → "brand-identity-starter-kit" */
+function slugify(string $text): string
+{
+    $text = strtolower(trim($text));
+    $text = preg_replace('/[^a-z0-9]+/', '-', $text);
+    return trim($text, '-') ?: 'item';
+}
+
+function initials(string $name): string
+{
+    $parts = preg_split('/\s+/', trim($name)) ?: [];
+    $first = mb_substr($parts[0] ?? '?', 0, 1);
+    $last = count($parts) > 1 ? mb_substr(end($parts), 0, 1) : '';
+    return mb_strtoupper($first . $last);
+}
+
+function client_ip(): string
+{
+    // REMOTE_ADDR is the only value the client cannot fake; good enough for rate limiting.
+    return substr((string)($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'), 0, 45);
+}
+
+/** True for calls to /api/ and /admin/api/ — used to answer errors in JSON. */
+function is_api_request(): bool
+{
+    $script = str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME'] ?? '');
+    return str_contains($script, '/api/');
+}
+
+/** True when JavaScript (fetch) made the request rather than a normal form submit. */
+function is_ajax(): bool
+{
+    return strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest'
+        || str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
+}
+
+/** Standard JSON reply for every API: {"success", "message", "data"} + HTTP status code. */
+function json_response(bool $success, string $message, $data = null, int $status = 200): void
+{
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode(['success' => $success, 'message' => $message, 'data' => $data], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+/**
+ * Pagination numbers. Returns [page, perPage, offset, totalPages].
+ */
+function paginate(int $total, int $perPage, int $page): array
+{
+    $totalPages = max(1, (int)ceil($total / $perPage));
+    $page = min(max(1, $page), $totalPages);
+    return [$page, $perPage, ($page - 1) * $perPage, $totalPages];
+}
+
+/** Current URL query string with some values replaced — used by pagination/sort links. */
+function query_with(array $changes): string
+{
+    $params = array_merge($_GET, $changes);
+    $params = array_filter($params, fn($v) => $v !== null && $v !== '');
+    return $params ? '?' . http_build_query($params) : '?';
+}
+
+/** Name of the current script, e.g. "products.php" — used to highlight the active nav item. */
+function current_page(): string
+{
+    return basename($_SERVER['SCRIPT_NAME'] ?? '');
+}
+
+/** Render an inline SVG icon from our small icon set (includes/icons.php). */
+function icon(string $name, string $class = 'w-5 h-5'): string
+{
+    static $icons = null;
+    if ($icons === null) {
+        $icons = require APP_ROOT . '/includes/icons.php';
+    }
+    $path = $icons[$name] ?? $icons['dot'];
+    return '<svg class="' . e($class) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $path . '</svg>';
+}
+
+/** Write an entry to the admin audit trail (activity_logs table). */
+function log_activity(string $action, string $entity, ?int $entityId = null, string $details = ''): void
+{
+    $admin = current_user();
+    if (!$admin) {
+        return;
+    }
+    q('INSERT INTO activity_logs (admin_id, action, entity, entity_id, details) VALUES (?, ?, ?, ?, ?)',
+        [$admin['id'], $action, $entity, $entityId, mb_substr($details, 0, 500)]);
+}
+
+/** Read a store setting saved from the admin Settings page (with a default). */
+function setting(string $key, string $default = ''): string
+{
+    static $cache = null;
+    if ($cache === null) {
+        $cache = [];
+        foreach (q('SELECT setting_key, setting_value FROM settings')->fetchAll() as $row) {
+            $cache[$row['setting_key']] = (string)$row['setting_value'];
+        }
+    }
+    return $cache[$key] ?? $default;
+}
+
+/** Status → badge colour class (used on orders, inquiries, products, users). */
+function status_badge(string $status): string
+{
+    $map = [
+        'pending' => 'badge-warning', 'paid' => 'badge-info', 'completed' => 'badge-success',
+        'cancelled' => 'badge-muted', 'refunded' => 'badge-danger',
+        'active' => 'badge-success', 'draft' => 'badge-warning', 'archived' => 'badge-muted',
+        'suspended' => 'badge-danger', 'new' => 'badge-info', 'read' => 'badge-warning', 'resolved' => 'badge-success',
+        'visible' => 'badge-success', 'hidden' => 'badge-muted', 'admin' => 'badge-info', 'customer' => 'badge-muted',
+    ];
+    return '<span class="badge ' . ($map[$status] ?? 'badge-muted') . '">' . e(ucfirst($status)) . '</span>';
+}
