@@ -219,3 +219,33 @@ function find_valid_reset(string $token): ?array
               WHERE pr.token_hash = ? AND pr.used_at IS NULL AND pr.expires_at > NOW()', [hash('sha256', $token)])->fetch();
     return ($row && $row['status'] === 'active') ? $row : null;
 }
+
+/** Questions offered at registration for the email-free password reset. */
+function security_questions(): array
+{
+    return [
+        'What was the name of your first pet?',
+        'What city were you born in?',
+        'What was the name of your elementary school?',
+        'What is your favourite movie?',
+        'What was your childhood nickname?',
+    ];
+}
+
+/** Answers are compared case-insensitively with extra spaces removed. */
+function normalize_answer(string $answer): string
+{
+    return mb_strtolower(preg_replace('/\s+/', ' ', trim($answer)));
+}
+
+/** Where to send someone after logging in: a safe internal ?redirect= value, or their account. */
+function after_login_path(string $requested, array $user): string
+{
+    $fallback = $user['role'] === 'admin' ? 'admin/index.php' : 'account.php';
+    $path = safe_internal_path($requested, $fallback);
+    // Never bounce back to auth pages.
+    if (preg_match('~^(login|register|logout|forgot-password|reset-password)\.php~', $path)) {
+        return $fallback;
+    }
+    return $path;
+}

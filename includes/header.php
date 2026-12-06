@@ -42,8 +42,8 @@ if ($here === 'product.php') {
                 <details class="relative" data-dropdown>
                     <summary class="nav-action list-none [&::-webkit-details-marker]:hidden" aria-label="Account menu for <?= e($navUser['first_name']) ?>">
                         <?= icon('user', 'w-[18px] h-[18px]') ?>
-                        <span class="hidden max-w-[9rem] truncate text-sm md:inline"><?= e($navUser['first_name']) ?></span>
-                        <?= icon('chevron-down', 'hidden w-4 h-4 text-ink-dim md:block') ?>
+                        <span class="hidden max-w-[9rem] truncate text-sm md:inline lg:hidden xl:inline"><?= e($navUser['first_name']) ?></span>
+                        <?= icon('chevron-down', 'hidden w-4 h-4 text-ink-dim md:block lg:hidden xl:block') ?>
                     </summary>
                     <div class="dropdown z-drawer">
                         <p class="truncate px-3 pb-2 pt-1.5 text-xs text-ink-faint">Signed in as <?= e($navUser['email']) ?></p>
@@ -63,13 +63,13 @@ if ($here === 'product.php') {
             <?php else: ?>
                 <a href="<?= e(url('login.php')) ?>" class="nav-action" aria-label="Log in">
                     <?= icon('user', 'w-[18px] h-[18px]') ?>
-                    <span class="hidden text-sm md:inline">Log in</span>
+                    <span class="hidden text-sm md:inline lg:hidden xl:inline">Log in</span>
                 </a>
             <?php endif; ?>
 
             <a href="<?= e(url('cart.php')) ?>" class="nav-action" data-cart-open aria-label="Cart, <?= $navCartCount ?> item<?= $navCartCount === 1 ? '' : 's' ?>">
                 <?= icon('cart', 'w-[18px] h-[18px]') ?>
-                <span class="hidden text-sm md:inline">Cart</span>
+                <span class="hidden text-sm md:inline lg:hidden xl:inline">Cart</span>
                 <span class="cart-badge" data-cart-count<?= $navCartCount ? '' : ' hidden' ?>><?= $navCartCount ?></span>
             </a>
 

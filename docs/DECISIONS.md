@@ -21,3 +21,15 @@ Newest phases are at the bottom.
 | D12 | The 10 original products keep their photos. The 20 new ones use generated SVG placeholders. **Y2K Poster Pack, Midnight Blue Presets and Premiere Transitions** are also marked featured. | The homepage shows 8 featured packs, mixing photo and placeholder cards. |
 | D13 | The demo `.zip` downloads (300 bytes each) **are committed**. | They're tiny and let the secure-download flow work right after deploying. Real product files should stay out of git (see `.gitignore`). |
 | D14 | The oversized originals (`ping.jpg` 10 MB, `noise.png` 7 MB, the hero video, `profile.png`) stay on disk but are gitignored. The site uses new small versions (`noise-tile.png` 7 KB). | You asked not to delete originals without asking, and they must not bloat the repo or the host. |
+
+## Phase 2 — Accounts & authentication
+
+| # | Decision | Why |
+|---|---|---|
+| D15 | **Password reset works without email**: a security question chosen at sign-up, or a one-time reset code an admin generates (Admin → Users). | Free hosting like InfinityFree blocks or limits outgoing mail. Both paths still use hashed, expiring, single-use tokens. |
+| D16 | Unknown emails on *Forgot password* get a decoy question (always the same one for the same email). | The page never reveals which emails have accounts. |
+| D17 | Wrong security answers are rate limited like logins (5 per 15 min), stored in `login_attempts` with a `reset:` prefix. | No extra table, and it stops guessing the answer. |
+| D18 | The self-service reset token is kept in the session, not in the URL. Admin-made codes can be typed or opened as a `?token=` link. | Tokens in URLs leak into browser history and referrers. |
+| D19 | Changing email, password or security question requires the current password. Changing the password cancels any open reset codes. | Protects an account left logged in on a shared computer. |
+| D20 | Logout is POST-only with a CSRF token. A GET to `logout.php` just goes home. | Other sites can't log people out with a hidden link or image. |
+| D21 | Nav text labels ("Cart", your name) hide between 1024–1279 px, where the centered nav pills need the room. | They overlapped at 1024 px when logged in. |
