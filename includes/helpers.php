@@ -208,3 +208,93 @@ function status_badge(string $status): string
     ];
     return '<span class="badge ' . ($map[$status] ?? 'badge-muted') . '">' . e(ucfirst($status)) . '</span>';
 }
+
+/**
+ * Pagination links as HTML: ‹ 1 … 4 5 6 … 12 ›
+ * $file + $params build each link (used by pages AND by the JSON API, so both match).
+ */
+function pagination_html(int $page, int $pages, string $file, array $params = [], string $label = 'Pagination'): string
+{
+    if ($pages <= 1) {
+        return '';
+    }
+    $params = array_filter($params, fn($v) => $v !== null && $v !== '');
+    $link = function (int $n) use ($file, $params): string {
+        $p = $params;
+        if ($n > 1) { $p['page'] = $n; } else { unset($p['page']); }
+        return e(url($file . ($p ? '?' . http_build_query($p) : '')));
+    };
+    $html = '<nav class="pagination" aria-label="' . e($label) . '">';
+    $html .= $page > 1
+        ? '<a href="' . $link($page - 1) . '" aria-label="Previous page" rel="prev">‹</a>'
+        : '<span aria-hidden="true" class="opacity-40">‹</span>';
+    $shown = [];
+    foreach ([1, $page - 1, $page, $page + 1, $pages] as $n) {
+        if ($n >= 1 && $n <= $pages) { $shown[$n] = true; }
+    }
+    ksort($shown);
+    $prev = 0;
+    foreach (array_keys($shown) as $n) {
+        if ($n - $prev > 1) {
+            $html .= '<span aria-hidden="true" class="border-transparent">…</span>';
+        }
+        $html .= $n === $page
+            ? '<span aria-current="page">' . $n . '</span>'
+            : '<a href="' . $link($n) . '" aria-label="Page ' . $n . '">' . $n . '</a>';
+        $prev = $n;
+    }
+    $html .= $page < $pages
+        ? '<a href="' . $link($page + 1) . '" aria-label="Next page" rel="next">›</a>'
+        : '<span aria-hidden="true" class="opacity-40">›</span>';
+    return $html . '</nav>';
+}
+
+/** 1536000 → "1.5 MB" */
+function format_bytes(int $bytes): string
+{
+    if ($bytes < 1024) {
+        return $bytes . ' B';
+    }
+    $units = ['KB', 'MB', 'GB'];
+    $value = $bytes / 1024;
+    $i = 0;
+    while ($value >= 1024 && $i < count($units) - 1) {
+        $value /= 1024;
+        $i++;
+    }
+    return rtrim(rtrim(number_format($value, 1), '0'), '.') . ' ' . $units[$i];
+}
+
+/** Payment methods offered at the (simulated) checkout: key => [label, reference hint, reference regex]. */
+function payment_methods(): array
+{
+    return [
+        'gcash' => ['GCash', '13-digit GCash reference number', '/^\d{13}$/'],
+        'maya'  => ['Maya', '12-character Maya reference (letters and numbers)', '/^[A-Za-z0-9]{12}$/'],
+        'card'  => ['Credit / debit card', 'Last 4 digits of the card + 6-digit approval code, e.g. 4242-123456', '/^\d{4}-\d{6}$/'],
+        'bank'  => ['Bank transfer', 'Bank transaction ID (8–20 letters/numbers)', '/^[A-Za-z0-9]{8,20}$/'],
+    ];
+}
+
+/**
+ * Finish an API call that can also be reached by a plain HTML form (JavaScript off):
+ *   fetch()     → JSON {"success","message","data"} with $status
+ *   plain form  → flash message + redirect back to the form's "redirect" field
+ */
+function api_reply(bool $success, string $message, $data = null, int $status = 200, string $fallback = 'index.php'): void
+{
+    if (is_ajax() || $_SERVER['REQUEST_METHOD'] === 'GET') {
+        json_response($success, $message, $data, $success ? 200 : $status);
+    }
+    flash($success ? 'success' : 'error', $message);
+    redirect(safe_internal_path(input('redirect'), $fallback));
+}
+
+/** API entry check: allowed HTTP methods. */
+function api_methods(string ...$allowed): void
+{
+    if (!in_array($_SERVER['REQUEST_METHOD'], $allowed, true)) {
+        header('Allow: ' . implode(', ', $allowed));
+        json_response(false, 'Method not allowed.', null, 405);
+    }
+}

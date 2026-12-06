@@ -74,6 +74,14 @@
 
 /* ---------- 4. Components ---------- */
 @layer components {
+  /* Star rating picker (product page review form). Inputs are in reverse order (5→1)
+     and the row is flex-row-reverse, so "checked ~ label" lights the chosen star and all lower ones. */
+  .rating-input label { @apply rounded-md text-white/20 transition-colors; }
+  .rating-input input:checked ~ label,
+  .rating-input label:hover,
+  .rating-input label:hover ~ label { @apply text-[#ffc857]; }
+  .rating-input input:focus-visible + label { @apply outline outline-2 outline-offset-2 outline-y2k-light; }
+
   .container-site { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
 
   /* Small uppercase "tech" text (brand font). 12px minimum for readability. */

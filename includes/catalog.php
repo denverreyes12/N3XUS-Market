@@ -202,3 +202,23 @@ function viewer_product_context(): array
     }
     return [user_product_states((int)$user['id']), user_wishlist_ids((int)$user['id'])];
 }
+
+/**
+ * Product cards as HTML, rendered by the same partial the pages use.
+ * api/products.php sends this to the live search so JS never builds markup from data.
+ */
+function render_product_cards(array $items, array $owned, array $wishIds, string $cardBack = 'products.php'): string
+{
+    ob_start();
+    foreach ($items as $p) {
+        require APP_ROOT . '/includes/partials/product-card.php';
+    }
+    return (string)ob_get_clean();
+}
+
+/** Order number shown to customers: N3-2026-000042 */
+function order_number(int $orderId, ?string $createdAt = null): string
+{
+    $year = $createdAt ? date('Y', strtotime($createdAt)) : date('Y');
+    return ORDER_PREFIX . '-' . $year . '-' . sprintf('%06d', $orderId);
+}

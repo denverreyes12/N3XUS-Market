@@ -1,6 +1,6 @@
 -- ============================================================================
 -- N3XUS Market — full database export (schema + demo data)
--- Generated 2026-12-06 10:52 by tools/build_sql.php
+-- Generated 2026-12-06 11:18 by tools/build_sql.php
 --
 -- HOW TO IMPORT
 --   phpMyAdmin → select your (empty) database on the left → Import → choose this file → Go.
@@ -302,14 +302,14 @@ CREATE TABLE settings (
 SET FOREIGN_KEY_CHECKS = 0;
 
 INSERT INTO users (id, first_name, last_name, email, password_hash, role, status, security_question, security_answer_hash, created_at, last_login_at) VALUES
-(1, 'Store', 'Admin', 'admin@n3xus.test', '$2y$10$zq/hZCGfh1sP1JSLTa7GPeMFJ2jdu5148Tc6w03QIZLIZjDT6/YAO', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$y53tZpp6LguwGcIWKPxovuOxp0aKE3vESoVuW7XLG7NPLx.fqoVXK', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(2, 'Casey', 'Customer', 'customer@n3xus.test', '$2y$10$vA2s3F3OI5RrbS5SLoKbde1omDjQdwjunks29wb5TIHk6UH55DrNG', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$dFnyRiXxEqRVwQ8FfmAv2./9lL.d8xnPtochEk6J33Ke1cLUXxchq', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(3, 'Alex', 'Demo', 'alex.demo@n3xus.test', '$2y$10$pNRBi9/.W485izMNrCNAq.H9e5TXkCowjWJI91ds73.vNc634xaRi', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
-(4, 'Bea', 'Sample', 'bea.sample@n3xus.test', '$2y$10$/uqvS8M7WUrtDnbFxTlLieEEI3NRgCOzfIxCHNRtuUcbh18piMkXC', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
-(5, 'Carlo', 'Tester', 'carlo.tester@n3xus.test', '$2y$10$gWBaQGlYbJ/KGVbHvIePUOWvLwvrHq2ajQb1z8wak4siVMk7LXUJe', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
-(6, 'Dani', 'Example', 'dani.example@n3xus.test', '$2y$10$/U33zwCjKE9GAibJVkWT6ONAkYS9.n.cDEh.P8rK/p5Wxk/3n.8gC', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
-(7, 'Eli', 'Placeholder', 'eli.placeholder@n3xus.test', '$2y$10$4y1pQfoOS8Ls3s/9O6qW3uIfb7Cwc9Krr1wpC.IBjPMCf2dpNtJnK', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
-(8, 'Faye', 'Mockdata', 'faye.mockdata@n3xus.test', '$2y$10$R/UrisYzt4/f.pVAbGMwkedVuDC7f5k3lV72YG5x2w1CHXZVm4yDa', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
+(1, 'Store', 'Admin', 'admin@n3xus.test', '$2y$10$gmBNou3o4QFILn76sczGDud8rXjV.XV5ZWBr.ikwB7XimAropE.Wa', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$KZScv6PPhc9e2RYUuSg4MeQHdn1MySYghkJzVzlyxD9hlx2hDbpQq', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(2, 'Casey', 'Customer', 'customer@n3xus.test', '$2y$10$XKQmwC0mhnJjeUBq580WwuQxaMXgYHhO2ah2YG/RtSqldh9tRvFAS', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$lV6sVWe4TH4hv8zypCWLle4YTi6NrYtTOCrWynWBLMUoLpuKccJ/S', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(3, 'Alex', 'Demo', 'alex.demo@n3xus.test', '$2y$10$F4.KaJJJWUPp1FcSjYie8uJCKb7s4CaV9s.8wM2xJYKsimT2GeeWa', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
+(4, 'Bea', 'Sample', 'bea.sample@n3xus.test', '$2y$10$oaE6Vzp0itv9wrC6jx3aleeYEyZ.PxcZZ5n/cFgxHN82jPGevAdeS', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
+(5, 'Carlo', 'Tester', 'carlo.tester@n3xus.test', '$2y$10$1uMbm6uFlYc4RvsQmR16YuFjchM8x6lIAuKwVPPRNbZR3KKo.W4eu', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
+(6, 'Dani', 'Example', 'dani.example@n3xus.test', '$2y$10$g3Tq/Ma0fIxBuRO.JjnR3uLncvhNIOvbGlEQv31GxblY9dwxA1kcO', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
+(7, 'Eli', 'Placeholder', 'eli.placeholder@n3xus.test', '$2y$10$KuRMTl2kLrZ0ediMF4bAQ.DnkJn9XietkX9dm/ZSNY.xDMX8xyEQa', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
+(8, 'Faye', 'Mockdata', 'faye.mockdata@n3xus.test', '$2y$10$B8rymKjdtTpMtFcNc8Rh9eo47aO3qepqWG8B4XJsdoTFKouzSuWsO', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
 
 INSERT INTO categories (id, name, slug, description, sort_order, created_at) VALUES
 (1, 'Graphics', 'graphics', 'Posters, textures, icons, stickers and type effects.', 1, NOW() - INTERVAL 302400 MINUTE),
@@ -323,100 +323,100 @@ INSERT INTO products (id, sku, category_id, name, slug, short_desc, description,
 (1, 'N3-001', 1, 'Y2K Poster Pack', 'y2k-poster-pack', '10 editable Photoshop poster templates inspired by early-2000s digital aesthetics.', '10 editable Photoshop poster templates inspired by early-2000s digital aesthetics. Chrome type, grid systems and glossy UI fragments are already composed, so you only swap the text and photos. Every layer is named and grouped for quick edits.', '10 layered PSD posters (A3, 300 DPI)
 Editable typography layers
 Bonus chrome texture pack
-Font links + quick-start guide', 199.00, 'assets/products/y2k-poster-pack.jpg', 'y2k-poster-pack.zip', 300, 'Adobe Photoshop CC 2020 or newer', 1, 'active', 412, NOW() - INTERVAL 230400 MINUTE),
+Font links + quick-start guide', 199.00, 'assets/products/y2k-poster-pack.jpg', 'y2k-poster-pack.zip', 271581184, 'Adobe Photoshop CC 2020 or newer', 1, 'active', 412, NOW() - INTERVAL 230400 MINUTE),
 (2, 'N3-002', 2, 'Midnight Blue Presets', 'midnight-blue-presets', 'Lightroom presets for a moody, cinematic, deep-blue night look.', 'Professional Lightroom presets that give your photos a moody, cinematic, deep-blue atmosphere. Built for night photography, city lights and neon signage. Each preset protects skin tones while pushing shadows into rich navy.', '12 presets (.XMP desktop)
 12 presets (.DNG mobile)
 Install guide for desktop + mobile
-Before/after sample RAW file', 129.00, 'assets/products/midnight-blue-presets.jpg', 'midnight-blue-presets.zip', 302, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 1, 'active', 538, NOW() - INTERVAL 216000 MINUTE),
+Before/after sample RAW file', 129.00, 'assets/products/midnight-blue-presets.jpg', 'midnight-blue-presets.zip', 20971520, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 1, 'active', 538, NOW() - INTERVAL 216000 MINUTE),
 (3, 'N3-003', 1, 'Cyber Social Pack', 'cyber-social-pack', 'Complete social media kit with futuristic cyber layouts — 15 feed posts and 15 stories.', 'A complete social media kit featuring futuristic cyber layouts. It includes 15 feed posts and 15 story templates that share one visual system, so your grid looks consistent. Swap colours from a single adjustment layer.', '15 feed post PSDs (1080×1350)
 15 story PSDs (1080×1920)
 Global colour adjustment layer
-Free font list', 149.00, 'assets/products/cyber-social-pack.jpg', 'cyber-social-pack.zip', 301, 'Adobe Photoshop CC 2019 or newer', 0, 'active', 267, NOW() - INTERVAL 201600 MINUTE),
+Free font list', 149.00, 'assets/products/cyber-social-pack.jpg', 'cyber-social-pack.zip', 269484032, 'Adobe Photoshop CC 2019 or newer', 0, 'active', 267, NOW() - INTERVAL 201600 MINUTE),
 (4, 'N3-004', 2, 'Film Grain Pack', 'film-grain-pack', 'Authentic 35mm and 16mm film grain overlays for a raw, vintage texture.', 'Authentic 35mm and 16mm film grain overlays that give digital designs and photos a raw, vintage texture. Scanned from real film stock at high resolution. Use them as overlays in any photo editor that supports blend modes.', '24 grain overlays (PNG/JPG, 6K)
 Soft, medium and heavy intensities
-Blend-mode cheat sheet', 99.00, 'assets/products/film-grain-pack.jpg', 'film-grain-pack.zip', 302, 'Any editor with blend modes (Photoshop, Lightroom, Photopea, Affinity)', 0, 'active', 351, NOW() - INTERVAL 194400 MINUTE),
+Blend-mode cheat sheet', 99.00, 'assets/products/film-grain-pack.jpg', 'film-grain-pack.zip', 10485760, 'Any editor with blend modes (Photoshop, Lightroom, Photopea, Affinity)', 0, 'active', 351, NOW() - INTERVAL 194400 MINUTE),
 (5, 'N3-005', 4, 'Premiere Transitions', 'premiere-transitions', 'Drag-and-drop Premiere Pro transitions: glitches, light leaks and seamless zooms.', 'Drag-and-drop Premiere Pro transitions including glitches, light leaks and seamless zooms for dynamic edits. Every transition is an adjustment-layer preset, so it works on any footage resolution. Timing can be stretched without breaking the effect.', '40 transition presets (.prfpset)
 10 sound whooshes to match
-Video install tutorial', 149.00, 'assets/products/premiere-transitions.jpg', 'premiere-transitions.zip', 302, 'Adobe Premiere Pro CC 2021 or newer', 1, 'active', 489, NOW() - INTERVAL 187200 MINUTE),
+Video install tutorial', 149.00, 'assets/products/premiere-transitions.jpg', 'premiere-transitions.zip', 938475520, 'Adobe Premiere Pro CC 2021 or newer', 1, 'active', 489, NOW() - INTERVAL 187200 MINUTE),
 (6, 'N3-006', 3, 'IG Story Templates', 'ig-story-templates', 'Minimal yet futuristic Instagram story layouts — 20 editable PSDs.', 'Minimal yet futuristic Instagram story layouts, optimised for mobile engagement. 20 editable PSD files cover announcements, quotes, countdowns and product drops. Safe zones keep text clear of the Instagram interface.', '20 story PSDs (1080×1920)
 Safe-zone guides
-Matching highlight-cover icons', 129.00, 'assets/products/ig-story-templates.jpg', 'ig-story-templates.zip', 303, 'Adobe Photoshop CC 2019 or newer', 0, 'active', 302, NOW() - INTERVAL 172800 MINUTE),
+Matching highlight-cover icons', 129.00, 'assets/products/ig-story-templates.jpg', 'ig-story-templates.zip', 434110464, 'Adobe Photoshop CC 2019 or newer', 0, 'active', 302, NOW() - INTERVAL 172800 MINUTE),
 (7, 'N3-007', 4, 'VHS Overlays', 'vhs-overlays', '4K VHS static, tracking glitches and date-stamp overlays for a 90s camcorder feel.', 'Authentic 4K VHS static, tracking glitches and date-time overlays that give your footage a nostalgic 90s camcorder feel. Drop them above your clip and set the blend mode to Screen. Works in any editor that supports blend modes.', '30 overlay clips (MP4, 4K)
 Editable date-stamp title
-Blend-mode guide', 99.00, 'assets/products/vhs-overlays.jpg', 'vhs-overlays.zip', 299, 'Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut PC or After Effects', 0, 'active', 274, NOW() - INTERVAL 165600 MINUTE),
+Blend-mode guide', 99.00, 'assets/products/vhs-overlays.jpg', 'vhs-overlays.zip', 1817182208, 'Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut PC or After Effects', 0, 'active', 274, NOW() - INTERVAL 165600 MINUTE),
 (8, 'N3-008', 3, 'Event Poster Templates', 'event-poster-templates', 'Gig and event poster templates with bold type setups and metallic textures.', 'Gig and event poster templates with bold typography setups, grid systems and metallic textures, ready for your event details. Designed for print and social at the same time. Each poster has a matching square and story version.', '8 poster PSDs (A3 + 1080×1350 + 1080×1920)
 Metallic texture pack
-Print-ready export settings', 199.00, 'assets/products/event-poster-templates.jpg', 'event-poster-templates.zip', 305, 'Adobe Photoshop CC 2020 or newer', 0, 'active', 198, NOW() - INTERVAL 158400 MINUTE),
+Print-ready export settings', 199.00, 'assets/products/event-poster-templates.jpg', 'event-poster-templates.zip', 432013312, 'Adobe Photoshop CC 2020 or newer', 0, 'active', 198, NOW() - INTERVAL 158400 MINUTE),
 (9, 'N3-009', 1, 'Creator Icon Pack', 'creator-icon-pack', '50+ minimal, tech-inspired vector icons in SVG and PNG.', 'More than 50 minimal, tech-inspired vector icons for UI design, websites and app interfaces. Drawn on a 24px grid with a consistent stroke, so they sit well together. Recolour them in any vector app.', '56 icons (SVG, PNG, AI)
 24px grid, 1.5px stroke
-Figma component library', 79.00, 'assets/products/creator-icon-pack.jpg', 'creator-icon-pack.zip', 300, 'Any vector editor (Illustrator, Figma, Inkscape) or use the PNGs directly', 0, 'active', 623, NOW() - INTERVAL 151200 MINUTE),
+Figma component library', 79.00, 'assets/products/creator-icon-pack.jpg', 'creator-icon-pack.zip', 263192576, 'Any vector editor (Illustrator, Figma, Inkscape) or use the PNGs directly', 0, 'active', 623, NOW() - INTERVAL 151200 MINUTE),
 (10, 'N3-010', 1, 'Cyber Gradients', 'cyber-gradients', '25 high-resolution abstract mesh gradients for backgrounds.', '25 high-resolution abstract mesh gradients, perfect as backgrounds for branding, web design and presentations. Each one is exported at 6K and also as an editable vector mesh. The palette leans electric blue, cyan and violet.', '25 gradients (JPG, 6000×4000)
 Editable AI mesh files
-Phone + desktop wallpaper crops', 99.00, 'assets/products/cyber-gradients.jpg', 'cyber-gradients.zip', 299, 'Any image viewer; Adobe Illustrator for the editable mesh files', 0, 'active', 377, NOW() - INTERVAL 144000 MINUTE),
+Phone + desktop wallpaper crops', 99.00, 'assets/products/cyber-gradients.jpg', 'cyber-gradients.zip', 262144000, 'Any image viewer; Adobe Illustrator for the editable mesh files', 0, 'active', 377, NOW() - INTERVAL 144000 MINUTE),
 (11, 'N3-011', 1, 'Neon Glitch Text Effects', 'neon-glitch-text-effects', '12 layered PSD text effects with chromatic glitch, neon glow and scanlines.', 'Twelve layered Photoshop text effects with chromatic glitch, neon glow and CRT scanlines. Double-click the smart object, type your word, save — the effect rebuilds itself. Great for thumbnails, posters and event titles.', '12 PSD text effects
 Smart-object editing
 Matching glitch brush set
-Help guide (PDF)', 129.00, 'assets/products/placeholders/neon-glitch-text-effects.svg', 'neon-glitch-text-effects.zip', 303, 'Adobe Photoshop CC 2020 or newer', 1, 'active', 296, NOW() - INTERVAL 86400 MINUTE),
+Help guide (PDF)', 129.00, 'assets/products/placeholders/neon-glitch-text-effects.svg', 'neon-glitch-text-effects.zip', 261095424, 'Adobe Photoshop CC 2020 or newer', 1, 'active', 296, NOW() - INTERVAL 86400 MINUTE),
 (12, 'N3-012', 1, 'Halftone Texture Kit', 'halftone-texture-kit', '30 high-res halftone, dot and print textures (PNG, 6000px).', 'Thirty high-resolution halftone, dot and print textures for posters and album art. Every texture is a transparent PNG, so you can drop it over any colour. Includes coarse newspaper dots, fine screen-print patterns and torn edges.', '30 transparent PNG textures (6000px)
 Light and dark versions
-Photoshop pattern file (.PAT)', 99.00, 'assets/products/placeholders/halftone-texture-kit.svg', 'halftone-texture-kit.zip', 303, 'Any editor that supports PNG layers (Photoshop, Procreate, Canva, Photopea)', 0, 'active', 154, NOW() - INTERVAL 83520 MINUTE),
+Photoshop pattern file (.PAT)', 99.00, 'assets/products/placeholders/halftone-texture-kit.svg', 'halftone-texture-kit.zip', 260046848, 'Any editor that supports PNG layers (Photoshop, Procreate, Canva, Photopea)', 0, 'active', 154, NOW() - INTERVAL 83520 MINUTE),
 (13, 'N3-013', 1, 'Chrome Type 3D Pack', 'chrome-type-3d-pack', '15 Y2K chrome and liquid-metal 3D text styles for Photoshop.', 'Fifteen Y2K chrome and liquid-metal 3D text styles for Photoshop. Reflections, bevels and highlights are baked into layer styles, so they render fast on any laptop. Mix them with the Y2K Poster Pack for a full early-2000s look.', '15 PSD text styles
 ASL layer-style file
-6 bonus chrome backgrounds', 179.00, 'assets/products/placeholders/chrome-type-3d-pack.svg', 'chrome-type-3d-pack.zip', 303, 'Adobe Photoshop CC 2019 or newer', 0, 'active', 211, NOW() - INTERVAL 79200 MINUTE),
+6 bonus chrome backgrounds', 179.00, 'assets/products/placeholders/chrome-type-3d-pack.svg', 'chrome-type-3d-pack.zip', 258998272, 'Adobe Photoshop CC 2019 or newer', 0, 'active', 211, NOW() - INTERVAL 79200 MINUTE),
 (14, 'N3-014', 1, 'Sticker & Badge Pack', 'sticker-badge-pack', '80 streetwear-style vector stickers, badges and labels (SVG, AI, PNG).', 'Eighty streetwear-style vector stickers, badges and labels. Use them on merch mockups, social posts or printed sticker sheets. Every element is a clean vector, so it scales to any size without blurring.', '80 vector stickers (SVG, AI, EPS)
 Transparent PNGs (2000px)
-Print-ready sticker sheet layout', 69.00, 'assets/products/placeholders/sticker-badge-pack.svg', 'sticker-badge-pack.zip', 304, 'Any vector app (Illustrator, Figma, Inkscape) or Canva via PNG', 0, 'active', 488, NOW() - INTERVAL 74880 MINUTE),
+Print-ready sticker sheet layout', 69.00, 'assets/products/placeholders/sticker-badge-pack.svg', 'sticker-badge-pack.zip', 257949696, 'Any vector app (Illustrator, Figma, Inkscape) or Canva via PNG', 0, 'active', 488, NOW() - INTERVAL 74880 MINUTE),
 (15, 'N3-015', 2, 'Moody Manila Presets', 'moody-manila-presets', '10 Lightroom presets (mobile + desktop) for night-city and street photography.', 'Ten Lightroom presets made for night-city and street photography — think wet roads, jeepney lights and neon signs. They lift shadows gently and add teal-orange contrast without crushing detail. Mobile and desktop versions included.', '10 presets (.XMP desktop)
 10 presets (.DNG mobile)
 Install guide
-Sample RAW photos to practise on', 149.00, 'assets/products/placeholders/moody-manila-presets.svg', 'moody-manila-presets.zip', 303, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 1, 'active', 702, NOW() - INTERVAL 72000 MINUTE),
+Sample RAW photos to practise on', 149.00, 'assets/products/placeholders/moody-manila-presets.svg', 'moody-manila-presets.zip', 11534336, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 1, 'active', 702, NOW() - INTERVAL 72000 MINUTE),
 (16, 'N3-016', 2, 'Golden Hour Presets', 'golden-hour-presets', '8 warm, film-inspired Lightroom presets for portraits and travel.', 'Eight warm, film-inspired Lightroom presets for portraits and travel photos. They add soft golden tones while keeping skin natural. Each preset has a "lite" version for photos that are already warm.', '8 presets + 8 lite versions (.XMP)
 Mobile DNG versions
-Install guide', 129.00, 'assets/products/placeholders/golden-hour-presets.svg', 'golden-hour-presets.zip', 302, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 0, 'active', 344, NOW() - INTERVAL 69120 MINUTE),
+Install guide', 129.00, 'assets/products/placeholders/golden-hour-presets.svg', 'golden-hour-presets.zip', 6291456, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 0, 'active', 344, NOW() - INTERVAL 69120 MINUTE),
 (17, 'N3-017', 2, 'Analog Film LUTs', 'analog-film-luts', '15 .CUBE LUTs emulating classic film stocks for Premiere, Resolve and CapCut PC.', 'Fifteen .CUBE LUTs that emulate classic film stocks for video. Apply them as a creative look after your basic colour correction. Tested on footage from phones, mirrorless cameras and drones.', '15 LUTs (.CUBE, 33-point)
 Log and Rec.709 versions
-How-to-apply guide for each editor', 199.00, 'assets/products/placeholders/analog-film-luts.svg', 'analog-film-luts.zip', 299, 'Premiere Pro, DaVinci Resolve, Final Cut Pro or CapCut PC', 0, 'active', 265, NOW() - INTERVAL 66240 MINUTE),
+How-to-apply guide for each editor', 199.00, 'assets/products/placeholders/analog-film-luts.svg', 'analog-film-luts.zip', 30408704, 'Premiere Pro, DaVinci Resolve, Final Cut Pro or CapCut PC', 0, 'active', 265, NOW() - INTERVAL 66240 MINUTE),
 (18, 'N3-018', 2, 'Kodachrome-Style Mobile Presets', 'kodachrome-style-mobile-presets', '6 DNG presets for Lightroom Mobile — one-tap retro colour.', 'Six DNG presets for Lightroom Mobile that give photos a one-tap retro colour look inspired by classic slide film. Import once and they stay in your presets panel. No desktop computer needed.', '6 mobile presets (.DNG)
-Step-by-step phone install guide', 79.00, 'assets/products/placeholders/kodachrome-style-mobile-presets.svg', 'kodachrome-style-mobile-presets.zip', 311, 'Adobe Lightroom Mobile (free version works)', 0, 'active', 591, NOW() - INTERVAL 63360 MINUTE),
+Step-by-step phone install guide', 79.00, 'assets/products/placeholders/kodachrome-style-mobile-presets.svg', 'kodachrome-style-mobile-presets.zip', 25165824, 'Adobe Lightroom Mobile (free version works)', 0, 'active', 591, NOW() - INTERVAL 63360 MINUTE),
 (19, 'N3-019', 3, 'YouTube Thumbnail Kit', 'youtube-thumbnail-kit', '20 editable PSD/Canva thumbnail templates built for high click-through.', 'Twenty editable thumbnail templates built for high click-through: big readable titles, strong contrast and clear focal points. Available as PSD and Canva links, so you can edit on desktop or phone. Includes a guide on what makes thumbnails get clicked.', '20 thumbnail PSDs (1280×720)
 20 Canva template links
-Thumbnail best-practices guide', 149.00, 'assets/products/placeholders/youtube-thumbnail-kit.svg', 'youtube-thumbnail-kit.zip', 304, 'Adobe Photoshop CC 2019 or newer, or a free Canva account', 1, 'active', 433, NOW() - INTERVAL 60480 MINUTE),
+Thumbnail best-practices guide', 149.00, 'assets/products/placeholders/youtube-thumbnail-kit.svg', 'youtube-thumbnail-kit.zip', 420478976, 'Adobe Photoshop CC 2019 or newer, or a free Canva account', 1, 'active', 433, NOW() - INTERVAL 60480 MINUTE),
 (20, 'N3-020', 3, 'Resume & Portfolio Templates', 'resume-portfolio-templates', '6 clean resume and portfolio layouts (Canva, Figma, DOCX) for students and creatives.', 'Six clean resume and portfolio layouts for students and creatives applying for internships or first jobs. Each design comes in Canva, Figma and Word formats. They are ATS-friendly: real text, no text-in-images.', '6 resume designs (Canva, Figma, DOCX)
 3 one-page portfolio layouts
 Cover letter template
-Writing tips sheet', 129.00, 'assets/products/placeholders/resume-portfolio-templates.svg', 'resume-portfolio-templates.zip', 308, 'Canva (free), Figma (free) or Microsoft Word', 0, 'active', 512, NOW() - INTERVAL 57600 MINUTE),
+Writing tips sheet', 129.00, 'assets/products/placeholders/resume-portfolio-templates.svg', 'resume-portfolio-templates.zip', 419430400, 'Canva (free), Figma (free) or Microsoft Word', 0, 'active', 512, NOW() - INTERVAL 57600 MINUTE),
 (21, 'N3-021', 3, 'Org Pubmat Template Pack', 'org-pubmat-template-pack', '25 student-organization pubmat templates for Canva and PSD.', 'Twenty-five publication-material templates made for student organizations: announcements, events, congratulations posts and quote cards. Every template follows one style system, so your org page stays consistent all semester. Includes editable Canva and PSD versions.', '25 pubmat templates (Canva + PSD)
 Square and story sizes
 Org colour-swap guide
-Caption writing checklist', 199.00, 'assets/products/placeholders/org-pubmat-template-pack.svg', 'org-pubmat-template-pack.zip', 306, 'Canva (free) or Adobe Photoshop CC 2019 or newer', 1, 'active', 655, NOW() - INTERVAL 54720 MINUTE),
+Caption writing checklist', 199.00, 'assets/products/placeholders/org-pubmat-template-pack.svg', 'org-pubmat-template-pack.zip', 418381824, 'Canva (free) or Adobe Photoshop CC 2019 or newer', 1, 'active', 655, NOW() - INTERVAL 54720 MINUTE),
 (22, 'N3-022', 3, 'Brand Identity Starter Kit', 'brand-identity-starter-kit', 'Logo grid, colour palette, typography sheet and social kit templates in Figma.', 'A Figma starter kit for building a small brand identity: logo construction grid, colour palette sheet, typography scale and social media kit templates. Duplicate the file and fill in your brand. Ideal for freelancers presenting their first brand guide.', 'Figma file with 12 brand-guide pages
 Logo grid + clear-space templates
 Social media kit (6 templates)
-Client presentation deck', 249.00, 'assets/products/placeholders/brand-identity-starter-kit.svg', 'brand-identity-starter-kit.zip', 305, 'Figma (free plan works)', 0, 'active', 187, NOW() - INTERVAL 51840 MINUTE),
+Client presentation deck', 249.00, 'assets/products/placeholders/brand-identity-starter-kit.svg', 'brand-identity-starter-kit.zip', 417333248, 'Figma (free plan works)', 0, 'active', 187, NOW() - INTERVAL 51840 MINUTE),
 (23, 'N3-023', 4, 'Lyric Video Templates', 'lyric-video-templates', '8 kinetic-typography lyric video templates for After Effects.', 'Eight kinetic-typography lyric video templates for After Effects. Paste your lyrics, set the beat markers and render. Each template has full-HD and vertical versions for Reels and TikTok.', '8 AEP templates (1080p + 9:16)
 Beat-marker tutorial
-Free font list', 199.00, 'assets/products/placeholders/lyric-video-templates.svg', 'lyric-video-templates.zip', 303, 'Adobe After Effects CC 2021 or newer (no plugins needed)', 0, 'active', 143, NOW() - INTERVAL 48960 MINUTE),
+Free font list', 199.00, 'assets/products/placeholders/lyric-video-templates.svg', 'lyric-video-templates.zip', 982515712, 'Adobe After Effects CC 2021 or newer (no plugins needed)', 0, 'active', 143, NOW() - INTERVAL 48960 MINUTE),
 (24, 'N3-024', 4, 'Light Leaks & Lens Flares', 'light-leaks-lens-flares', '40 4K light leak, flare and dust overlays (MP4, screen blend mode).', 'Forty 4K light leak, lens flare and dust overlays shot on real lenses. Put them on top of your footage and set the blend mode to Screen or Add. They work in every editor, including mobile apps that support overlays.', '40 overlay clips (MP4, 4K)
 Preview contact sheet
-Blend-mode guide', 129.00, 'assets/products/placeholders/light-leaks-lens-flares.svg', 'light-leaks-lens-flares.zip', 307, 'Any video editor with blend modes (Premiere, Resolve, Final Cut, CapCut)', 0, 'active', 298, NOW() - INTERVAL 46080 MINUTE),
+Blend-mode guide', 129.00, 'assets/products/placeholders/light-leaks-lens-flares.svg', 'light-leaks-lens-flares.zip', 1421869056, 'Any video editor with blend modes (Premiere, Resolve, Final Cut, CapCut)', 0, 'active', 298, NOW() - INTERVAL 46080 MINUTE),
 (25, 'N3-025', 4, 'Smooth Zoom Transitions', 'smooth-zoom-transitions', '30 drag-and-drop zoom, spin and whip transitions for Premiere Pro and CapCut PC.', 'Thirty drag-and-drop zoom, spin and whip transitions for fast, energetic edits. Motion blur is built in, so cuts feel smooth even at 24fps. Includes both Premiere Pro presets and CapCut PC project files.', '30 transitions (Premiere presets)
 CapCut PC project versions
-Install tutorial', 149.00, 'assets/products/placeholders/smooth-zoom-transitions.svg', 'smooth-zoom-transitions.zip', 304, 'Adobe Premiere Pro CC 2021 or newer, or CapCut PC', 0, 'active', 366, NOW() - INTERVAL 43200 MINUTE),
+Install tutorial', 149.00, 'assets/products/placeholders/smooth-zoom-transitions.svg', 'smooth-zoom-transitions.zip', 1861222400, 'Adobe Premiere Pro CC 2021 or newer, or CapCut PC', 0, 'active', 366, NOW() - INTERVAL 43200 MINUTE),
 (26, 'N3-026', 4, 'Animated Lower Thirds', 'animated-lower-thirds', '20 minimal animated name/title bars (MOGRT for Premiere, AEP for After Effects).', 'Twenty minimal animated lower thirds for interviews, vlogs and school presentations. Edit names, colours and timing straight from the Essential Graphics panel. Clean design that stays readable on small phone screens.', '20 MOGRT files for Premiere Pro
 20 AEP versions for After Effects
-Customisation guide', 99.00, 'assets/products/placeholders/animated-lower-thirds.svg', 'animated-lower-thirds.zip', 304, 'Adobe Premiere Pro CC 2021+ or After Effects CC 2021+', 0, 'active', 241, NOW() - INTERVAL 40320 MINUTE),
+Customisation guide', 99.00, 'assets/products/placeholders/animated-lower-thirds.svg', 'animated-lower-thirds.zip', 727711744, 'Adobe Premiere Pro CC 2021+ or After Effects CC 2021+', 0, 'active', 241, NOW() - INTERVAL 40320 MINUTE),
 (27, 'N3-027', 5, 'Cinematic SFX Bundle', 'cinematic-sfx-bundle', '150 royalty-free whooshes, hits, risers and glitch sounds (WAV, 48kHz).', 'One hundred fifty royalty-free sound effects for trailers, reels and transitions: whooshes, impacts, risers, glitches and UI clicks. Every file is mastered, trimmed and named by type. Use them in personal and commercial projects.', '150 sound effects (WAV, 48kHz/24-bit)
 Organised by category
-Royalty-free licence certificate', 179.00, 'assets/products/placeholders/cinematic-sfx-bundle.svg', 'cinematic-sfx-bundle.zip', 303, 'Any audio or video editor that imports WAV files', 1, 'active', 547, NOW() - INTERVAL 37440 MINUTE),
+Royalty-free licence certificate', 179.00, 'assets/products/placeholders/cinematic-sfx-bundle.svg', 'cinematic-sfx-bundle.zip', 149946368, 'Any audio or video editor that imports WAV files', 1, 'active', 547, NOW() - INTERVAL 37440 MINUTE),
 (28, 'N3-028', 5, 'Lo-Fi Beats for Creators', 'lo-fi-beats-for-creators', '10 royalty-free lo-fi tracks with loopable 30s cuts, for vlogs and reels.', 'Ten royalty-free lo-fi background tracks with loopable 30-second cuts for vlogs, study videos and reels. Each track comes as a full version and a shorter edit. Safe to use on YouTube, TikTok and Instagram.', '10 full tracks (WAV + MP3)
 10 loopable 30s cuts
-Licence certificate for monetised videos', 149.00, 'assets/products/placeholders/lo-fi-beats-for-creators.svg', 'lo-fi-beats-for-creators.zip', 305, 'Any audio or video editor that imports WAV/MP3 files', 0, 'active', 318, NOW() - INTERVAL 34560 MINUTE),
+Licence certificate for monetised videos', 149.00, 'assets/products/placeholders/lo-fi-beats-for-creators.svg', 'lo-fi-beats-for-creators.zip', 85983232, 'Any audio or video editor that imports WAV/MP3 files', 0, 'active', 318, NOW() - INTERVAL 34560 MINUTE),
 (29, 'N3-029', 6, 'Phone & Laptop Mockups', 'phone-laptop-mockups', '12 smart-object PSD mockups (phone, laptop, tablet) for app and web designs.', 'Twelve smart-object mockups for showing app and web designs on a phone, laptop or tablet. Paste your screenshot into the smart object and the perspective, reflections and shadows update automatically. Backgrounds are on separate layers.', '12 PSD mockups (5000px)
 Smart-object screens
-Separate shadow + background layers', 129.00, 'assets/products/placeholders/phone-laptop-mockups.svg', 'phone-laptop-mockups.zip', 305, 'Adobe Photoshop CC 2019 or newer (or Photopea, free)', 0, 'active', 276, NOW() - INTERVAL 31680 MINUTE),
+Separate shadow + background layers', 129.00, 'assets/products/placeholders/phone-laptop-mockups.svg', 'phone-laptop-mockups.zip', 472907776, 'Adobe Photoshop CC 2019 or newer (or Photopea, free)', 0, 'active', 276, NOW() - INTERVAL 31680 MINUTE),
 (30, 'N3-030', 6, 'Streetwear Apparel Mockups', 'streetwear-apparel-mockups', '10 PSD t-shirt, hoodie and tote bag mockups with realistic folds and shadows.', 'Ten PSD mockups for t-shirts, hoodies and tote bags with realistic folds, shadows and fabric texture. Change the garment colour with one click and drop your print into the smart object. Perfect for merch drops and org shirts.', '10 PSD apparel mockups (4500px)
 One-click colour change
-Smart-object print areas', 179.00, 'assets/products/placeholders/streetwear-apparel-mockups.svg', 'streetwear-apparel-mockups.zip', 305, 'Adobe Photoshop CC 2019 or newer (or Photopea, free)', 0, 'active', 233, NOW() - INTERVAL 28800 MINUTE);
+Smart-object print areas', 179.00, 'assets/products/placeholders/streetwear-apparel-mockups.svg', 'streetwear-apparel-mockups.zip', 597688320, 'Adobe Photoshop CC 2019 or newer (or Photopea, free)', 0, 'active', 233, NOW() - INTERVAL 28800 MINUTE);
 
 INSERT INTO orders (id, order_no, user_id, subtotal, discount, total, payment_method, payment_ref, status, admin_note, created_at, updated_at) VALUES
 (1, 'N3-2026-000001', 4, 398.00, 0.00, 398.00, 'card', 'CA-DEMO-934800', 'completed', NULL, NOW() - INTERVAL 40824 MINUTE, NOW() - INTERVAL 40536 MINUTE),

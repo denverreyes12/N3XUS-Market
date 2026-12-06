@@ -24,6 +24,8 @@ $pageDescription = $pageDescription ?? 'Presets, templates, overlays, sound effe
     <meta property="og:title" content="<?= e($fullTitle) ?>">
     <meta property="og:description" content="<?= e($pageDescription) ?>">
     <meta property="og:type" content="website">
+<?php if (!empty($pageImage)): ?>    <meta property="og:image" content="<?= e($pageImage) ?>">
+<?php endif; ?>
     <link rel="icon" href="<?= e(asset('assets/img/favicon.svg')) ?>" type="image/svg+xml">
     <link rel="preload" href="<?= e(url('assets/fonts/PLANK___.TTF')) ?>" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="<?= e(asset('assets/css/app.css')) ?>">

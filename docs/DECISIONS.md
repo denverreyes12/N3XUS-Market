@@ -33,3 +33,18 @@ Newest phases are at the bottom.
 | D19 | Changing email, password or security question requires the current password. Changing the password cancels any open reset codes. | Protects an account left logged in on a shared computer. |
 | D20 | Logout is POST-only with a CSRF token. A GET to `logout.php` just goes home. | Other sites can't log people out with a hidden link or image. |
 | D21 | Nav text labels ("Cart", your name) hide between 1024–1279 px, where the centered nav pills need the room. | They overlapped at 1024 px when logged in. |
+
+## Phase 3 — Store, cart, checkout, orders
+
+| # | Decision | Why |
+|---|---|---|
+| D22 | Seeded products list a **realistic file size** for the full pack. The demo `.zip` itself is a ~300-byte placeholder. Uploading a real file in Admin → Products records its true size. | "300 B" on a ₱199 pack looked like a bug during the demo. |
+| D23 | The live search gets **server-rendered card HTML** from `api/products.php` (plus the JSON items). | One template (`partials/product-card.php`) for pages and JS, so owned/wishlist states and escaping are always identical. |
+| D24 | Category chips are normal links (full page load). Typing and sorting update live. | The page title and category description change with the category, and it works without JS. |
+| D25 | Checkout sends the total the customer saw (`expected_total`). If a price changed in the meantime, the order is not placed and the new total is shown. | Customers are never charged a price they didn't see. Prices still always come from the database. |
+| D26 | Each payment method has its own reference format (GCash 13 digits, Maya 12 chars, card `1234-123456`, bank 8–20 chars). | Realistic validation for a simulated payment, and admins can match references quickly. |
+| D27 | The order is created in one transaction: a temporary `order_no` is inserted, then replaced by `N3-<year>-<id>`. | The order number needs the auto-increment id. The UNIQUE key stays valid the whole time. |
+| D28 | Reviews: one per customer per product, only for paid/completed buyers. Editing your review keeps a moderator's "hidden" status. | Matches the brief's "buyers only" rule. A hidden review can't be un-hidden by editing it. |
+| D29 | The CSRF failure for JavaScript calls returns **HTTP 403** (not 419). | Apache turns the non-standard 419 code into a 500 error. |
+| D30 | Contact form spam protection: CSRF + hidden honeypot field + max 5 messages per session per hour. | No CAPTCHA service needed (free hosting, privacy). |
+| D31 | The product page shows one large preview (opens full size) instead of a multi-image gallery. | Each product has one image in the schema. Admins replace it from Admin → Products. |

@@ -32,15 +32,16 @@ function csrf_valid(): bool
 
 /**
  * Stop the request if the token is missing/wrong.
- * Pages get a flash message + redirect back; APIs get a JSON 419 error.
+ * Pages get a flash message + redirect back; JavaScript calls get a JSON 403 error.
  */
 function csrf_verify(string $backTo = 'index.php'): void
 {
     if (csrf_valid()) {
         return;
     }
-    if (is_api_request() || is_ajax()) {
-        json_response(false, 'Your session expired. Refresh the page and try again.', null, 419);
+    // JavaScript calls get JSON; plain form posts (also to /api/ when JS is off) go back with a message.
+    if (is_ajax()) {
+        json_response(false, 'Your session expired. Refresh the page and try again.', null, 403); // 403, not 419: Apache turns unknown codes into 500
     }
     flash('error', 'Your session expired. Please try again.');
     redirect($backTo);

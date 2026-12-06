@@ -410,6 +410,12 @@
     $('[data-qv-software]', dlg).textContent = p.software ? 'Works with: ' + p.software : '';
     p.included.slice(0, 4).forEach((line) => { const li = document.createElement('li'); li.textContent = '• ' + line; $('[data-qv-included]', dlg).appendChild(li); });
     $('[data-qv-link]', dlg).href = p.url;
+    // Already bought (or waiting for payment check)? Show that instead of "Add to cart".
+    const qvState = $('[data-qv-state]', dlg), qvBtn = $('[data-qv-add]', dlg);
+    qvBtn.hidden = !!p.state;
+    qvState.hidden = !p.state;
+    qvState.textContent = p.state === 'owned' ? 'Owned · Download' : p.state === 'pending' ? 'Payment being verified' : '';
+    const qvLabel = $('[data-btn-label]', qvBtn); if (qvLabel) qvLabel.textContent = 'Add to cart';
   });
   const qvAdd = $('[data-qv-add]');
   if (qvAdd) qvAdd.addEventListener('click', async () => {
@@ -503,6 +509,12 @@
     field.addEventListener('input', update); update();
   });
 
+  // Checkout: show the reference format of the chosen payment method
+  $$('input[data-ref-hint]').forEach((radio) => radio.addEventListener('change', () => {
+    const out = $('[data-ref-hint-out]');
+    if (out) out.textContent = radio.dataset.refHint;
+  }));
+
   // Prevent double submits on normal forms
   document.addEventListener('submit', (e) => {
     const form = e.target;
@@ -512,74 +524,50 @@
   });
 
   // ------------------------------------------------- 8. Live product search
+  // The form works without JS (normal GET). With JS, results update as you type.
+  // Cards come back from api/products.php already rendered (and escaped) by the same
+  // PHP partial the page uses, so owned / wishlist states always match.
   const filterForm = $('#catalog-filters');
   const grid = $('#product-results');
-  const tpl = $('#product-card-template');
-  if (filterForm && grid && tpl) {
-    let timer, controllerSeq = 0;
+  if (filterForm && grid) {
+    let timer, seqCounter = 0;
     const countEl = $('#result-count');
     const pager = $('#product-pagination');
+    const empty = $('#no-results');
 
-    const fillCard = (p) => {
-      const node = tpl.content.firstElementChild.cloneNode(true);
-      $$('[data-href]', node).forEach((a) => { a.href = p.url; });
-      const img = $('[data-img]', node); img.src = p.image; img.alt = p.name + ' preview image';
-      $('[data-name]', node).textContent = p.name;
-      $('[data-category]', node).textContent = p.category;
-      $('[data-price]', node).textContent = p.price_label;
-      $('[data-short]', node).textContent = p.short_desc;
-      $('[data-rating]', node).textContent = p.review_count ? `★ ${p.rating.toFixed(1)} (${p.review_count})` : 'New';
-      $$('[name="product_id"]', node).forEach((i) => { i.value = p.id; });
-      const qv = $('[data-quick-view]', node); if (qv) { qv.dataset.quickView = p.slug; qv.setAttribute('aria-label', 'Quick view ' + p.name); }
-      const add = $('[data-add-label]', node); if (add) add.setAttribute('aria-label', 'Add ' + p.name + ' to cart');
-      const csrf = $$('[name="csrf_token"]', node); csrf.forEach((i) => { i.value = CSRF(); });
-      return node;
-    };
-
-    const renderPager = (page, pages, params) => {
-      if (!pager) return;
-      pager.replaceChildren();
-      if (pages <= 1) return;
-      for (let i = 1; i <= pages; i++) {
-        const el = document.createElement(i === page ? 'span' : 'a');
-        el.textContent = i;
-        if (i === page) el.setAttribute('aria-current', 'page');
-        else { params.set('page', i); el.href = '?' + params.toString(); }
-        pager.appendChild(el);
-      }
-    };
-
-    const run = async (page = 1) => {
+    const run = async () => {
       const params = new URLSearchParams(new FormData(filterForm));
-      [...params.keys()].forEach((k) => { if (!params.get(k)) params.delete(k); });
-      if (page > 1) params.set('page', page); else params.delete('page');
-      const seq = ++controllerSeq;
+      [...params.keys()].forEach((k) => { if (!params.get(k) || (k === 'sort' && params.get(k) === 'newest')) params.delete(k); });
+      const seq = ++seqCounter;
       grid.setAttribute('aria-busy', 'true');
       const res = await api('api/products.php?' + params.toString());
-      if (seq !== controllerSeq) return; // a newer search started — ignore this answer
+      if (seq !== seqCounter) return; // a newer search started: ignore this answer
       grid.setAttribute('aria-busy', 'false');
       if (!res.ok) { toast(res.body.message, 'error'); return; }
       const d = res.body.data;
-      grid.replaceChildren();
-      $('#no-results').hidden = d.items.length > 0;
-      d.items.forEach((p) => grid.appendChild(fillCard(p)));
+      grid.innerHTML = d.html;
+      $$('.reveal', grid).forEach((el) => el.classList.add('is-visible'));
+      if (empty) empty.hidden = d.total > 0;
+      grid.hidden = d.total === 0;
       if (countEl) countEl.textContent = d.total === 1 ? '1 product' : `${d.total} products`;
-      $$('[data-category-chip]').forEach((chip) => chip.setAttribute('aria-current', chip.dataset.categoryChip === (params.get('category') || '') ? 'true' : 'false'));
-      history.replaceState(null, '', '?' + params.toString());
-      renderPager(d.page, d.pages, params);
+      if (pager) pager.innerHTML = d.pagination_html;
+      // Keep the search text when switching category.
+      $$('[data-category-chip]').forEach((chip) => {
+        const u = new URL(chip.href);
+        if (params.get('q')) u.searchParams.set('q', params.get('q')); else u.searchParams.delete('q');
+        chip.href = u.toString();
+      });
+      const qs = params.toString();
+      history.replaceState(null, '', qs ? '?' + qs : window.location.pathname);
     };
 
     filterForm.addEventListener('input', (e) => {
       if (e.target.name !== 'q') return;
       clearTimeout(timer);
-      timer = setTimeout(() => run(1), 300);
+      timer = setTimeout(run, 300);
     });
-    filterForm.addEventListener('change', (e) => { if (e.target.name !== 'q') run(1); });
-    filterForm.addEventListener('submit', (e) => { e.preventDefault(); run(1); });
-    $$('[data-category-chip]').forEach((chip) => chip.addEventListener('click', (e) => {
-      e.preventDefault();
-      filterForm.querySelector('[name="category"]').value = chip.dataset.categoryChip;
-      run(1);
-    }));
+    filterForm.addEventListener('change', (e) => { if (e.target.name !== 'q') run(); });
+    filterForm.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); run(); });
+    // Category chips are normal links (full page load) so the heading and description update too.
   }
 })();

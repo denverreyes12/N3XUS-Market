@@ -78,8 +78,8 @@ $year = date('Y');
 <dialog id="quick-view" class="modal" aria-labelledby="qv-title">
     <div class="relative grid max-h-[calc(100dvh-2rem)] overflow-y-auto md:grid-cols-2">
         <button type="button" class="dialog-close absolute right-3 top-3 z-10 bg-void/70" data-dialog-close aria-label="Close preview"><?= icon('x', 'w-5 h-5') ?></button>
-        <div class="aspect-[4/3] bg-deep md:aspect-auto">
-            <img data-qv-image src="" alt="" class="h-full w-full object-cover" width="800" height="600">
+        <div class="flex items-center bg-deep">
+            <img data-qv-image src="" alt="" class="aspect-[4/3] w-full object-cover" width="800" height="600">
         </div>
         <div class="flex flex-col gap-3 p-6 sm:p-8">
             <p class="tech-label text-y2k-light" data-qv-category></p>
@@ -90,7 +90,8 @@ $year = date('Y');
             <ul class="space-y-1.5 text-sm text-ink-dim" data-qv-included></ul>
             <p class="text-[0.8125rem] text-ink-faint" data-qv-software></p>
             <div class="mt-auto flex flex-col gap-2 pt-3 sm:flex-row">
-                <button type="button" class="btn btn-primary flex-1" data-qv-add><?= icon('cart', 'w-4 h-4') ?> Add to cart</button>
+                <button type="button" class="btn btn-primary flex-1" data-qv-add><?= icon('cart', 'w-4 h-4') ?> <span data-btn-label>Add to cart</span></button>
+                <a href="<?= e(url('orders.php')) ?>" class="btn btn-primary flex-1" data-qv-state hidden></a>
                 <a href="<?= e(url('products.php')) ?>" class="btn btn-secondary flex-1" data-qv-link>Full details</a>
             </div>
         </div>

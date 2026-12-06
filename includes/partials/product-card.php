@@ -13,7 +13,7 @@ $wishIds = $wishIds ?? [];
 $pid = (int)$p['id'];
 $state = $owned[$pid] ?? null;
 $inWish = in_array($pid, $wishIds, true);
-$back = e(safe_internal_path(substr($_SERVER['REQUEST_URI'] ?? '', strlen(BASE_URL)), 'products.php'));
+$back = e($cardBack ?? safe_internal_path(substr($_SERVER['REQUEST_URI'] ?? '', strlen(BASE_URL)), 'products.php'));
 ?>
 <article class="product-card reveal">
     <div class="product-media">

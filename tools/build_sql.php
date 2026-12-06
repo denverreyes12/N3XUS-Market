@@ -106,9 +106,12 @@ foreach ($data['products'] as $idx => $p) {
     $image = $image ?? "assets/products/placeholders/$slug.svg";
     $zip = "$root/storage/downloads/$slug.zip";
     $products[$id] = ['name' => $name, 'price' => $price];
+    // Listed size of the full pack (the demo .zip is only a ~300-byte placeholder; see DECISIONS D22).
+    $sizeMb = ['graphics' => [40, 260], 'presets' => [2, 30], 'templates' => [60, 420], 'video' => [300, 1800], 'audio' => [80, 650], 'mockups' => [120, 900]][$cat] ?? [10, 100];
+    $listedSize = (int)round((($id * 7919) % ($sizeMb[1] - $sizeMb[0]) + $sizeMb[0]) * 1048576 * 1.0);
     $rows[] = sprintf('(%d, %s, %d, %s, %s, %s, %s, %s, %.2F, %s, %s, %d, %s, %d, %s, %d, %s)',
         $id, s($sku), $catIds[$cat], s($name), s($slug), s($short), s($desc), s(implode("\n", $incl)), $price,
-        s($image), s("$slug.zip"), is_file($zip) ? filesize($zip) : 0, s($soft), $featured, "'active'", $downloads, ago($days));
+        s($image), s("$slug.zip"), is_file($zip) ? $listedSize : 0, s($soft), $featured, "'active'", $downloads, ago($days));
 }
 $out[] = "INSERT INTO products (id, sku, category_id, name, slug, short_desc, description, whats_included, price, image, file_path, file_size, software_req, is_featured, status, downloads_count, created_at) VALUES";
 $out[] = implode(",\n", $rows) . ";";

@@ -2,7 +2,7 @@
 /**
  * Custom "page not found" page. .htaccess sends every unknown URL here.
  */
-require __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/includes/bootstrap.php'; // require_once: other pages include this file for their own 404s
 http_response_code(404);
 
 $pageTitle = 'Page not found';
