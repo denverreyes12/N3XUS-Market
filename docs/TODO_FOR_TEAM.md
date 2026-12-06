@@ -26,7 +26,20 @@ The 20 newer products use generated placeholder images. To replace one, go to **
 ## 4. Section / course
 Set to **BSIT 3-2, Web Development** in `config/app.php` (`APP_COURSE`). Change it there if needed.
 
-## 5. Hosting, screenshots, presentation
-- Hosting steps: `docs/DEPLOYMENT.md`
-- Screenshot checklist: `docs/SCREENSHOTS.md`
-- Demo script and likely questions: `docs/PRESENTATION_GUIDE.md`
+## 5. GitHub collaborators
+The repo owner adds each member: GitHub repo → **Settings → Collaborators → Add people**. Each member accepts the email invite. See README → Contributing.
+
+## 6. Hosting (InfinityFree)
+Follow `docs/DEPLOYMENT.md`. You type the hosting password yourself, only in the InfinityFree pages, FileZilla and the server's `config/config.php`. After deploying:
+- change the admin password (`/account.php?tab=security`);
+- set the real support email (Admin → Settings).
+
+## 7. Screenshots and Lighthouse
+- Take the shots listed in `docs/SCREENSHOTS.md`.
+- Run Chrome DevTools → **Lighthouse** on the home and products pages and add the scores to `docs/TEST_REPORT.md`. Lighthouse wasn't installed during development, so equivalent browser measurements were used.
+
+## 8. Real product files (optional)
+The downloadable ZIPs in `storage/downloads/` are small demo files. To sell real packs, upload each real ZIP (max 8 MB) in Admin → Products → Edit.
+
+## 9. Presentation
+Demo script and likely questions: `docs/PRESENTATION_GUIDE.md`.
