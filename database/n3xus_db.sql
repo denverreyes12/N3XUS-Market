@@ -142,6 +142,7 @@ CREATE TABLE orders (
   total           DECIMAL(10,2) NOT NULL,
   payment_method  ENUM('gcash','maya','card','bank') NOT NULL,
   payment_ref     VARCHAR(60)  NOT NULL,
+  receipt_path    VARCHAR(255) NULL,
   status          ENUM('pending','paid','completed','cancelled','refunded') NOT NULL DEFAULT 'pending',
   admin_note      VARCHAR(500) NULL,
   created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

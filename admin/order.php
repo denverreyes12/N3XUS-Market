@@ -56,6 +56,78 @@ admin_start('Order ' . $order['order_no'], 'orders.php');
             </dl>
         </section>
 
+        <!-- Display receipt if available -->
+        <?php if (!empty($order['receipt_path'])): ?>
+            <?php $receiptUrl = url('admin/receipt.php?id=' . (int)$order['id']); ?>
+
+            <section class="panel panel-pad" aria-labelledby="receipt-title">
+                <h2 id="receipt-title" class="font-semibold text-white">Payment receipt</h2>
+
+                <p class="mt-2 text-sm text-ink-faint">
+                    Receipt uploaded by the customer. Click to enlarge.
+                </p>
+
+                <button
+                    type="button"
+                    id="receipt-preview-button"
+                    class="mt-4 flex h-20 w-24 items-center justify-center overflow-hidden rounded-xl border-2 border-white/20 bg-black/20 p-2"
+                    aria-label="Enlarge payment receipt"
+                >
+                    <img
+                        src="<?= e($receiptUrl) ?>"
+                        alt="Customer payment receipt"
+                        class="max-h-full max-w-full object-contain"
+                    >
+                </button>
+
+                <dialog id="receipt-dialog" class="modal">
+                    <div class="flex items-center justify-between gap-4 p-4">
+                        <h3 class="font-semibold text-white">Payment receipt</h3>
+
+                        <button
+                            type="button"
+                            id="receipt-close-button"
+                            class="btn btn-secondary btn-sm"
+                        >
+                            Close
+                        </button>
+                    </div>
+
+                    <div class="flex max-h-[75vh] w-full items-center justify-center overflow-auto px-4 pb-4">
+                        <img
+                            src="<?= e($receiptUrl) ?>"
+                            alt="Full-size customer payment receipt"
+                            class="mx-auto block max-h-[75vh] max-w-full object-contain"
+                        >
+                    </div>
+                </dialog>
+
+                <script>
+                    (() => {
+                        const previewButton = document.getElementById('receipt-preview-button');
+                        const dialog = document.getElementById('receipt-dialog');
+                        const closeButton = document.getElementById('receipt-close-button');
+
+                        if (!previewButton || !dialog || !closeButton) return;
+
+                        previewButton.addEventListener('click', () => {
+                            dialog.showModal();
+                        });
+
+                        closeButton.addEventListener('click', () => {
+                            dialog.close();
+                        });
+
+                        dialog.addEventListener('click', (event) => {
+                            if (event.target === dialog) {
+                                dialog.close();
+                            }
+                        });
+                    })();
+                </script>
+            </section>
+        <?php endif; ?>
+
         <section class="panel panel-pad" aria-labelledby="items-title">
             <h2 id="items-title" class="font-semibold text-white">Items (<?= count($items) ?>)</h2>
             <ul class="mt-4 divide-y divide-white/5">
