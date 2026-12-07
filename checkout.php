@@ -112,7 +112,68 @@ require __DIR__ . '/includes/header.php';
             <fieldset class="panel panel-pad" aria-describedby="pm-help">
                 <legend class="sr-only">Payment method</legend>
                 <h2 class="text-lg font-semibold text-white" aria-hidden="true">Payment method</h2>
-                <p id="pm-help" class="help mt-1">Pay with your chosen method first, then enter the reference number you received.</p>
+                
+                <details class="mt-3 rounded-xl border border-white/10 bg-white/5">
+                    <summary class="cursor-pointer select-none p-4 text-sm font-semibold text-white hover:text-y2k-light">
+                        View Payment Instructions
+                    </summary>
+
+                    <div class="border-t border-white/10 p-4">
+                        <div class="space-y-5 text-sm">
+                            <div>
+                                <p class="font-semibold text-white">GCash</p>
+                                <ol style="list-style-type: decimal; padding-left: 1.5rem; margin-top: 0.5rem; color: var(--ink-dim);">
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Open your GCash application.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Select <strong>Send Money</strong>.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Enter the recipient number: <strong>0961-591-92XX</strong>.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Enter the order total as the amount.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Proceed with the transaction.</li>
+                                    <li style="padding-left: 0.25rem;">Copy the transaction reference number and enter it in the checkout form below.</li>
+                                </ol>
+                            </div>
+
+                            <div>
+                                <p class="font-semibold text-white">Maya</p>
+                                <ol style="list-style-type: decimal; padding-left: 1.5rem; margin-top: 0.5rem; color: var(--ink-dim);">
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Open your Maya application.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Select the option to send money.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Enter the recipient number: <strong>0961-591-92XX</strong>.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Enter the order total as the amount.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Proceed with the transaction.</li>
+                                    <li style="padding-left: 0.25rem;">Copy the transaction reference number and enter it in the checkout form below.</li>
+                                </ol>
+                            </div>
+
+                            <div>
+                                <p class="font-semibold text-white">Card</p>
+                                <ol style="list-style-type: decimal; padding-left: 1.5rem; margin-top: 0.5rem; color: var(--ink-dim);">
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Select the card payment option.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Use the card details provided for testing.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Enter the required card information.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Proceed with the payment.</li>
+                                    <li style="padding-left: 0.25rem;">Copy the displayed transaction reference number and enter it below.</li>
+                                </ol>
+                            </div>
+
+                            <div>
+                                <p class="font-semibold text-white">Bank Transfer</p>
+                                <ol style="list-style-type: decimal; padding-left: 1.5rem; margin-top: 0.5rem; color: var(--ink-dim);">
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Open your banking application.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Select <strong>Transfer Money</strong>.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Enter the bank account number: <strong>0000-0000-0000</strong>.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Enter the order total as the amount.</li>
+                                    <li style="padding-left: 0.25rem; margin-bottom: 0.25rem;">Proceed with the transaction.</li>
+                                    <li style="padding-left: 0.25rem;">Copy the bank transaction reference number and enter it below.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-xs text-ink-dim">
+                            These are fictional demo payment details for testing. No real money should be sent.
+                        </p>
+                    </div>
+                </details>
+
                 <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <?php foreach ($methods as $key => [$label, $hint]): ?>
                         <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-4 transition-colors hover:border-white/25 has-[:checked]:border-y2k-light has-[:checked]:bg-y2k-blue/10">
