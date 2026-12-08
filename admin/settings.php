@@ -60,7 +60,7 @@ admin_start('Settings', 'settings.php');
             <div class="flex justify-between gap-3"><dt>Store name</dt><dd class="text-right text-white"><?= e(APP_NAME) ?></dd></div>
             <div class="flex justify-between gap-3"><dt>Team</dt><dd class="text-right text-white"><?= e(APP_TEAM) ?></dd></div>
             <div class="flex justify-between gap-3"><dt>Course</dt><dd class="text-right text-white"><?= e(APP_COURSE) ?></dd></div>
-            <div class="flex justify-between gap-3"><dt>Currency</dt><dd class="text-right text-white"><?= e(CURRENCY_SYMBOL) ?></dd></div>
+            <div class="flex justify-between gap-3"><dt>Currency</dt><dd class="text-right text-white"><?= e(STORE_CURRENCY_SYMBOL) ?></dd></div>
             <div class="flex justify-between gap-3"><dt>Session timeout</dt><dd class="text-right text-white"><?= SESSION_IDLE_TIMEOUT / 60 ?> min</dd></div>
             <div class="flex justify-between gap-3"><dt>Max image upload</dt><dd class="text-right text-white"><?= e(format_bytes(MAX_IMAGE_BYTES)) ?></dd></div>
             <div class="flex justify-between gap-3"><dt>Max product file</dt><dd class="text-right text-white"><?= e(format_bytes(MAX_PRODUCT_FILE_BYTES)) ?></dd></div>

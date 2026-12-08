@@ -213,7 +213,7 @@ admin_start($isNew ? 'New product' : 'Edit product', 'products.php',
                 <?= field_error($errors, 'category_id') ?>
             </div>
             <div class="field">
-                <label class="label" for="price">Price (<?= e(CURRENCY_SYMBOL) ?>)</label>
+                <label class="label" for="price">Price (<?= e(STORE_CURRENCY_SYMBOL) ?>)</label>
                 <input class="input" type="number" id="price" name="price" value="<?= old($old, 'price') ?>" min="0" max="99999" step="0.01" required inputmode="decimal"<?= field_aria($errors, 'price') ?>>
                 <?= field_error($errors, 'price') ?>
             </div>

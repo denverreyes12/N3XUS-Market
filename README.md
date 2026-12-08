@@ -130,6 +130,49 @@ docs/           system documentation, deployment guide, test report
 tools/          build scripts (CSS, SQL seed) — never uploaded to the host
 ```
 
+## Screenshots
+
+Full-page captures with the demo data, on desktop (1440 px wide) and phone (375 px wide) layouts. Files are in `docs/screenshots/`.
+
+![Home page, desktop](docs/screenshots/desktop/01-home.png)
+
+**Store (customer side)**
+
+| Page | Desktop | Mobile |
+|---|---|---|
+| Home | [view](docs/screenshots/desktop/01-home.png) | [view](docs/screenshots/mobile/01-home.png) |
+| Products | [view](docs/screenshots/desktop/02-products.png) | [view](docs/screenshots/mobile/02-products.png) |
+| Product details | [view](docs/screenshots/desktop/03-product-details.png) | [view](docs/screenshots/mobile/03-product-details.png) |
+| About / Meet the Team | [view](docs/screenshots/desktop/04-about-team.png) | [view](docs/screenshots/mobile/04-about-team.png) |
+| FAQ | [view](docs/screenshots/desktop/05-faq.png) | [view](docs/screenshots/mobile/05-faq.png) |
+| License | [view](docs/screenshots/desktop/06-license.png) | [view](docs/screenshots/mobile/06-license.png) |
+| Contact support | [view](docs/screenshots/desktop/07-contact.png) | [view](docs/screenshots/mobile/07-contact.png) |
+| Log in | [view](docs/screenshots/desktop/08-login.png) | [view](docs/screenshots/mobile/08-login.png) |
+| Register | [view](docs/screenshots/desktop/09-register.png) | [view](docs/screenshots/mobile/09-register.png) |
+| Cart | [view](docs/screenshots/desktop/10-cart.png) | [view](docs/screenshots/mobile/10-cart.png) |
+| Checkout | [view](docs/screenshots/desktop/11-checkout.png) | [view](docs/screenshots/mobile/11-checkout.png) |
+| My Orders | [view](docs/screenshots/desktop/12-my-orders.png) | [view](docs/screenshots/mobile/12-my-orders.png) |
+| Order details | [view](docs/screenshots/desktop/13-order-details.png) | [view](docs/screenshots/mobile/13-order-details.png) |
+| My Account | [view](docs/screenshots/desktop/14-account.png) | [view](docs/screenshots/mobile/14-account.png) |
+
+**Admin panel**
+
+| Page | Desktop | Mobile |
+|---|---|---|
+| Dashboard | [view](docs/screenshots/desktop/20-admin-dashboard.png) | [view](docs/screenshots/mobile/20-admin-dashboard.png) |
+| Products | [view](docs/screenshots/desktop/21-admin-products.png) | [view](docs/screenshots/mobile/21-admin-products.png) |
+| Edit product | [view](docs/screenshots/desktop/22-admin-product-edit.png) | [view](docs/screenshots/mobile/22-admin-product-edit.png) |
+| Orders | [view](docs/screenshots/desktop/23-admin-orders.png) | [view](docs/screenshots/mobile/23-admin-orders.png) |
+| Order details | [view](docs/screenshots/desktop/24-admin-order-details.png) | [view](docs/screenshots/mobile/24-admin-order-details.png) |
+| Customers | [view](docs/screenshots/desktop/25-admin-customers.png) | [view](docs/screenshots/mobile/25-admin-customers.png) |
+| Inquiries | [view](docs/screenshots/desktop/26-admin-inquiries.png) | [view](docs/screenshots/mobile/26-admin-inquiries.png) |
+| Reviews | [view](docs/screenshots/desktop/27-admin-reviews.png) | [view](docs/screenshots/mobile/27-admin-reviews.png) |
+| Team editor | [view](docs/screenshots/desktop/28-admin-team.png) | [view](docs/screenshots/mobile/28-admin-team.png) |
+| Activity log | [view](docs/screenshots/desktop/29-admin-activity.png) | [view](docs/screenshots/mobile/29-admin-activity.png) |
+| Settings | [view](docs/screenshots/desktop/30-admin-settings.png) | [view](docs/screenshots/mobile/30-admin-settings.png) |
+
+---
+
 ## Documentation
 
 | File | What's in it |

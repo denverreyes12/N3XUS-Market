@@ -6,13 +6,14 @@
  * Secrets (database login) live in config/config.php, which is NOT committed.
  */
 
+
 define('APP_NAME', 'N3XUS Market');      // full brand name, used in titles, footer, emails
 define('APP_SHORT_NAME', 'N3XUS');       // short logo text in the navbar
 define('APP_TAGLINE', 'Creative assets for designers, editors and creators.');
 define('APP_TEAM', 'Group 1');            // our group name (shown in the footer)
 define('APP_COURSE', 'BSIT 3-2, Web Development');
 
-define('CURRENCY_SYMBOL', '₱');
+define('STORE_CURRENCY_SYMBOL', '₱');
 define('ORDER_PREFIX', 'N3');             // order numbers look like N3-2026-000123
 
 // Security settings
