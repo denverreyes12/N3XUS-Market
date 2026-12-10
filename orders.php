@@ -60,7 +60,7 @@ require __DIR__ . '/includes/header.php';
             <?php if ($order): ?>
                 <?php if (input('placed') === '1' && $order['status'] === 'pending'): ?>
                     <div class="alert alert-success mb-6" role="status"><?= icon('check-circle', 'w-5 h-5 shrink-0') ?>
-                        <span><strong>Thanks, your order is in!</strong> An admin will check reference <span class="font-mono"><?= e($order['payment_ref']) ?></span>. Your downloads unlock on this page once it's verified, usually within a day.</span>
+                        <span><strong>Thanks, your order is in!</strong> We received your payment details (reference <span class="font-mono"><?= e($order['payment_ref']) ?></span>). Your downloads unlock on this page as soon as our team confirms the payment, usually within a few hours.</span>
                     </div>
                 <?php endif; ?>
 
@@ -72,6 +72,7 @@ require __DIR__ . '/includes/header.php';
                         </div>
                         <div class="flex items-center gap-3">
                             <?= status_badge($order['status']) ?>
+                            <a class="btn btn-ghost btn-sm" href="<?= e(url('invoice.php?no=' . urlencode($order['order_no']))) ?>"><?= icon('printer', 'w-4 h-4') ?> <?= $canDownload ? 'Receipt' : 'Summary' ?></a>
                             <?php if ($order['status'] === 'pending'): ?>
                                 <button type="button" class="btn btn-secondary btn-sm" data-order-status="<?= e($order['order_no']) ?>" data-current="pending"><?= icon('refresh', 'w-4 h-4') ?> Check status</button>
                             <?php endif; ?>
@@ -98,7 +99,7 @@ require __DIR__ . '/includes/header.php';
                     <?php endif; ?>
 
                     <dl class="mt-6 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-3">
-                        <div><dt class="text-ink-faint">Payment method</dt><dd class="mt-0.5 text-white"><?= e($methods[$order['payment_method']][0] ?? $order['payment_method']) ?></dd></div>
+                        <div><dt class="text-ink-faint">Payment method</dt><dd class="mt-0.5 text-white"><?= e(payment_label($order['payment_method'])) ?></dd></div>
                         <div><dt class="text-ink-faint">Reference</dt><dd class="mt-0.5 break-all font-mono text-white"><?= e($order['payment_ref']) ?></dd></div>
                         <div><dt class="text-ink-faint">Total</dt><dd class="mt-0.5 font-semibold text-white"><?= e(money($order['total'])) ?></dd></div>
                     </dl>

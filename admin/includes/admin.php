@@ -21,6 +21,7 @@ function admin_nav(): array
     return [
         'index.php'      => ['chart', 'Dashboard', null],
         'orders.php'     => ['package', 'Orders', "SELECT COUNT(*) FROM orders WHERE status = 'pending'"],
+        'reports.php'    => ['activity', 'Reports', null],
         'products.php'   => ['grid', 'Products', null],
         'categories.php' => ['tag', 'Categories', null],
         'users.php'      => ['users', 'Customers', null],
@@ -70,6 +71,7 @@ function admin_start(string $title, string $active, string $actionsHtml = ''): v
             <button type="button" class="btn btn-ghost btn-icon lg:hidden" data-admin-menu aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open admin menu"><?= icon('menu', 'w-5 h-5') ?></button>
             <h1 class="min-w-0 flex-1 truncate text-lg font-semibold text-white"><?= e($title) ?></h1>
             <div class="flex items-center gap-2"><?= $actionsHtml ?></div>
+            <?php $toggleClass = 'btn btn-ghost btn-icon'; require APP_ROOT . '/includes/partials/theme-toggle.php'; ?>
             <span class="hidden items-center gap-2 text-sm text-ink-dim md:flex"><span class="avatar h-8 w-8 text-xs" aria-hidden="true"><?= e(initials($admin['first_name'] . ' ' . $admin['last_name'])) ?></span><?= e($admin['first_name']) ?></span>
         </header>
 
@@ -194,6 +196,9 @@ function admin_set_order_status(int $orderId, string $status, ?string $note = nu
         q('UPDATE orders SET status = ?, admin_note = ? WHERE id = ?', [$status, $note !== '' ? $note : null, $orderId]);
     } else {
         q('UPDATE orders SET status = ? WHERE id = ?', [$status, $orderId]);
+    }
+    if ($status === 'paid') {
+        q('UPDATE orders SET verified_at = NOW() WHERE id = ? AND verified_at IS NULL', [$orderId]);
     }
     log_activity('status', 'order', $orderId, $order['order_no'] . ': ' . $order['status'] . ' → ' . $status);
     $messages = [

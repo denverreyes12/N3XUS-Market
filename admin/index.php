@@ -99,7 +99,7 @@ admin_start('Dashboard', 'index.php');
                     <li class="flex flex-wrap items-center gap-3 py-3" data-order-row="<?= (int)$o['id'] ?>">
                         <div class="min-w-0 flex-1">
                             <a class="font-mono text-sm text-white hover:text-y2k-light" href="<?= e(url('admin/order.php?id=' . (int)$o['id'])) ?>"><?= e($o['order_no']) ?></a>
-                            <p class="truncate text-xs text-ink-faint"><?= e($o['first_name'] . ' ' . $o['last_name']) ?> · <?= e($methods[$o['payment_method']][0] ?? $o['payment_method']) ?> <span class="font-mono"><?= e($o['payment_ref']) ?></span> · <?= e(format_date($o['created_at'], true)) ?></p>
+                            <p class="truncate text-xs text-ink-faint"><?= e($o['first_name'] . ' ' . $o['last_name']) ?> · <?= e(payment_label($o['payment_method'])) ?> <span class="font-mono"><?= e($o['payment_ref']) ?></span> · <?= e(format_date($o['created_at'], true)) ?></p>
                         </div>
                         <span class="text-sm font-semibold text-white"><?= e(money($o['total'])) ?></span>
                         <button type="button" class="btn btn-primary btn-sm" data-quick-status="paid" data-order-id="<?= (int)$o['id'] ?>" data-order-no="<?= e($o['order_no']) ?>"><?= icon('check', 'w-4 h-4') ?> Mark paid</button>

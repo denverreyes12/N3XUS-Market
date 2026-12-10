@@ -102,7 +102,7 @@ admin_start('Orders', 'orders.php', '<a href="' . e(url('admin/orders.php' . que
                             <p class="text-xs text-ink-faint"><?= e(format_date($o['created_at'], true)) ?> · <?= (int)$o['item_count'] ?> item<?= (int)$o['item_count'] === 1 ? '' : 's' ?></p>
                         </td>
                         <td data-label="Customer"><a class="hover:text-white" href="<?= e(url('admin/user.php?id=' . (int)$o['user_id'])) ?>"><?= e($o['first_name'] . ' ' . $o['last_name']) ?></a><p class="hidden text-xs text-ink-faint md:block"><?= e($o['email']) ?></p></td>
-                        <td data-label="Payment"><?= e($methods[$o['payment_method']][0] ?? $o['payment_method']) ?><p class="font-mono text-xs text-ink-faint"><?= e($o['payment_ref']) ?></p></td>
+                        <td data-label="Payment"><?= e(payment_label($o['payment_method'])) ?><p class="font-mono text-xs text-ink-faint"><?= e($o['payment_ref']) ?></p></td>
                         <td data-label="Total" class="num font-medium text-white"><?= e(money($o['total'])) ?></td>
                         <td data-label="Status"><span data-status-badge class="badge <?= ['pending' => 'badge-warning', 'paid' => 'badge-info', 'completed' => 'badge-success', 'cancelled' => 'badge-muted', 'refunded' => 'badge-danger'][$o['status']] ?>"><?= e(ucfirst($o['status'])) ?></span></td>
                         <td data-label="Actions">

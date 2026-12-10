@@ -47,86 +47,51 @@ admin_start('Order ' . $order['order_no'], 'orders.php');
                     <p class="font-mono text-xl text-white"><?= e($order['order_no']) ?></p>
                     <p class="mt-1 text-sm text-ink-faint">Placed <?= e(format_date($order['created_at'], true)) ?> · updated <?= e(format_date($order['updated_at'], true)) ?></p>
                 </div>
-                <?= status_badge($order['status']) ?>
+                <div class="flex items-center gap-2">
+                    <a class="btn btn-ghost btn-sm" href="<?= e(url('invoice.php?no=' . urlencode($order['order_no']))) ?>" target="_blank" rel="noopener"><?= icon('printer', 'w-4 h-4') ?> Receipt</a>
+                    <?= status_badge($order['status']) ?>
+                </div>
             </div>
-            <dl class="mt-5 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-3">
-                <div><dt class="text-ink-faint">Payment method</dt><dd class="mt-0.5 text-white"><?= e($methods[$order['payment_method']][0] ?? $order['payment_method']) ?></dd></div>
-                <div><dt class="text-ink-faint">Reference to verify</dt><dd class="mt-0.5 break-all font-mono text-white"><?= e($order['payment_ref']) ?></dd></div>
-                <div><dt class="text-ink-faint">Amount</dt><dd class="mt-0.5 font-semibold text-white"><?= e(money($order['total'])) ?></dd></div>
+            <dl class="mt-5 grid grid-cols-2 gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-3">
+                <div><dt class="text-ink-faint">Payment method</dt><dd class="mt-0.5 text-white"><?= e(payment_label($order['payment_method'])) ?></dd></div>
+                <div class="col-span-2 sm:col-span-1"><dt class="text-ink-faint">Reference to verify</dt><dd class="mt-0.5 break-all font-mono text-white"><?= e($order['payment_ref']) ?></dd></div>
+                <div><dt class="text-ink-faint">Order total</dt><dd class="mt-0.5 font-semibold text-white"><?= e(money($order['total'])) ?></dd></div>
+                <div><dt class="text-ink-faint">Sender name</dt><dd class="mt-0.5 break-words text-white"><?= e($order['payer_name'] ?: '—') ?></dd></div>
+                <div><dt class="text-ink-faint">Sender number</dt><dd class="mt-0.5 break-all font-mono text-white"><?= e($order['payer_account'] ?: '—') ?></dd></div>
+                <div><dt class="text-ink-faint">Amount sent</dt><dd class="mt-0.5 font-semibold <?= $order['amount_paid'] !== null && (float)$order['amount_paid'] + 0.001 < (float)$order['total'] ? 'text-danger' : 'text-white' ?>"><?= $order['amount_paid'] !== null ? e(money($order['amount_paid'])) : '—' ?></dd></div>
             </dl>
+            <?php if ($order['amount_paid'] !== null && (float)$order['amount_paid'] + 0.001 < (float)$order['total']): ?>
+                <p class="alert alert-warning mt-4"><?= icon('alert', 'w-5 h-5 shrink-0') ?><span>The amount sent is lower than the order total. Check the receipt before marking it paid.</span></p>
+            <?php endif; ?>
+            <?php if ($order['verified_at']): ?>
+                <p class="mt-4 text-xs text-ink-faint">Payment verified <?= e(format_date($order['verified_at'], true)) ?></p>
+            <?php endif; ?>
         </section>
 
-        <!-- Display receipt if available -->
-        <?php if (!empty($order['receipt_path'])): ?>
-            <?php $receiptUrl = url('admin/receipt.php?id=' . (int)$order['id']); ?>
-
-            <section class="panel panel-pad" aria-labelledby="receipt-title">
-                <h2 id="receipt-title" class="font-semibold text-white">Payment receipt</h2>
-
-                <p class="mt-2 text-sm text-ink-faint">
-                    Receipt uploaded by the customer. Click to enlarge.
-                </p>
-
-                <button
-                    type="button"
-                    id="receipt-preview-button"
-                    class="mt-4 flex h-20 w-24 items-center justify-center overflow-hidden rounded-xl border-2 border-white/20 bg-black/20 p-2"
-                    aria-label="Enlarge payment receipt"
-                >
-                    <img
-                        src="<?= e($receiptUrl) ?>"
-                        alt="Customer payment receipt"
-                        class="max-h-full max-w-full object-contain"
-                    >
+        <!-- Proof of payment (uploaded at checkout; served only through admin/receipt.php) -->
+        <section class="panel panel-pad" aria-labelledby="receipt-title">
+            <h2 id="receipt-title" class="font-semibold text-white">Proof of payment</h2>
+            <?php if (!empty($order['receipt_path'])): $receiptUrl = url('admin/receipt.php?id=' . (int)$order['id']); ?>
+                <p class="mt-1 text-sm text-ink-faint">Compare the reference number and amount with your <?= e(payment_label($order['payment_method'])) ?> history before marking the order paid.</p>
+                <button type="button" class="group mt-4 block w-full overflow-hidden rounded-xl border border-white/15 bg-black/20 sm:w-72" data-dialog-open="receipt-dialog" aria-label="Enlarge payment screenshot">
+                    <img src="<?= e($receiptUrl) ?>" alt="Customer's payment screenshot" class="max-h-80 w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy">
                 </button>
-
-                <dialog id="receipt-dialog" class="modal">
-                    <div class="flex items-center justify-between gap-4 p-4">
-                        <h3 class="font-semibold text-white">Payment receipt</h3>
-
-                        <button
-                            type="button"
-                            id="receipt-close-button"
-                            class="btn btn-secondary btn-sm"
-                        >
-                            Close
-                        </button>
+                <dialog id="receipt-dialog" class="modal max-w-2xl" aria-labelledby="receipt-dialog-title">
+                    <div class="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3">
+                        <h3 id="receipt-dialog-title" class="font-semibold text-white">Payment screenshot · <?= e($order['order_no']) ?></h3>
+                        <button type="button" class="dialog-close" data-dialog-close aria-label="Close"><?= icon('x', 'w-5 h-5') ?></button>
                     </div>
-
-                    <div class="flex max-h-[75vh] w-full items-center justify-center overflow-auto px-4 pb-4">
-                        <img
-                            src="<?= e($receiptUrl) ?>"
-                            alt="Full-size customer payment receipt"
-                            class="mx-auto block max-h-[75vh] max-w-full object-contain"
-                        >
+                    <div class="max-h-[80vh] overflow-auto p-4">
+                        <img src="<?= e($receiptUrl) ?>" alt="Customer's payment screenshot, full size" class="mx-auto block max-w-full object-contain">
+                    </div>
+                    <div class="flex justify-end border-t border-white/10 px-5 py-3">
+                        <a class="btn btn-secondary btn-sm" href="<?= e($receiptUrl) ?>" target="_blank" rel="noopener"><?= icon('external', 'w-4 h-4') ?> Open in new tab</a>
                     </div>
                 </dialog>
-
-                <script>
-                    (() => {
-                        const previewButton = document.getElementById('receipt-preview-button');
-                        const dialog = document.getElementById('receipt-dialog');
-                        const closeButton = document.getElementById('receipt-close-button');
-
-                        if (!previewButton || !dialog || !closeButton) return;
-
-                        previewButton.addEventListener('click', () => {
-                            dialog.showModal();
-                        });
-
-                        closeButton.addEventListener('click', () => {
-                            dialog.close();
-                        });
-
-                        dialog.addEventListener('click', (event) => {
-                            if (event.target === dialog) {
-                                dialog.close();
-                            }
-                        });
-                    })();
-                </script>
-            </section>
-        <?php endif; ?>
+            <?php else: ?>
+                <p class="mt-2 text-sm text-ink-dim">No screenshot was uploaded for this order. Match the reference number with your account history.</p>
+            <?php endif; ?>
+        </section>
 
         <section class="panel panel-pad" aria-labelledby="items-title">
             <h2 id="items-title" class="font-semibold text-white">Items (<?= count($items) ?>)</h2>

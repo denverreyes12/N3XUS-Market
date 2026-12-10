@@ -265,15 +265,60 @@ function format_bytes(int $bytes): string
     return rtrim(rtrim(number_format($value, 1), '0'), '.') . ' ' . $units[$i];
 }
 
-/** Payment methods offered at the (simulated) checkout: key => [label, reference hint, reference regex]. */
+/**
+ * Payment methods offered at checkout: key => [label, reference hint, reference regex].
+ * Customers send the money to the store account shown at checkout (payment_accounts()),
+ * then upload a screenshot of the transaction. An admin checks it and marks the order paid.
+ */
 function payment_methods(): array
 {
     return [
         'gcash' => ['GCash', '13-digit GCash reference number', '/^\d{13}$/'],
         'maya'  => ['Maya', '12-character Maya reference (letters and numbers)', '/^[A-Za-z0-9]{12}$/'],
-        'card'  => ['Credit / debit card', 'Last 4 digits of the card + 6-digit approval code, e.g. 4242-123456', '/^\d{4}-\d{6}$/'],
         'bank'  => ['Bank transfer', 'Bank transaction ID (8–20 letters/numbers)', '/^[A-Za-z0-9]{8,20}$/'],
     ];
+}
+
+/** Display name of a payment method, including ones no longer offered (old card orders). */
+function payment_label(string $key): string
+{
+    $labels = ['card' => 'Credit / debit card'] + array_map(fn($m) => $m[0], payment_methods());
+    return $labels[$key] ?? ucfirst($key);
+}
+
+/** The store's receiving accounts, edited in Admin → Settings: key => [account name, number, extra line]. */
+function payment_accounts(): array
+{
+    return [
+        'gcash' => [setting('pay_gcash_name', APP_NAME), setting('pay_gcash_number'), 'GCash'],
+        'maya'  => [setting('pay_maya_name', APP_NAME), setting('pay_maya_number'), 'Maya'],
+        'bank'  => [setting('pay_bank_account_name', APP_NAME), setting('pay_bank_account_number'), setting('pay_bank_name', 'Bank')],
+    ];
+}
+
+/**
+ * Validate an uploaded image (payment receipt). Returns [error|null, mime|null].
+ * Checks the upload error code, the size, the REAL type (finfo, not the browser's claim)
+ * and that the file actually decodes as an image.
+ */
+function check_image_upload(array $file, int $maxBytes = 5242880): array
+{
+    $types = ['image/jpeg', 'image/png', 'image/webp'];
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+        return ['Upload a screenshot of your payment.', null];
+    }
+    if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE || ($file['size'] ?? 0) > $maxBytes) {
+        return ['The screenshot must be ' . format_bytes($maxBytes) . ' or smaller.', null];
+    }
+    if ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
+        return ['The upload failed. Please try again.', null];
+    }
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    $info = @getimagesize($file['tmp_name']);
+    if (!in_array($mime, $types, true) || !$info || ($info['mime'] ?? '') !== $mime) {
+        return ['Upload a JPG, PNG or WebP image.', null];
+    }
+    return [null, $mime];
 }
 
 /**
