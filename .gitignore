@@ -32,3 +32,7 @@ assets/img/ping.jpg
 assets/img/noise.png
 assets/img/profile.png
 assets/videos/
+
+# --- Private customer payment receipts ---
+storage/payment-receipts/*
+!storage/payment-receipts/.htaccess
