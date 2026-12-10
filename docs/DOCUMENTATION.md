@@ -30,7 +30,7 @@ Good creative assets are usually priced for agencies, sold in US dollars and spr
 N3XUS Market puts affordable, ready-to-use packs in one local store, with:
 - prices in pesos (₱69–₱249 in the demo data);
 - a clear license;
-- payment by GCash, Maya, card or bank transfer;
+- payment by GCash, Maya or bank transfer to the store's own accounts;
 - downloads that stay available in the customer's account.
 
 ## A5. Main features
@@ -187,7 +187,7 @@ Desktop and mobile screenshots of every main page (store and admin) are in [`doc
 
 N3XUS Market sells digital creative assets (presets, templates, overlays, sound effects, mockups, graphics) to students and freelancers.
 
-- Customers browse, add packs to a cart and check out by entering a payment reference (GCash, Maya, card or bank transfer).
+- Customers browse, add packs to a cart, send the payment by GCash, Maya or bank transfer, then check out with the payment reference and a screenshot of the transaction.
 - An admin verifies the payment. The order then becomes **Paid**, and the files can be downloaded from **My Orders**.
 
 | Layer | Technology | Notes |
