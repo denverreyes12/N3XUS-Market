@@ -1,6 +1,6 @@
 -- ============================================================================
 -- N3XUS Market — full database export (schema + demo data)
--- Generated 2026-12-06 11:31 by tools/build_sql.php
+-- Generated 2026-12-10 07:33 by tools/build_sql.php
 --
 -- HOW TO IMPORT
 --   phpMyAdmin → select your (empty) database on the left → Import → choose this file → Go.
@@ -35,6 +35,7 @@ DROP TABLE IF EXISTS login_attempts;
 DROP TABLE IF EXISTS password_resets;
 DROP TABLE IF EXISTS inquiries;
 DROP TABLE IF EXISTS wishlists;
+DROP TABLE IF EXISTS review_votes;
 DROP TABLE IF EXISTS reviews;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
@@ -191,6 +192,26 @@ CREATE TABLE reviews (
   CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+-- ----------------------------------------------------------------------------
+-- review_votes: one helpful/not-helpful vote per user per review.
+-- ----------------------------------------------------------------------------
+CREATE TABLE review_votes (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  review_id   INT UNSIGNED NOT NULL,
+  user_id     INT UNSIGNED NOT NULL,
+  vote        ENUM('helpful','not_helpful') NOT NULL,
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_review_votes_review_user (review_id, user_id),
+  KEY idx_review_votes_user (user_id),
+  CONSTRAINT fk_review_votes_review FOREIGN KEY (review_id)
+    REFERENCES reviews (id) ON DELETE CASCADE,
+  CONSTRAINT fk_review_votes_user FOREIGN KEY (user_id)
+    REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ----------------------------------------------------------------------------
 -- wishlists: many-to-many between users and products (composite primary key).
 -- ----------------------------------------------------------------------------
@@ -302,14 +323,14 @@ CREATE TABLE settings (
 SET FOREIGN_KEY_CHECKS = 0;
 
 INSERT INTO users (id, first_name, last_name, email, password_hash, role, status, security_question, security_answer_hash, created_at, last_login_at) VALUES
-(1, 'Admin', 'Account', 'admin@n3xus.test', '$2y$10$X7cYXRDuMHFRQcy54KUesu/d1ckxMf.ABTHlzBpIErNmJ.2GE9J56', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$L5IKUIsbwIH5lv69wZF1g.IIGFHYRd0k52f3H4Z127hePX.XHVw5a', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(2, 'Casey', 'Customer', 'customer@n3xus.test', '$2y$10$5lwUKZrZ9cIUWgO1FqwczeLbvPmKWFGRH/Kla7NdfkiaBag.sE70K', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$POiIhaB8mWW5b2DaO9sf8eGu1zNm2rFPVz5kHeBfmQz80NBta/uqm', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(3, 'Alex', 'Demo', 'alex.demo@n3xus.test', '$2y$10$rTkTJZmasVydUgBrR3renO2RJE/g03H0ZNfc7YJSodiwzL9Vfw6Au', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
-(4, 'Bea', 'Sample', 'bea.sample@n3xus.test', '$2y$10$hAHK.j7qazAlwDOoAdx7Sugvd2IwPqTL3cMrn5OY5OetlEWW2oigy', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
-(5, 'Carlo', 'Tester', 'carlo.tester@n3xus.test', '$2y$10$K4.vYSW52MK4kJZlGe3WQ.XZVEbUHxzQZPqYNRJpa7NHJvlYFhGee', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
-(6, 'Dani', 'Example', 'dani.example@n3xus.test', '$2y$10$Eh7WNIivwCMt7R/.Tsfmd.EpRnrtvaQa.TMmSvawRIQ52QyC65rZm', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
-(7, 'Eli', 'Placeholder', 'eli.placeholder@n3xus.test', '$2y$10$129U75oIEeDxYaZpSpIvb.IP2n2qrrXY5Lks1A0kAb//kLIVsekxq', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
-(8, 'Faye', 'Mockdata', 'faye.mockdata@n3xus.test', '$2y$10$5SIOSPDz7tFL26xqjrPdsu7sjH5k4LlGE3tXoWbulgdmSNFX40oy6', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
+(1, 'Admin', 'Account', 'admin@n3xus.test', '$2y$10$rH5K0Hsm/Y2ERPpL/eYxcOL8Mi4M9dz6lPMnnNNpz2zUG6kMTFi8q', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$uPzw/I4BqrOT0jQDl/fk4O0C0xewg6Rjhv0cf5McDPyman3.40mMu', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(2, 'Casey', 'Customer', 'customer@n3xus.test', '$2y$10$d4.OIsPp6KBkZmM0mKipIuVTzMBNJ2Sim0N9dgiiOppe4y5Ge.ULK', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$yNfrd6MaBE.xxEy77YvFhu4pZbPGhovJA52Ad.FGu1.bpsWquqMra', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(3, 'Alex', 'Demo', 'alex.demo@n3xus.test', '$2y$10$JOwgWCJUeEncukDGuy3ZBuG0EJ7jozaMIVHw279X4hlj5A8qKVbmm', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
+(4, 'Bea', 'Sample', 'bea.sample@n3xus.test', '$2y$10$63YpBgd1Xf8Zy05QpobsQeicaPQo5yg7a76E2ODT.ZiqePDU0gDJS', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
+(5, 'Carlo', 'Tester', 'carlo.tester@n3xus.test', '$2y$10$Ak26xLW8RyurdbC4Pxzy6udziVsn/9bWetoIVAx8GzSOAgus5Rf6G', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
+(6, 'Dani', 'Example', 'dani.example@n3xus.test', '$2y$10$iFUjoHrq.9dYa4woVgRH8eP2.l079ymsJY0OEy/wchLErhh2cHWqy', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
+(7, 'Eli', 'Placeholder', 'eli.placeholder@n3xus.test', '$2y$10$rnyr8FYQCxiJnS56V8bhc.L7EE1uDOMxvcwD/E0ipp/CYFmK4HS5.', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
+(8, 'Faye', 'Mockdata', 'faye.mockdata@n3xus.test', '$2y$10$0mrchGZ2qfGI2NvQ68ZKKO29saEOqAduLcnlk4frHz6BVH2nX3Vp6', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
 
 INSERT INTO categories (id, name, slug, description, sort_order, created_at) VALUES
 (1, 'Graphics', 'graphics', 'Posters, textures, icons, stickers and type effects.', 1, NOW() - INTERVAL 302400 MINUTE),

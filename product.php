@@ -20,6 +20,10 @@ $inWish = in_array($pid, $wishIds, true);
 $inCart = in_array($pid, cart_product_ids(), true);
 
 $reviews = product_reviews($pid);
+$reviewVoteSummaries = review_vote_summaries(
+    array_column($reviews, 'id'),
+    $user ? (int)$user['id'] : null
+);
 $myReview = $user ? q('SELECT * FROM reviews WHERE product_id = ? AND user_id = ?', [$pid, $user['id']])->fetch() : null;
 $distribution = array_fill(1, 5, 0);
 foreach ($reviews as $r) {
@@ -202,6 +206,44 @@ require __DIR__ . '/includes/header.php';
                                     <?= star_rating((float)$r['rating']) ?>
                                 </div>
                                 <p class="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-ink-dim"><?= e($r['comment']) ?></p>
+                                <?php
+                                    $voteSummary = $reviewVoteSummaries[(int)$r['id']] ?? [
+                                        'helpful_count' => 0,
+                                        'not_helpful_count' => 0,
+                                        'user_vote' => null,
+                                    ];
+                                    $reviewBack = $back . '#reviews';
+                                ?>
+                                <div class="mt-4 flex flex-wrap items-center gap-2">
+                                    <span class="text-xs text-ink-faint">Was this review helpful?</span>
+
+                                    <?php if ($user): ?>
+                                        <?php foreach (['helpful' => 'Helpful', 'not_helpful' => 'Not Helpful'] as $voteValue => $voteLabel): ?>
+                                            <form method="POST" action="<?= e(url('api/review-vote.php')) ?>" data-review-vote-form>
+                                                <?= csrf_field() ?>
+                                                <input type="hidden" name="review_id" value="<?= (int)$r['id'] ?>">
+                                                <input type="hidden" name="vote" value="<?= e($voteValue) ?>">
+                                                <input type="hidden" name="redirect" value="<?= e($reviewBack) ?>">
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-secondary text-xs"
+                                                    aria-pressed="<?= $voteSummary['user_vote'] === $voteValue ? 'true' : 'false' ?>"
+                                                >
+                                                    <?= e($voteLabel) ?>
+                                                    (<?= (int)$voteSummary[$voteValue . '_count'] ?>)
+                                                </button>
+                                            </form>
+                                        <?php endforeach; ?>
+                                    <?php else: ?>
+                                        <a class="link text-xs" href="<?= e(url('login.php?redirect=' . urlencode($reviewBack))) ?>">
+                                            Log in to vote
+                                        </a>
+                                        <span class="text-xs text-ink-faint">
+                                            Helpful: <?= (int)$voteSummary['helpful_count'] ?>
+                                            · Not Helpful: <?= (int)$voteSummary['not_helpful_count'] ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </div>
                             </li>
                         <?php endforeach; ?>
                     </ul>

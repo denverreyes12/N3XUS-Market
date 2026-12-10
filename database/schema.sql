@@ -15,6 +15,7 @@ DROP TABLE IF EXISTS login_attempts;
 DROP TABLE IF EXISTS password_resets;
 DROP TABLE IF EXISTS inquiries;
 DROP TABLE IF EXISTS wishlists;
+DROP TABLE IF EXISTS review_votes;
 DROP TABLE IF EXISTS reviews;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
@@ -169,6 +170,26 @@ CREATE TABLE reviews (
   CONSTRAINT fk_reviews_product FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE,
   CONSTRAINT fk_reviews_user    FOREIGN KEY (user_id)    REFERENCES users (id)    ON DELETE CASCADE,
   CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- ----------------------------------------------------------------------------
+-- review_votes: one helpful/not-helpful vote per user per review.
+-- ----------------------------------------------------------------------------
+CREATE TABLE review_votes (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  review_id   INT UNSIGNED NOT NULL,
+  user_id     INT UNSIGNED NOT NULL,
+  vote        ENUM('helpful','not_helpful') NOT NULL,
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_review_votes_review_user (review_id, user_id),
+  KEY idx_review_votes_user (user_id),
+  CONSTRAINT fk_review_votes_review FOREIGN KEY (review_id)
+    REFERENCES reviews (id) ON DELETE CASCADE,
+  CONSTRAINT fk_review_votes_user FOREIGN KEY (user_id)
+    REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------
