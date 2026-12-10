@@ -76,8 +76,13 @@ erDiagram
         decimal subtotal
         decimal discount
         decimal total
-        enum payment_method "gcash | maya | card | bank"
+        enum payment_method "gcash | maya | bank (card: old orders only)"
         varchar payment_ref
+        varchar payer_name "sender name"
+        varchar payer_account "sender mobile/account no."
+        decimal amount_paid "amount the customer says they sent"
+        varchar receipt_path "uploaded payment screenshot"
+        datetime verified_at "when an admin marked it paid"
         enum status "pending | paid | completed | cancelled | refunded"
         varchar admin_note
         datetime created_at

@@ -65,13 +65,13 @@ $out[] = "";
 $users = [
     // id, first, last, email, password, role, question, answer, days_ago
     [1, 'Admin', 'Account', 'admin@n3xus.test', 'Admin@12345', 'admin', 'What was the name of your first pet?', 'nexus', 200],
-    [2, 'Casey', 'Customer', 'customer@n3xus.test', 'Customer@12345', 'customer', 'What was the name of your first pet?', 'pixel', 90],
-    [3, 'Alex', 'Demo', 'alex.demo@n3xus.test', 'Demo@12345', 'customer', null, null, 80],
-    [4, 'Bea', 'Sample', 'bea.sample@n3xus.test', 'Demo@12345', 'customer', null, null, 72],
-    [5, 'Carlo', 'Tester', 'carlo.tester@n3xus.test', 'Demo@12345', 'customer', null, null, 64],
-    [6, 'Dani', 'Example', 'dani.example@n3xus.test', 'Demo@12345', 'customer', null, null, 55],
-    [7, 'Eli', 'Placeholder', 'eli.placeholder@n3xus.test', 'Demo@12345', 'customer', null, null, 41],
-    [8, 'Faye', 'Mockdata', 'faye.mockdata@n3xus.test', 'Demo@12345', 'customer', null, null, 25],
+    [2, 'Casey', 'Lim', 'customer@n3xus.test', 'Customer@12345', 'customer', 'What was the name of your first pet?', 'pixel', 90],
+    [3, 'Alex', 'Santos', 'alex.santos@n3xus.test', 'Demo@12345', 'customer', null, null, 80],
+    [4, 'Bea', 'Villanueva', 'bea.villanueva@n3xus.test', 'Demo@12345', 'customer', null, null, 72],
+    [5, 'Carlo', 'Mendoza', 'carlo.mendoza@n3xus.test', 'Demo@12345', 'customer', null, null, 64],
+    [6, 'Dani', 'Aquino', 'dani.aquino@n3xus.test', 'Demo@12345', 'customer', null, null, 55],
+    [7, 'Eli', 'Navarro', 'eli.navarro@n3xus.test', 'Demo@12345', 'customer', null, null, 41],
+    [8, 'Faye', 'Bautista', 'faye.bautista@n3xus.test', 'Demo@12345', 'customer', null, null, 25],
 ];
 $rows = [];
 foreach ($users as [$id, $f, $l, $email, $pw, $role, $qn, $ans, $days]) {
@@ -103,7 +103,8 @@ foreach ($data['products'] as $idx => $p) {
     [$sku, $cat, $name, $price, $featured, $short, $desc, $incl, $soft, $image, $downloads, $days] = $p;
     $id = $idx + 1;
     $slug = slug($name);
-    $image = $image ?? "assets/products/placeholders/$slug.svg";
+    // Real product photo (assets/products/<slug>.jpg) when there is one, else the SVG placeholder.
+    $image = $image ?? (is_file("$root/assets/products/$slug.jpg") ? "assets/products/$slug.jpg" : "assets/products/placeholders/$slug.svg");
     $zip = "$root/storage/downloads/$slug.zip";
     $products[$id] = ['name' => $name, 'price' => $price];
     // Listed size of the full pack (the demo .zip is only a ~300-byte placeholder; see DECISIONS D22).
@@ -165,12 +166,18 @@ foreach ($orders as $k => [$user, $pids, $status, $method, $days]) {
         $itemRows[] = sprintf('(%d, %d, %s, %.2F)', $id, $pid, s($products[$pid]['name']), $products[$pid]['price']);
         if (in_array($status, ['paid', 'completed'], true)) $owned[$user][$pid] = true;
     }
-    $ref = strtoupper(substr($method, 0, 2)) . '-DEMO-' . str_pad((string)mt_rand(100000, 999999), 6, '0');
-    $note = $status === 'cancelled' ? 'Demo: payment reference could not be verified.' : null;
-    $orderRows[] = sprintf("(%d, %s, %d, %.2F, 0.00, %.2F, %s, %s, %s, %s, %s, %s)",
-        $id, s(sprintf('%s-%s-%06d', 'N3', $year, $id)), $user, $total, $total, s($method), s($ref), s($status), s($note), ago($days), ago(max(0, $days - 0.2)));
+    if ($method === 'card') $method = 'bank'; // card payments are no longer offered
+    $ref = match ($method) {
+        'gcash' => (string)mt_rand(1000, 9999) . str_pad((string)mt_rand(0, 999999999), 9, '0', STR_PAD_LEFT),
+        'maya'  => implode('', array_map(fn() => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[mt_rand(0, 31)], range(1, 12))),
+        default => 'TRX' . str_pad((string)mt_rand(0, 999999999), 9, '0', STR_PAD_LEFT),
+    };
+    $note = $status === 'cancelled' ? 'We could not match this reference number to a received payment.' : null;
+    $verified = in_array($status, ['paid', 'completed'], true) ? ago(max(0, $days - 0.1)) : 'NULL';
+    $orderRows[] = sprintf("(%d, %s, %d, %.2F, 0.00, %.2F, %s, %s, %.2F, %s, %s, %s, %s, %s)",
+        $id, s(sprintf('%s-%s-%06d', 'N3', $year, $id)), $user, $total, $total, s($method), s($ref), $total, $verified, s($status), s($note), ago($days), ago(max(0, $days - 0.2)));
 }
-$out[] = "INSERT INTO orders (id, order_no, user_id, subtotal, discount, total, payment_method, payment_ref, status, admin_note, created_at, updated_at) VALUES";
+$out[] = "INSERT INTO orders (id, order_no, user_id, subtotal, discount, total, payment_method, payment_ref, amount_paid, verified_at, status, admin_note, created_at, updated_at) VALUES";
 $out[] = implode(",\n", $orderRows) . ";";
 $out[] = "";
 $out[] = "INSERT INTO order_items (order_id, product_id, product_name, unit_price) VALUES";
@@ -186,7 +193,7 @@ $comments = [
 $reviewRows = [];
 foreach ($owned as $user => $pids) {
     foreach (array_keys($pids) as $pid) {
-        if (mt_rand(1, 100) > 55) continue;
+        if (mt_rand(1, 100) > 55 || ($user === 2 && $pid === 2)) continue; // (2,2) is added by hand below
         $r = mt_rand(1, 10);
         $rating = $r <= 6 ? 5 : ($r <= 9 ? 4 : 3);
         $c = $comments[$rating][mt_rand(0, count($comments[$rating]) - 1)];
@@ -209,9 +216,9 @@ $out[] = "";
 
 // ---------------------------------------------------------------- inquiries
 $inq = [
-    [2, 'Casey Customer', 'customer@n3xus.test', 'N3-' . $year . '-' . sprintf('%06d', 0), 'Where do I find my downloads?', 'Hi! I paid for my order but I am not sure where the files are. Thanks!', 'resolved', 'Hi Casey! Go to My Account → Orders, open your paid order and click Download next to each item. — N3XUS Support', 5],
+    [2, 'Casey Lim', 'customer@n3xus.test', 'N3-' . $year . '-' . sprintf('%06d', 0), 'Where do I find my downloads?', 'Hi! I paid for my order but I am not sure where the files are. Thanks!', 'resolved', 'Hi Casey! Go to My Account → Orders, open your paid order and click Download next to each item. — N3XUS Support', 5],
     [null, 'Guest Visitor', 'guest.visitor@n3xus.test', null, 'Do you offer student discounts?', 'Hello, I am a student and I would like to buy the Org Pubmat pack for our organization. Is there a discount?', 'new', null, 1],
-    [5, 'Carlo Tester', 'carlo.tester@n3xus.test', null, 'Request: more audio packs', 'The Cinematic SFX Bundle is great. Any plans for a UI sound pack?', 'read', null, 3],
+    [5, 'Carlo Mendoza', 'carlo.mendoza@n3xus.test', null, 'Request: more audio packs', 'The Cinematic SFX Bundle is great. Any plans for a UI sound pack?', 'read', null, 3],
 ];
 // point the customer's inquiry at their real paid order number
 $customerPaid = null;
@@ -241,13 +248,20 @@ $out[] = "";
 $out[] = "INSERT INTO settings (setting_key, setting_value) VALUES";
 $out[] = implode(",\n", [
     "('support_email', 'support@n3xus.test')",
-    "('announcement', 'School project demo store — payments are simulated, no real money is charged.')",
+    "('announcement', 'Payments are verified by our team within 24 hours. Need help? Message support any time.')",
+    "('pay_gcash_name', 'N3XUS Market')",
+    "('pay_gcash_number', '0917 123 4567')",
+    "('pay_maya_name', 'N3XUS Market')",
+    "('pay_maya_number', '0917 123 4567')",
+    "('pay_bank_name', 'BDO Unibank')",
+    "('pay_bank_account_name', 'N3XUS Market')",
+    "('pay_bank_account_number', '0012 3456 7890')",
     "('hero_tagline', 'Presets, templates, overlays, sound and graphics for designers, editors and creators — made affordable for students and freelancers.')",
 ]) . ";";
 $out[] = "";
 $out[] = "INSERT INTO activity_logs (admin_id, action, entity, entity_id, details, created_at) VALUES";
 $out[] = implode(",\n", [
-    sprintf("(1, 'seed', 'system', NULL, 'Demo database imported', %s)", ago(0.01)),
+    sprintf("(1, 'seed', 'system', NULL, 'Database imported', %s)", ago(0.01)),
 ]) . ";";
 $out[] = "";
 $out[] = "SET FOREIGN_KEY_CHECKS = 1;";

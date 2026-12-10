@@ -1,6 +1,6 @@
 -- ============================================================================
 -- N3XUS Market — full database export (schema + demo data)
--- Generated 2026-12-10 07:33 by tools/build_sql.php
+-- Generated 2026-12-10 17:51 by tools/build_sql.php
 --
 -- HOW TO IMPORT
 --   phpMyAdmin → select your (empty) database on the left → Import → choose this file → Go.
@@ -143,7 +143,11 @@ CREATE TABLE orders (
   total           DECIMAL(10,2) NOT NULL,
   payment_method  ENUM('gcash','maya','card','bank') NOT NULL,
   payment_ref     VARCHAR(60)  NOT NULL,
-  receipt_path    VARCHAR(255) NULL,
+  payer_name      VARCHAR(100) NULL,          -- name on the sending GCash/Maya/bank account
+  payer_account   VARCHAR(40)  NULL,          -- sender's mobile or account number (as typed)
+  amount_paid     DECIMAL(10,2) NULL,         -- amount the customer says they sent
+  receipt_path    VARCHAR(255) NULL,          -- screenshot in storage/payment-receipts/ (private)
+  verified_at     DATETIME     NULL,          -- when an admin confirmed the payment
   status          ENUM('pending','paid','completed','cancelled','refunded') NOT NULL DEFAULT 'pending',
   admin_note      VARCHAR(500) NULL,
   created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -324,14 +328,14 @@ CREATE TABLE settings (
 SET FOREIGN_KEY_CHECKS = 0;
 
 INSERT INTO users (id, first_name, last_name, email, password_hash, role, status, security_question, security_answer_hash, created_at, last_login_at) VALUES
-(1, 'Admin', 'Account', 'admin@n3xus.test', '$2y$10$rH5K0Hsm/Y2ERPpL/eYxcOL8Mi4M9dz6lPMnnNNpz2zUG6kMTFi8q', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$uPzw/I4BqrOT0jQDl/fk4O0C0xewg6Rjhv0cf5McDPyman3.40mMu', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(2, 'Casey', 'Customer', 'customer@n3xus.test', '$2y$10$d4.OIsPp6KBkZmM0mKipIuVTzMBNJ2Sim0N9dgiiOppe4y5Ge.ULK', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$yNfrd6MaBE.xxEy77YvFhu4pZbPGhovJA52Ad.FGu1.bpsWquqMra', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(3, 'Alex', 'Demo', 'alex.demo@n3xus.test', '$2y$10$JOwgWCJUeEncukDGuy3ZBuG0EJ7jozaMIVHw279X4hlj5A8qKVbmm', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
-(4, 'Bea', 'Sample', 'bea.sample@n3xus.test', '$2y$10$63YpBgd1Xf8Zy05QpobsQeicaPQo5yg7a76E2ODT.ZiqePDU0gDJS', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
-(5, 'Carlo', 'Tester', 'carlo.tester@n3xus.test', '$2y$10$Ak26xLW8RyurdbC4Pxzy6udziVsn/9bWetoIVAx8GzSOAgus5Rf6G', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
-(6, 'Dani', 'Example', 'dani.example@n3xus.test', '$2y$10$iFUjoHrq.9dYa4woVgRH8eP2.l079ymsJY0OEy/wchLErhh2cHWqy', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
-(7, 'Eli', 'Placeholder', 'eli.placeholder@n3xus.test', '$2y$10$rnyr8FYQCxiJnS56V8bhc.L7EE1uDOMxvcwD/E0ipp/CYFmK4HS5.', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
-(8, 'Faye', 'Mockdata', 'faye.mockdata@n3xus.test', '$2y$10$0mrchGZ2qfGI2NvQ68ZKKO29saEOqAduLcnlk4frHz6BVH2nX3Vp6', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
+(1, 'Admin', 'Account', 'admin@n3xus.test', '$2y$10$FxKWnd6j1fcmWX9IBq.GmuawP79srFy7nvGpOLcFD4lpb8q9nWN0e', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$.lLq5HxZiz5UnzcjXCki7.hhrK5Dp3x13aUuqrpM745cCIjSLWZH2', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(2, 'Casey', 'Lim', 'customer@n3xus.test', '$2y$10$5AgJ6SzTmL3hOEhfG5CdGepthFxuny9tZmxYSqwphI23bcB2g46WC', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$oZXNfgpn.lql/mvLD3THIuq7I3i3WfJkAdNUH152E334QYNvTioke', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(3, 'Alex', 'Santos', 'alex.santos@n3xus.test', '$2y$10$W/ef7y8N.CGYp/cQUkb.VOfK/z4anxagzEl2k3zqJ4RD3/o3UB53W', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
+(4, 'Bea', 'Villanueva', 'bea.villanueva@n3xus.test', '$2y$10$zRwbf8BXgKZxA.ayTmqKq.yLEqcJEbJ0o.fr4CdfcXJEDxzGacrZC', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
+(5, 'Carlo', 'Mendoza', 'carlo.mendoza@n3xus.test', '$2y$10$C6vy4OU/zYaSCLD4Eyyyu.3dUJyM8Gsce12W.EHrCZdpK3cUsCdNa', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
+(6, 'Dani', 'Aquino', 'dani.aquino@n3xus.test', '$2y$10$Xk42tlsVtT9W9Ql56URS5.j708LLi121SZ8sxBfwGwFhyGzn3028K', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
+(7, 'Eli', 'Navarro', 'eli.navarro@n3xus.test', '$2y$10$JdgShNTakd0a.dovbYDLCO9kxQ6CUYdB8jrrzQMld6p8lOk6EiKua', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
+(8, 'Faye', 'Bautista', 'faye.bautista@n3xus.test', '$2y$10$rumGLr/qdout0utUXzERmeI2QvFHM6LjwVV1LMCquK1QaN1WyUNtm', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
 
 INSERT INTO categories (id, name, slug, description, sort_order, created_at) VALUES
 (1, 'Graphics', 'graphics', 'Posters, textures, icons, stickers and type effects.', 1, NOW() - INTERVAL 302400 MINUTE),
@@ -378,105 +382,105 @@ Phone + desktop wallpaper crops', 99.00, 'assets/products/cyber-gradients.jpg', 
 (11, 'N3-011', 1, 'Neon Glitch Text Effects', 'neon-glitch-text-effects', '12 layered PSD text effects with chromatic glitch, neon glow and scanlines.', 'Twelve layered Photoshop text effects with chromatic glitch, neon glow and CRT scanlines. Double-click the smart object, type your word, save — the effect rebuilds itself. Great for thumbnails, posters and event titles.', '12 PSD text effects
 Smart-object editing
 Matching glitch brush set
-Help guide (PDF)', 129.00, 'assets/products/placeholders/neon-glitch-text-effects.svg', 'neon-glitch-text-effects.zip', 261095424, 'Adobe Photoshop CC 2020 or newer', 1, 'active', 296, NOW() - INTERVAL 86400 MINUTE),
+Help guide (PDF)', 129.00, 'assets/products/neon-glitch-text-effects.jpg', 'neon-glitch-text-effects.zip', 261095424, 'Adobe Photoshop CC 2020 or newer', 1, 'active', 296, NOW() - INTERVAL 86400 MINUTE),
 (12, 'N3-012', 1, 'Halftone Texture Kit', 'halftone-texture-kit', '30 high-res halftone, dot and print textures (PNG, 6000px).', 'Thirty high-resolution halftone, dot and print textures for posters and album art. Every texture is a transparent PNG, so you can drop it over any colour. Includes coarse newspaper dots, fine screen-print patterns and torn edges.', '30 transparent PNG textures (6000px)
 Light and dark versions
-Photoshop pattern file (.PAT)', 99.00, 'assets/products/placeholders/halftone-texture-kit.svg', 'halftone-texture-kit.zip', 260046848, 'Any editor that supports PNG layers (Photoshop, Procreate, Canva, Photopea)', 0, 'active', 154, NOW() - INTERVAL 83520 MINUTE),
+Photoshop pattern file (.PAT)', 99.00, 'assets/products/halftone-texture-kit.jpg', 'halftone-texture-kit.zip', 260046848, 'Any editor that supports PNG layers (Photoshop, Procreate, Canva, Photopea)', 0, 'active', 154, NOW() - INTERVAL 83520 MINUTE),
 (13, 'N3-013', 1, 'Chrome Type 3D Pack', 'chrome-type-3d-pack', '15 Y2K chrome and liquid-metal 3D text styles for Photoshop.', 'Fifteen Y2K chrome and liquid-metal 3D text styles for Photoshop. Reflections, bevels and highlights are baked into layer styles, so they render fast on any laptop. Mix them with the Y2K Poster Pack for a full early-2000s look.', '15 PSD text styles
 ASL layer-style file
-6 bonus chrome backgrounds', 179.00, 'assets/products/placeholders/chrome-type-3d-pack.svg', 'chrome-type-3d-pack.zip', 258998272, 'Adobe Photoshop CC 2019 or newer', 0, 'active', 211, NOW() - INTERVAL 79200 MINUTE),
+6 bonus chrome backgrounds', 179.00, 'assets/products/chrome-type-3d-pack.jpg', 'chrome-type-3d-pack.zip', 258998272, 'Adobe Photoshop CC 2019 or newer', 0, 'active', 211, NOW() - INTERVAL 79200 MINUTE),
 (14, 'N3-014', 1, 'Sticker & Badge Pack', 'sticker-badge-pack', '80 streetwear-style vector stickers, badges and labels (SVG, AI, PNG).', 'Eighty streetwear-style vector stickers, badges and labels. Use them on merch mockups, social posts or printed sticker sheets. Every element is a clean vector, so it scales to any size without blurring.', '80 vector stickers (SVG, AI, EPS)
 Transparent PNGs (2000px)
-Print-ready sticker sheet layout', 69.00, 'assets/products/placeholders/sticker-badge-pack.svg', 'sticker-badge-pack.zip', 257949696, 'Any vector app (Illustrator, Figma, Inkscape) or Canva via PNG', 0, 'active', 488, NOW() - INTERVAL 74880 MINUTE),
+Print-ready sticker sheet layout', 69.00, 'assets/products/sticker-badge-pack.jpg', 'sticker-badge-pack.zip', 257949696, 'Any vector app (Illustrator, Figma, Inkscape) or Canva via PNG', 0, 'active', 488, NOW() - INTERVAL 74880 MINUTE),
 (15, 'N3-015', 2, 'Moody Manila Presets', 'moody-manila-presets', '10 Lightroom presets (mobile + desktop) for night-city and street photography.', 'Ten Lightroom presets made for night-city and street photography — think wet roads, jeepney lights and neon signs. They lift shadows gently and add teal-orange contrast without crushing detail. Mobile and desktop versions included.', '10 presets (.XMP desktop)
 10 presets (.DNG mobile)
 Install guide
-Sample RAW photos to practise on', 149.00, 'assets/products/placeholders/moody-manila-presets.svg', 'moody-manila-presets.zip', 11534336, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 1, 'active', 702, NOW() - INTERVAL 72000 MINUTE),
+Sample RAW photos to practise on', 149.00, 'assets/products/moody-manila-presets.jpg', 'moody-manila-presets.zip', 11534336, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 1, 'active', 702, NOW() - INTERVAL 72000 MINUTE),
 (16, 'N3-016', 2, 'Golden Hour Presets', 'golden-hour-presets', '8 warm, film-inspired Lightroom presets for portraits and travel.', 'Eight warm, film-inspired Lightroom presets for portraits and travel photos. They add soft golden tones while keeping skin natural. Each preset has a "lite" version for photos that are already warm.', '8 presets + 8 lite versions (.XMP)
 Mobile DNG versions
-Install guide', 129.00, 'assets/products/placeholders/golden-hour-presets.svg', 'golden-hour-presets.zip', 6291456, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 0, 'active', 344, NOW() - INTERVAL 69120 MINUTE),
+Install guide', 129.00, 'assets/products/golden-hour-presets.jpg', 'golden-hour-presets.zip', 6291456, 'Adobe Lightroom Classic, Lightroom CC or Lightroom Mobile (free)', 0, 'active', 344, NOW() - INTERVAL 69120 MINUTE),
 (17, 'N3-017', 2, 'Analog Film LUTs', 'analog-film-luts', '15 .CUBE LUTs emulating classic film stocks for Premiere, Resolve and CapCut PC.', 'Fifteen .CUBE LUTs that emulate classic film stocks for video. Apply them as a creative look after your basic colour correction. Tested on footage from phones, mirrorless cameras and drones.', '15 LUTs (.CUBE, 33-point)
 Log and Rec.709 versions
-How-to-apply guide for each editor', 199.00, 'assets/products/placeholders/analog-film-luts.svg', 'analog-film-luts.zip', 30408704, 'Premiere Pro, DaVinci Resolve, Final Cut Pro or CapCut PC', 0, 'active', 265, NOW() - INTERVAL 66240 MINUTE),
+How-to-apply guide for each editor', 199.00, 'assets/products/analog-film-luts.jpg', 'analog-film-luts.zip', 30408704, 'Premiere Pro, DaVinci Resolve, Final Cut Pro or CapCut PC', 0, 'active', 265, NOW() - INTERVAL 66240 MINUTE),
 (18, 'N3-018', 2, 'Kodachrome-Style Mobile Presets', 'kodachrome-style-mobile-presets', '6 DNG presets for Lightroom Mobile — one-tap retro colour.', 'Six DNG presets for Lightroom Mobile that give photos a one-tap retro colour look inspired by classic slide film. Import once and they stay in your presets panel. No desktop computer needed.', '6 mobile presets (.DNG)
-Step-by-step phone install guide', 79.00, 'assets/products/placeholders/kodachrome-style-mobile-presets.svg', 'kodachrome-style-mobile-presets.zip', 25165824, 'Adobe Lightroom Mobile (free version works)', 0, 'active', 591, NOW() - INTERVAL 63360 MINUTE),
+Step-by-step phone install guide', 79.00, 'assets/products/kodachrome-style-mobile-presets.jpg', 'kodachrome-style-mobile-presets.zip', 25165824, 'Adobe Lightroom Mobile (free version works)', 0, 'active', 591, NOW() - INTERVAL 63360 MINUTE),
 (19, 'N3-019', 3, 'YouTube Thumbnail Kit', 'youtube-thumbnail-kit', '20 editable PSD/Canva thumbnail templates built for high click-through.', 'Twenty editable thumbnail templates built for high click-through: big readable titles, strong contrast and clear focal points. Available as PSD and Canva links, so you can edit on desktop or phone. Includes a guide on what makes thumbnails get clicked.', '20 thumbnail PSDs (1280×720)
 20 Canva template links
-Thumbnail best-practices guide', 149.00, 'assets/products/placeholders/youtube-thumbnail-kit.svg', 'youtube-thumbnail-kit.zip', 420478976, 'Adobe Photoshop CC 2019 or newer, or a free Canva account', 1, 'active', 433, NOW() - INTERVAL 60480 MINUTE),
+Thumbnail best-practices guide', 149.00, 'assets/products/youtube-thumbnail-kit.jpg', 'youtube-thumbnail-kit.zip', 420478976, 'Adobe Photoshop CC 2019 or newer, or a free Canva account', 1, 'active', 433, NOW() - INTERVAL 60480 MINUTE),
 (20, 'N3-020', 3, 'Resume & Portfolio Templates', 'resume-portfolio-templates', '6 clean resume and portfolio layouts (Canva, Figma, DOCX) for students and creatives.', 'Six clean resume and portfolio layouts for students and creatives applying for internships or first jobs. Each design comes in Canva, Figma and Word formats. They are ATS-friendly: real text, no text-in-images.', '6 resume designs (Canva, Figma, DOCX)
 3 one-page portfolio layouts
 Cover letter template
-Writing tips sheet', 129.00, 'assets/products/placeholders/resume-portfolio-templates.svg', 'resume-portfolio-templates.zip', 419430400, 'Canva (free), Figma (free) or Microsoft Word', 0, 'active', 512, NOW() - INTERVAL 57600 MINUTE),
+Writing tips sheet', 129.00, 'assets/products/resume-portfolio-templates.jpg', 'resume-portfolio-templates.zip', 419430400, 'Canva (free), Figma (free) or Microsoft Word', 0, 'active', 512, NOW() - INTERVAL 57600 MINUTE),
 (21, 'N3-021', 3, 'Org Pubmat Template Pack', 'org-pubmat-template-pack', '25 student-organization pubmat templates for Canva and PSD.', 'Twenty-five publication-material templates made for student organizations: announcements, events, congratulations posts and quote cards. Every template follows one style system, so your org page stays consistent all semester. Includes editable Canva and PSD versions.', '25 pubmat templates (Canva + PSD)
 Square and story sizes
 Org colour-swap guide
-Caption writing checklist', 199.00, 'assets/products/placeholders/org-pubmat-template-pack.svg', 'org-pubmat-template-pack.zip', 418381824, 'Canva (free) or Adobe Photoshop CC 2019 or newer', 1, 'active', 655, NOW() - INTERVAL 54720 MINUTE),
+Caption writing checklist', 199.00, 'assets/products/org-pubmat-template-pack.jpg', 'org-pubmat-template-pack.zip', 418381824, 'Canva (free) or Adobe Photoshop CC 2019 or newer', 1, 'active', 655, NOW() - INTERVAL 54720 MINUTE),
 (22, 'N3-022', 3, 'Brand Identity Starter Kit', 'brand-identity-starter-kit', 'Logo grid, colour palette, typography sheet and social kit templates in Figma.', 'A Figma starter kit for building a small brand identity: logo construction grid, colour palette sheet, typography scale and social media kit templates. Duplicate the file and fill in your brand. Ideal for freelancers presenting their first brand guide.', 'Figma file with 12 brand-guide pages
 Logo grid + clear-space templates
 Social media kit (6 templates)
-Client presentation deck', 249.00, 'assets/products/placeholders/brand-identity-starter-kit.svg', 'brand-identity-starter-kit.zip', 417333248, 'Figma (free plan works)', 0, 'active', 187, NOW() - INTERVAL 51840 MINUTE),
+Client presentation deck', 249.00, 'assets/products/brand-identity-starter-kit.jpg', 'brand-identity-starter-kit.zip', 417333248, 'Figma (free plan works)', 0, 'active', 187, NOW() - INTERVAL 51840 MINUTE),
 (23, 'N3-023', 4, 'Lyric Video Templates', 'lyric-video-templates', '8 kinetic-typography lyric video templates for After Effects.', 'Eight kinetic-typography lyric video templates for After Effects. Paste your lyrics, set the beat markers and render. Each template has full-HD and vertical versions for Reels and TikTok.', '8 AEP templates (1080p + 9:16)
 Beat-marker tutorial
-Free font list', 199.00, 'assets/products/placeholders/lyric-video-templates.svg', 'lyric-video-templates.zip', 982515712, 'Adobe After Effects CC 2021 or newer (no plugins needed)', 0, 'active', 143, NOW() - INTERVAL 48960 MINUTE),
+Free font list', 199.00, 'assets/products/lyric-video-templates.jpg', 'lyric-video-templates.zip', 982515712, 'Adobe After Effects CC 2021 or newer (no plugins needed)', 0, 'active', 143, NOW() - INTERVAL 48960 MINUTE),
 (24, 'N3-024', 4, 'Light Leaks & Lens Flares', 'light-leaks-lens-flares', '40 4K light leak, flare and dust overlays (MP4, screen blend mode).', 'Forty 4K light leak, lens flare and dust overlays shot on real lenses. Put them on top of your footage and set the blend mode to Screen or Add. They work in every editor, including mobile apps that support overlays.', '40 overlay clips (MP4, 4K)
 Preview contact sheet
-Blend-mode guide', 129.00, 'assets/products/placeholders/light-leaks-lens-flares.svg', 'light-leaks-lens-flares.zip', 1421869056, 'Any video editor with blend modes (Premiere, Resolve, Final Cut, CapCut)', 0, 'active', 298, NOW() - INTERVAL 46080 MINUTE),
+Blend-mode guide', 129.00, 'assets/products/light-leaks-lens-flares.jpg', 'light-leaks-lens-flares.zip', 1421869056, 'Any video editor with blend modes (Premiere, Resolve, Final Cut, CapCut)', 0, 'active', 298, NOW() - INTERVAL 46080 MINUTE),
 (25, 'N3-025', 4, 'Smooth Zoom Transitions', 'smooth-zoom-transitions', '30 drag-and-drop zoom, spin and whip transitions for Premiere Pro and CapCut PC.', 'Thirty drag-and-drop zoom, spin and whip transitions for fast, energetic edits. Motion blur is built in, so cuts feel smooth even at 24fps. Includes both Premiere Pro presets and CapCut PC project files.', '30 transitions (Premiere presets)
 CapCut PC project versions
-Install tutorial', 149.00, 'assets/products/placeholders/smooth-zoom-transitions.svg', 'smooth-zoom-transitions.zip', 1861222400, 'Adobe Premiere Pro CC 2021 or newer, or CapCut PC', 0, 'active', 366, NOW() - INTERVAL 43200 MINUTE),
+Install tutorial', 149.00, 'assets/products/smooth-zoom-transitions.jpg', 'smooth-zoom-transitions.zip', 1861222400, 'Adobe Premiere Pro CC 2021 or newer, or CapCut PC', 0, 'active', 366, NOW() - INTERVAL 43200 MINUTE),
 (26, 'N3-026', 4, 'Animated Lower Thirds', 'animated-lower-thirds', '20 minimal animated name/title bars (MOGRT for Premiere, AEP for After Effects).', 'Twenty minimal animated lower thirds for interviews, vlogs and school presentations. Edit names, colours and timing straight from the Essential Graphics panel. Clean design that stays readable on small phone screens.', '20 MOGRT files for Premiere Pro
 20 AEP versions for After Effects
-Customisation guide', 99.00, 'assets/products/placeholders/animated-lower-thirds.svg', 'animated-lower-thirds.zip', 727711744, 'Adobe Premiere Pro CC 2021+ or After Effects CC 2021+', 0, 'active', 241, NOW() - INTERVAL 40320 MINUTE),
+Customisation guide', 99.00, 'assets/products/animated-lower-thirds.jpg', 'animated-lower-thirds.zip', 727711744, 'Adobe Premiere Pro CC 2021+ or After Effects CC 2021+', 0, 'active', 241, NOW() - INTERVAL 40320 MINUTE),
 (27, 'N3-027', 5, 'Cinematic SFX Bundle', 'cinematic-sfx-bundle', '150 royalty-free whooshes, hits, risers and glitch sounds (WAV, 48kHz).', 'One hundred fifty royalty-free sound effects for trailers, reels and transitions: whooshes, impacts, risers, glitches and UI clicks. Every file is mastered, trimmed and named by type. Use them in personal and commercial projects.', '150 sound effects (WAV, 48kHz/24-bit)
 Organised by category
-Royalty-free licence certificate', 179.00, 'assets/products/placeholders/cinematic-sfx-bundle.svg', 'cinematic-sfx-bundle.zip', 149946368, 'Any audio or video editor that imports WAV files', 1, 'active', 547, NOW() - INTERVAL 37440 MINUTE),
+Royalty-free licence certificate', 179.00, 'assets/products/cinematic-sfx-bundle.jpg', 'cinematic-sfx-bundle.zip', 149946368, 'Any audio or video editor that imports WAV files', 1, 'active', 547, NOW() - INTERVAL 37440 MINUTE),
 (28, 'N3-028', 5, 'Lo-Fi Beats for Creators', 'lo-fi-beats-for-creators', '10 royalty-free lo-fi tracks with loopable 30s cuts, for vlogs and reels.', 'Ten royalty-free lo-fi background tracks with loopable 30-second cuts for vlogs, study videos and reels. Each track comes as a full version and a shorter edit. Safe to use on YouTube, TikTok and Instagram.', '10 full tracks (WAV + MP3)
 10 loopable 30s cuts
-Licence certificate for monetised videos', 149.00, 'assets/products/placeholders/lo-fi-beats-for-creators.svg', 'lo-fi-beats-for-creators.zip', 85983232, 'Any audio or video editor that imports WAV/MP3 files', 0, 'active', 318, NOW() - INTERVAL 34560 MINUTE),
+Licence certificate for monetised videos', 149.00, 'assets/products/lo-fi-beats-for-creators.jpg', 'lo-fi-beats-for-creators.zip', 85983232, 'Any audio or video editor that imports WAV/MP3 files', 0, 'active', 318, NOW() - INTERVAL 34560 MINUTE),
 (29, 'N3-029', 6, 'Phone & Laptop Mockups', 'phone-laptop-mockups', '12 smart-object PSD mockups (phone, laptop, tablet) for app and web designs.', 'Twelve smart-object mockups for showing app and web designs on a phone, laptop or tablet. Paste your screenshot into the smart object and the perspective, reflections and shadows update automatically. Backgrounds are on separate layers.', '12 PSD mockups (5000px)
 Smart-object screens
-Separate shadow + background layers', 129.00, 'assets/products/placeholders/phone-laptop-mockups.svg', 'phone-laptop-mockups.zip', 472907776, 'Adobe Photoshop CC 2019 or newer (or Photopea, free)', 0, 'active', 276, NOW() - INTERVAL 31680 MINUTE),
+Separate shadow + background layers', 129.00, 'assets/products/phone-laptop-mockups.jpg', 'phone-laptop-mockups.zip', 472907776, 'Adobe Photoshop CC 2019 or newer (or Photopea, free)', 0, 'active', 276, NOW() - INTERVAL 31680 MINUTE),
 (30, 'N3-030', 6, 'Streetwear Apparel Mockups', 'streetwear-apparel-mockups', '10 PSD t-shirt, hoodie and tote bag mockups with realistic folds and shadows.', 'Ten PSD mockups for t-shirts, hoodies and tote bags with realistic folds, shadows and fabric texture. Change the garment colour with one click and drop your print into the smart object. Perfect for merch drops and org shirts.', '10 PSD apparel mockups (4500px)
 One-click colour change
-Smart-object print areas', 179.00, 'assets/products/placeholders/streetwear-apparel-mockups.svg', 'streetwear-apparel-mockups.zip', 597688320, 'Adobe Photoshop CC 2019 or newer (or Photopea, free)', 0, 'active', 233, NOW() - INTERVAL 28800 MINUTE);
+Smart-object print areas', 179.00, 'assets/products/streetwear-apparel-mockups.jpg', 'streetwear-apparel-mockups.zip', 597688320, 'Adobe Photoshop CC 2019 or newer (or Photopea, free)', 0, 'active', 233, NOW() - INTERVAL 28800 MINUTE);
 
-INSERT INTO orders (id, order_no, user_id, subtotal, discount, total, payment_method, payment_ref, status, admin_note, created_at, updated_at) VALUES
-(1, 'N3-2026-000001', 4, 398.00, 0.00, 398.00, 'card', 'CA-DEMO-934800', 'completed', NULL, NOW() - INTERVAL 40824 MINUTE, NOW() - INTERVAL 40536 MINUTE),
-(2, 'N3-2026-000002', 6, 258.00, 0.00, 258.00, 'gcash', 'GC-DEMO-440729', 'pending', NULL, NOW() - INTERVAL 39744 MINUTE, NOW() - INTERVAL 39456 MINUTE),
-(3, 'N3-2026-000003', 3, 248.00, 0.00, 248.00, 'card', 'CA-DEMO-162387', 'completed', NULL, NOW() - INTERVAL 39182 MINUTE, NOW() - INTERVAL 38894 MINUTE),
-(4, 'N3-2026-000004', 3, 407.00, 0.00, 407.00, 'bank', 'BA-DEMO-989220', 'completed', NULL, NOW() - INTERVAL 38678 MINUTE, NOW() - INTERVAL 38390 MINUTE),
-(5, 'N3-2026-000005', 3, 347.00, 0.00, 347.00, 'maya', 'MA-DEMO-421083', 'pending', NULL, NOW() - INTERVAL 38304 MINUTE, NOW() - INTERVAL 38016 MINUTE),
-(6, 'N3-2026-000006', 8, 129.00, 0.00, 129.00, 'maya', 'MA-DEMO-189901', 'cancelled', 'Demo: payment reference could not be verified.', NOW() - INTERVAL 37771 MINUTE, NOW() - INTERVAL 37483 MINUTE),
-(7, 'N3-2026-000007', 6, 248.00, 0.00, 248.00, 'bank', 'BA-DEMO-445443', 'completed', NULL, NOW() - INTERVAL 37238 MINUTE, NOW() - INTERVAL 36950 MINUTE),
-(8, 'N3-2026-000008', 5, 577.00, 0.00, 577.00, 'bank', 'BA-DEMO-491437', 'pending', NULL, NOW() - INTERVAL 35323 MINUTE, NOW() - INTERVAL 35035 MINUTE),
-(9, 'N3-2026-000009', 8, 179.00, 0.00, 179.00, 'gcash', 'GC-DEMO-298157', 'completed', NULL, NOW() - INTERVAL 33869 MINUTE, NOW() - INTERVAL 33581 MINUTE),
-(10, 'N3-2026-000010', 8, 149.00, 0.00, 149.00, 'gcash', 'GC-DEMO-770382', 'pending', NULL, NOW() - INTERVAL 29635 MINUTE, NOW() - INTERVAL 29347 MINUTE),
-(11, 'N3-2026-000011', 8, 199.00, 0.00, 199.00, 'card', 'CA-DEMO-694098', 'completed', NULL, NOW() - INTERVAL 29203 MINUTE, NOW() - INTERVAL 28915 MINUTE),
-(12, 'N3-2026-000012', 3, 99.00, 0.00, 99.00, 'maya', 'MA-DEMO-392538', 'completed', NULL, NOW() - INTERVAL 29189 MINUTE, NOW() - INTERVAL 28901 MINUTE),
-(13, 'N3-2026-000013', 4, 129.00, 0.00, 129.00, 'card', 'CA-DEMO-920979', 'paid', NULL, NOW() - INTERVAL 25502 MINUTE, NOW() - INTERVAL 25214 MINUTE),
-(14, 'N3-2026-000014', 3, 129.00, 0.00, 129.00, 'bank', 'BA-DEMO-666185', 'completed', NULL, NOW() - INTERVAL 24826 MINUTE, NOW() - INTERVAL 24538 MINUTE),
-(15, 'N3-2026-000015', 4, 278.00, 0.00, 278.00, 'gcash', 'GC-DEMO-289682', 'completed', NULL, NOW() - INTERVAL 22306 MINUTE, NOW() - INTERVAL 22018 MINUTE),
-(16, 'N3-2026-000016', 3, 457.00, 0.00, 457.00, 'maya', 'MA-DEMO-531414', 'completed', NULL, NOW() - INTERVAL 20117 MINUTE, NOW() - INTERVAL 19829 MINUTE),
-(17, 'N3-2026-000017', 5, 278.00, 0.00, 278.00, 'gcash', 'GC-DEMO-228349', 'paid', NULL, NOW() - INTERVAL 19627 MINUTE, NOW() - INTERVAL 19339 MINUTE),
-(18, 'N3-2026-000018', 6, 457.00, 0.00, 457.00, 'maya', 'MA-DEMO-983055', 'paid', NULL, NOW() - INTERVAL 18158 MINUTE, NOW() - INTERVAL 17870 MINUTE),
-(19, 'N3-2026-000019', 4, 337.00, 0.00, 337.00, 'bank', 'BA-DEMO-291039', 'completed', NULL, NOW() - INTERVAL 17813 MINUTE, NOW() - INTERVAL 17525 MINUTE),
-(20, 'N3-2026-000020', 6, 248.00, 0.00, 248.00, 'bank', 'BA-DEMO-545659', 'completed', NULL, NOW() - INTERVAL 17338 MINUTE, NOW() - INTERVAL 17050 MINUTE),
-(21, 'N3-2026-000021', 5, 129.00, 0.00, 129.00, 'card', 'CA-DEMO-396489', 'completed', NULL, NOW() - INTERVAL 16517 MINUTE, NOW() - INTERVAL 16229 MINUTE),
-(22, 'N3-2026-000022', 6, 99.00, 0.00, 99.00, 'gcash', 'GC-DEMO-707753', 'completed', NULL, NOW() - INTERVAL 15538 MINUTE, NOW() - INTERVAL 15250 MINUTE),
-(23, 'N3-2026-000023', 6, 99.00, 0.00, 99.00, 'maya', 'MA-DEMO-647073', 'completed', NULL, NOW() - INTERVAL 15466 MINUTE, NOW() - INTERVAL 15178 MINUTE),
-(24, 'N3-2026-000024', 7, 198.00, 0.00, 198.00, 'gcash', 'GC-DEMO-370231', 'completed', NULL, NOW() - INTERVAL 14414 MINUTE, NOW() - INTERVAL 14126 MINUTE),
-(25, 'N3-2026-000025', 4, 278.00, 0.00, 278.00, 'gcash', 'GC-DEMO-417921', 'paid', NULL, NOW() - INTERVAL 14314 MINUTE, NOW() - INTERVAL 14026 MINUTE),
-(26, 'N3-2026-000026', 6, 149.00, 0.00, 149.00, 'gcash', 'GC-DEMO-777030', 'completed', NULL, NOW() - INTERVAL 12614 MINUTE, NOW() - INTERVAL 12326 MINUTE),
-(27, 'N3-2026-000027', 7, 199.00, 0.00, 199.00, 'bank', 'BA-DEMO-715622', 'completed', NULL, NOW() - INTERVAL 12226 MINUTE, NOW() - INTERVAL 11938 MINUTE),
-(28, 'N3-2026-000028', 4, 99.00, 0.00, 99.00, 'maya', 'MA-DEMO-581790', 'completed', NULL, NOW() - INTERVAL 11102 MINUTE, NOW() - INTERVAL 10814 MINUTE),
-(29, 'N3-2026-000029', 3, 328.00, 0.00, 328.00, 'gcash', 'GC-DEMO-628649', 'completed', NULL, NOW() - INTERVAL 11059 MINUTE, NOW() - INTERVAL 10771 MINUTE),
-(30, 'N3-2026-000030', 8, 577.00, 0.00, 577.00, 'gcash', 'GC-DEMO-826244', 'paid', NULL, NOW() - INTERVAL 10282 MINUTE, NOW() - INTERVAL 9994 MINUTE),
-(31, 'N3-2026-000031', 2, 278.00, 0.00, 278.00, 'gcash', 'GC-DEMO-814154', 'paid', NULL, NOW() - INTERVAL 8928 MINUTE, NOW() - INTERVAL 8640 MINUTE),
-(32, 'N3-2026-000032', 6, 199.00, 0.00, 199.00, 'bank', 'BA-DEMO-982740', 'pending', NULL, NOW() - INTERVAL 6062 MINUTE, NOW() - INTERVAL 5774 MINUTE),
-(33, 'N3-2026-000033', 7, 308.00, 0.00, 308.00, 'maya', 'MA-DEMO-151381', 'completed', NULL, NOW() - INTERVAL 5386 MINUTE, NOW() - INTERVAL 5098 MINUTE),
-(34, 'N3-2026-000034', 4, 129.00, 0.00, 129.00, 'card', 'CA-DEMO-553228', 'cancelled', 'Demo: payment reference could not be verified.', NOW() - INTERVAL 4795 MINUTE, NOW() - INTERVAL 4507 MINUTE),
-(35, 'N3-2026-000035', 2, 149.00, 0.00, 149.00, 'maya', 'MA-DEMO-967525', 'pending', NULL, NOW() - INTERVAL 576 MINUTE, NOW() - INTERVAL 288 MINUTE),
-(36, 'N3-2026-000036', 3, 199.00, 0.00, 199.00, 'gcash', 'GC-DEMO-508775', 'completed', NULL, NOW() - INTERVAL 115 MINUTE, NOW() - INTERVAL 0 MINUTE);
+INSERT INTO orders (id, order_no, user_id, subtotal, discount, total, payment_method, payment_ref, amount_paid, verified_at, status, admin_note, created_at, updated_at) VALUES
+(1, 'N3-2026-000001', 4, 398.00, 0.00, 398.00, 'bank', 'TRX510234800', 398.00, NOW() - INTERVAL 40680 MINUTE, 'completed', NULL, NOW() - INTERVAL 40824 MINUTE, NOW() - INTERVAL 40536 MINUTE),
+(2, 'N3-2026-000002', 6, 258.00, 0.00, 258.00, 'gcash', '8729095162387', 258.00, NULL, 'pending', NULL, NOW() - INTERVAL 39744 MINUTE, NOW() - INTERVAL 39456 MINUTE),
+(3, 'N3-2026-000003', 3, 248.00, 0.00, 248.00, 'bank', 'TRX816189220', 248.00, NOW() - INTERVAL 39038 MINUTE, 'completed', NULL, NOW() - INTERVAL 39182 MINUTE, NOW() - INTERVAL 38894 MINUTE),
+(4, 'N3-2026-000004', 3, 407.00, 0.00, 407.00, 'bank', 'TRX261021083', 407.00, NOW() - INTERVAL 38534 MINUTE, 'completed', NULL, NOW() - INTERVAL 38678 MINUTE, NOW() - INTERVAL 38390 MINUTE),
+(5, 'N3-2026-000005', 3, 347.00, 0.00, 347.00, 'maya', 'PDPPQU4VKUY7', 347.00, NULL, 'pending', NULL, NOW() - INTERVAL 38304 MINUTE, NOW() - INTERVAL 38016 MINUTE),
+(6, 'N3-2026-000006', 8, 129.00, 0.00, 129.00, 'maya', 'R95KKBZBGG8K', 129.00, NULL, 'cancelled', 'We could not match this reference number to a received payment.', NOW() - INTERVAL 37771 MINUTE, NOW() - INTERVAL 37483 MINUTE),
+(7, 'N3-2026-000007', 6, 248.00, 0.00, 248.00, 'bank', 'TRX972426244', 248.00, NOW() - INTERVAL 37094 MINUTE, 'completed', NULL, NOW() - INTERVAL 37238 MINUTE, NOW() - INTERVAL 36950 MINUTE),
+(8, 'N3-2026-000008', 5, 577.00, 0.00, 577.00, 'bank', 'TRX739314154', 577.00, NULL, 'pending', NULL, NOW() - INTERVAL 35323 MINUTE, NOW() - INTERVAL 35035 MINUTE),
+(9, 'N3-2026-000009', 8, 179.00, 0.00, 179.00, 'gcash', '1740340951381', 179.00, NOW() - INTERVAL 33725 MINUTE, 'completed', NULL, NOW() - INTERVAL 33869 MINUTE, NOW() - INTERVAL 33581 MINUTE),
+(10, 'N3-2026-000010', 8, 149.00, 0.00, 149.00, 'gcash', '4228472367525', 149.00, NULL, 'pending', NULL, NOW() - INTERVAL 29635 MINUTE, NOW() - INTERVAL 29347 MINUTE),
+(11, 'N3-2026-000011', 8, 199.00, 0.00, 199.00, 'bank', 'TRX942081905', 199.00, NOW() - INTERVAL 29059 MINUTE, 'completed', NULL, NOW() - INTERVAL 29203 MINUTE, NOW() - INTERVAL 28915 MINUTE),
+(12, 'N3-2026-000012', 3, 99.00, 0.00, 99.00, 'maya', 'SXWLM348THQP', 99.00, NOW() - INTERVAL 29045 MINUTE, 'completed', NULL, NOW() - INTERVAL 29189 MINUTE, NOW() - INTERVAL 28901 MINUTE),
+(13, 'N3-2026-000013', 4, 129.00, 0.00, 129.00, 'bank', 'TRX189904160', 129.00, NOW() - INTERVAL 25358 MINUTE, 'paid', NULL, NOW() - INTERVAL 25502 MINUTE, NOW() - INTERVAL 25214 MINUTE),
+(14, 'N3-2026-000014', 3, 129.00, 0.00, 129.00, 'bank', 'TRX489523653', 129.00, NOW() - INTERVAL 24682 MINUTE, 'completed', NULL, NOW() - INTERVAL 24826 MINUTE, NOW() - INTERVAL 24538 MINUTE),
+(15, 'N3-2026-000015', 4, 278.00, 0.00, 278.00, 'gcash', '4873918114556', 278.00, NOW() - INTERVAL 22162 MINUTE, 'completed', NULL, NOW() - INTERVAL 22306 MINUTE, NOW() - INTERVAL 22018 MINUTE),
+(16, 'N3-2026-000016', 3, 457.00, 0.00, 457.00, 'maya', '5UVAQ28AV9JW', 457.00, NOW() - INTERVAL 19973 MINUTE, 'completed', NULL, NOW() - INTERVAL 20117 MINUTE, NOW() - INTERVAL 19829 MINUTE),
+(17, 'N3-2026-000017', 5, 278.00, 0.00, 278.00, 'gcash', '8360460559098', 278.00, NOW() - INTERVAL 19483 MINUTE, 'paid', NULL, NOW() - INTERVAL 19627 MINUTE, NOW() - INTERVAL 19339 MINUTE),
+(18, 'N3-2026-000018', 6, 457.00, 0.00, 457.00, 'maya', 'C4E525P8PQ2Y', 457.00, NOW() - INTERVAL 18014 MINUTE, 'paid', NULL, NOW() - INTERVAL 18158 MINUTE, NOW() - INTERVAL 17870 MINUTE),
+(19, 'N3-2026-000019', 4, 337.00, 0.00, 337.00, 'bank', 'TRX106024238', 337.00, NOW() - INTERVAL 17669 MINUTE, 'completed', NULL, NOW() - INTERVAL 17813 MINUTE, NOW() - INTERVAL 17525 MINUTE),
+(20, 'N3-2026-000020', 6, 248.00, 0.00, 248.00, 'bank', 'TRX214446993', 248.00, NOW() - INTERVAL 17194 MINUTE, 'completed', NULL, NOW() - INTERVAL 17338 MINUTE, NOW() - INTERVAL 17050 MINUTE),
+(21, 'N3-2026-000021', 5, 129.00, 0.00, 129.00, 'bank', 'TRX626744107', 129.00, NOW() - INTERVAL 16373 MINUTE, 'completed', NULL, NOW() - INTERVAL 16517 MINUTE, NOW() - INTERVAL 16229 MINUTE),
+(22, 'N3-2026-000022', 6, 99.00, 0.00, 99.00, 'gcash', '7794449075448', 99.00, NOW() - INTERVAL 15394 MINUTE, 'completed', NULL, NOW() - INTERVAL 15538 MINUTE, NOW() - INTERVAL 15250 MINUTE),
+(23, 'N3-2026-000023', 6, 99.00, 0.00, 99.00, 'maya', '77ULB7XU6GA5', 99.00, NOW() - INTERVAL 15322 MINUTE, 'completed', NULL, NOW() - INTERVAL 15466 MINUTE, NOW() - INTERVAL 15178 MINUTE),
+(24, 'N3-2026-000024', 7, 198.00, 0.00, 198.00, 'gcash', '5917768072362', 198.00, NOW() - INTERVAL 14270 MINUTE, 'completed', NULL, NOW() - INTERVAL 14414 MINUTE, NOW() - INTERVAL 14126 MINUTE),
+(25, 'N3-2026-000025', 4, 278.00, 0.00, 278.00, 'gcash', '9745467093052', 278.00, NOW() - INTERVAL 14170 MINUTE, 'paid', NULL, NOW() - INTERVAL 14314 MINUTE, NOW() - INTERVAL 14026 MINUTE),
+(26, 'N3-2026-000026', 6, 149.00, 0.00, 149.00, 'gcash', '1442840116030', 149.00, NOW() - INTERVAL 12470 MINUTE, 'completed', NULL, NOW() - INTERVAL 12614 MINUTE, NOW() - INTERVAL 12326 MINUTE),
+(27, 'N3-2026-000027', 7, 199.00, 0.00, 199.00, 'bank', 'TRX866850385', 199.00, NOW() - INTERVAL 12082 MINUTE, 'completed', NULL, NOW() - INTERVAL 12226 MINUTE, NOW() - INTERVAL 11938 MINUTE),
+(28, 'N3-2026-000028', 4, 99.00, 0.00, 99.00, 'maya', '9QQVLFV24HLB', 99.00, NOW() - INTERVAL 10958 MINUTE, 'completed', NULL, NOW() - INTERVAL 11102 MINUTE, NOW() - INTERVAL 10814 MINUTE),
+(29, 'N3-2026-000029', 3, 328.00, 0.00, 328.00, 'gcash', '1854277044189', 328.00, NOW() - INTERVAL 10915 MINUTE, 'completed', NULL, NOW() - INTERVAL 11059 MINUTE, NOW() - INTERVAL 10771 MINUTE),
+(30, 'N3-2026-000030', 8, 577.00, 0.00, 577.00, 'gcash', '7066950442689', 577.00, NOW() - INTERVAL 10138 MINUTE, 'paid', NULL, NOW() - INTERVAL 10282 MINUTE, NOW() - INTERVAL 9994 MINUTE),
+(31, 'N3-2026-000031', 2, 278.00, 0.00, 278.00, 'gcash', '7600380386939', 278.00, NOW() - INTERVAL 8784 MINUTE, 'paid', NULL, NOW() - INTERVAL 8928 MINUTE, NOW() - INTERVAL 8640 MINUTE),
+(32, 'N3-2026-000032', 6, 199.00, 0.00, 199.00, 'bank', 'TRX119822857', 199.00, NULL, 'pending', NULL, NOW() - INTERVAL 6062 MINUTE, NOW() - INTERVAL 5774 MINUTE),
+(33, 'N3-2026-000033', 7, 308.00, 0.00, 308.00, 'maya', 'G79JW5DXAW8Z', 308.00, NOW() - INTERVAL 5242 MINUTE, 'completed', NULL, NOW() - INTERVAL 5386 MINUTE, NOW() - INTERVAL 5098 MINUTE),
+(34, 'N3-2026-000034', 4, 129.00, 0.00, 129.00, 'bank', 'TRX789206981', 129.00, NULL, 'cancelled', 'We could not match this reference number to a received payment.', NOW() - INTERVAL 4795 MINUTE, NOW() - INTERVAL 4507 MINUTE),
+(35, 'N3-2026-000035', 2, 149.00, 0.00, 149.00, 'maya', '432FLFB4DZAS', 149.00, NULL, 'pending', NULL, NOW() - INTERVAL 576 MINUTE, NOW() - INTERVAL 288 MINUTE),
+(36, 'N3-2026-000036', 3, 199.00, 0.00, 199.00, 'gcash', '8283409287347', 199.00, NOW() - INTERVAL 0 MINUTE, 'completed', NULL, NOW() - INTERVAL 115 MINUTE, NOW() - INTERVAL 0 MINUTE);
 
 INSERT INTO order_items (order_id, product_id, product_name, unit_price) VALUES
 (1, 23, 'Lyric Video Templates', 199.00),
@@ -543,39 +547,36 @@ INSERT INTO order_items (order_id, product_id, product_name, unit_price) VALUES
 (36, 1, 'Y2K Poster Pack', 199.00);
 
 INSERT INTO reviews (product_id, user_id, rating, comment, status, created_at) VALUES
-(23, 4, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 18720 MINUTE),
-(2, 4, 5, 'Clean files and well organised layers. Highly recommend.', 'visible', NOW() - INTERVAL 4320 MINUTE),
-(19, 4, 5, 'Clean files and well organised layers. Highly recommend.', 'visible', NOW() - INTERVAL 25920 MINUTE),
-(13, 4, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 11520 MINUTE),
-(9, 4, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 15840 MINUTE),
-(15, 4, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 17280 MINUTE),
-(6, 4, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 1440 MINUTE),
-(15, 3, 4, 'Great pack. The install guide helped a lot.', 'visible', NOW() - INTERVAL 17280 MINUTE),
-(26, 3, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 21600 MINUTE),
-(6, 3, 4, 'Great pack. The install guide helped a lot.', 'visible', NOW() - INTERVAL 27360 MINUTE),
-(18, 3, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 11520 MINUTE),
-(10, 3, 4, 'Looks great on my photos, a couple of presets are a bit strong.', 'visible', NOW() - INTERVAL 21600 MINUTE),
-(24, 3, 4, 'Great pack. The install guide helped a lot.', 'visible', NOW() - INTERVAL 2880 MINUTE),
-(27, 3, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 23040 MINUTE),
-(19, 3, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 18720 MINUTE),
-(13, 3, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 23040 MINUTE),
-(28, 3, 4, 'Really good quality, just wish there were a few more variations.', 'visible', NOW() - INTERVAL 10080 MINUTE),
-(14, 6, 4, 'Looks great on my photos, a couple of presets are a bit strong.', 'visible', NOW() - INTERVAL 10080 MINUTE),
-(24, 6, 3, 'Decent, but I had to tweak a lot to fit my style.', 'visible', NOW() - INTERVAL 14400 MINUTE),
-(20, 6, 3, 'Good value for the price, nothing groundbreaking.', 'visible', NOW() - INTERVAL 10080 MINUTE),
-(5, 6, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 7200 MINUTE),
-(12, 6, 3, 'Good value for the price, nothing groundbreaking.', 'visible', NOW() - INTERVAL 1440 MINUTE),
-(26, 6, 4, 'Really good quality, just wish there were a few more variations.', 'visible', NOW() - INTERVAL 2880 MINUTE),
-(7, 6, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 25920 MINUTE),
-(15, 6, 3, 'Good value for the price, nothing groundbreaking.', 'visible', NOW() - INTERVAL 15840 MINUTE),
-(22, 8, 5, 'Used this for a client project and they loved it.', 'visible', NOW() - INTERVAL 11520 MINUTE),
-(5, 8, 5, 'Clean files and well organised layers. Highly recommend.', 'visible', NOW() - INTERVAL 28800 MINUTE),
-(2, 5, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 21600 MINUTE),
-(3, 5, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 18720 MINUTE),
-(11, 5, 3, 'Decent, but I had to tweak a lot to fit my style.', 'visible', NOW() - INTERVAL 11520 MINUTE),
-(8, 7, 4, 'Great pack. The install guide helped a lot.', 'visible', NOW() - INTERVAL 15840 MINUTE),
-(13, 7, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 7200 MINUTE),
-(15, 2, 5, 'Used this for a client project and they loved it.', 'visible', NOW() - INTERVAL 14400 MINUTE),
+(23, 4, 5, 'Clean files and well organised layers. Highly recommend.', 'visible', NOW() - INTERVAL 28800 MINUTE),
+(2, 4, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 21600 MINUTE),
+(19, 4, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 18720 MINUTE),
+(29, 4, 3, 'Decent, but I had to tweak a lot to fit my style.', 'visible', NOW() - INTERVAL 11520 MINUTE),
+(9, 4, 4, 'Great pack. The install guide helped a lot.', 'visible', NOW() - INTERVAL 15840 MINUTE),
+(15, 4, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 7200 MINUTE),
+(15, 3, 5, 'Used this for a client project and they loved it.', 'visible', NOW() - INTERVAL 14400 MINUTE),
+(26, 3, 5, 'Used this for a client project and they loved it.', 'visible', NOW() - INTERVAL 11520 MINUTE),
+(18, 3, 5, 'Clean files and well organised layers. Highly recommend.', 'visible', NOW() - INTERVAL 20160 MINUTE),
+(21, 3, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 24480 MINUTE),
+(10, 3, 5, 'Clean files and well organised layers. Highly recommend.', 'visible', NOW() - INTERVAL 15840 MINUTE),
+(24, 3, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 1440 MINUTE),
+(27, 3, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 7200 MINUTE),
+(19, 3, 4, 'Great pack. The install guide helped a lot.', 'visible', NOW() - INTERVAL 21600 MINUTE),
+(13, 3, 4, 'Looks great on my photos, a couple of presets are a bit strong.', 'visible', NOW() - INTERVAL 21600 MINUTE),
+(1, 3, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 17280 MINUTE),
+(14, 6, 5, 'Clean files and well organised layers. Highly recommend.', 'visible', NOW() - INTERVAL 20160 MINUTE),
+(20, 6, 5, 'Used this for a client project and they loved it.', 'visible', NOW() - INTERVAL 11520 MINUTE),
+(5, 6, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 27360 MINUTE),
+(15, 6, 4, 'Looks great on my photos, a couple of presets are a bit strong.', 'visible', NOW() - INTERVAL 7200 MINUTE),
+(23, 8, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 20160 MINUTE),
+(22, 8, 4, 'Great pack. The install guide helped a lot.', 'visible', NOW() - INTERVAL 1440 MINUTE),
+(5, 8, 4, 'Really good quality, just wish there were a few more variations.', 'visible', NOW() - INTERVAL 12960 MINUTE),
+(2, 5, 5, 'Clean files and well organised layers. Highly recommend.', 'visible', NOW() - INTERVAL 21600 MINUTE),
+(3, 5, 4, 'Looks great on my photos, a couple of presets are a bit strong.', 'visible', NOW() - INTERVAL 25920 MINUTE),
+(11, 5, 5, 'Clean files and well organised layers. Highly recommend.', 'visible', NOW() - INTERVAL 5760 MINUTE),
+(14, 7, 5, 'Exactly what I needed for my org page. Super easy to edit.', 'visible', NOW() - INTERVAL 27360 MINUTE),
+(8, 7, 3, 'Decent, but I had to tweak a lot to fit my style.', 'visible', NOW() - INTERVAL 5760 MINUTE),
+(13, 7, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 12960 MINUTE),
+(15, 2, 5, 'Worth every peso — saved me hours of work.', 'visible', NOW() - INTERVAL 24480 MINUTE),
 (2, 2, 5, 'My night shots finally look the way I imagined. The mobile versions work great too.', 'visible', NOW() - INTERVAL 5760 MINUTE);
 
 INSERT INTO wishlists (user_id, product_id, added_at) VALUES
@@ -587,9 +588,9 @@ INSERT INTO cart_items (user_id, product_id, added_at) VALUES
 (2, 27, NOW() - INTERVAL 1440 MINUTE);
 
 INSERT INTO inquiries (user_id, name, email, order_no, subject, message, status, admin_reply, replied_at, created_at) VALUES
-(2, 'Casey Customer', 'customer@n3xus.test', 'N3-2026-000031', 'Where do I find my downloads?', 'Hi! I paid for my order but I am not sure where the files are. Thanks!', 'resolved', 'Hi Casey! Go to My Account → Orders, open your paid order and click Download next to each item. — N3XUS Support', NOW() - INTERVAL 6480 MINUTE, NOW() - INTERVAL 7200 MINUTE),
+(2, 'Casey Lim', 'customer@n3xus.test', 'N3-2026-000031', 'Where do I find my downloads?', 'Hi! I paid for my order but I am not sure where the files are. Thanks!', 'resolved', 'Hi Casey! Go to My Account → Orders, open your paid order and click Download next to each item. — N3XUS Support', NOW() - INTERVAL 6480 MINUTE, NOW() - INTERVAL 7200 MINUTE),
 (NULL, 'Guest Visitor', 'guest.visitor@n3xus.test', NULL, 'Do you offer student discounts?', 'Hello, I am a student and I would like to buy the Org Pubmat pack for our organization. Is there a discount?', 'new', NULL, NULL, NOW() - INTERVAL 1440 MINUTE),
-(5, 'Carlo Tester', 'carlo.tester@n3xus.test', NULL, 'Request: more audio packs', 'The Cinematic SFX Bundle is great. Any plans for a UI sound pack?', 'read', NULL, NULL, NOW() - INTERVAL 4320 MINUTE);
+(5, 'Carlo Mendoza', 'carlo.mendoza@n3xus.test', NULL, 'Request: more audio packs', 'The Cinematic SFX Bundle is great. Any plans for a UI sound pack?', 'read', NULL, NULL, NOW() - INTERVAL 4320 MINUTE);
 
 INSERT INTO team_members (name, role, bio, photo, sort_order) VALUES
 ('Denver Reyes', 'Project Lead / Front End Developer', 'Led the project plan and built the storefront layout, design system and JavaScript.', 'assets/img/team/member1.jpg', 10),
@@ -601,10 +602,17 @@ INSERT INTO team_members (name, role, bio, photo, sort_order) VALUES
 
 INSERT INTO settings (setting_key, setting_value) VALUES
 ('support_email', 'support@n3xus.test'),
-('announcement', 'School project demo store — payments are simulated, no real money is charged.'),
+('announcement', 'Payments are verified by our team within 24 hours. Need help? Message support any time.'),
+('pay_gcash_name', 'N3XUS Market'),
+('pay_gcash_number', '0917 123 4567'),
+('pay_maya_name', 'N3XUS Market'),
+('pay_maya_number', '0917 123 4567'),
+('pay_bank_name', 'BDO Unibank'),
+('pay_bank_account_name', 'N3XUS Market'),
+('pay_bank_account_number', '0012 3456 7890'),
 ('hero_tagline', 'Presets, templates, overlays, sound and graphics for designers, editors and creators — made affordable for students and freelancers.');
 
 INSERT INTO activity_logs (admin_id, action, entity, entity_id, details, created_at) VALUES
-(1, 'seed', 'system', NULL, 'Demo database imported', NOW() - INTERVAL 14 MINUTE);
+(1, 'seed', 'system', NULL, 'Database imported', NOW() - INTERVAL 14 MINUTE);
 
 SET FOREIGN_KEY_CHECKS = 1;

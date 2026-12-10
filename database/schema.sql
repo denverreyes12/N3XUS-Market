@@ -123,6 +123,11 @@ CREATE TABLE orders (
   total           DECIMAL(10,2) NOT NULL,
   payment_method  ENUM('gcash','maya','card','bank') NOT NULL,
   payment_ref     VARCHAR(60)  NOT NULL,
+  payer_name      VARCHAR(100) NULL,          -- name on the sending GCash/Maya/bank account
+  payer_account   VARCHAR(40)  NULL,          -- sender's mobile or account number (as typed)
+  amount_paid     DECIMAL(10,2) NULL,         -- amount the customer says they sent
+  receipt_path    VARCHAR(255) NULL,          -- screenshot in storage/payment-receipts/ (private)
+  verified_at     DATETIME     NULL,          -- when an admin confirmed the payment
   status          ENUM('pending','paid','completed','cancelled','refunded') NOT NULL DEFAULT 'pending',
   admin_note      VARCHAR(500) NULL,
   created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
