@@ -7,7 +7,7 @@
      1. Helpers (fetch wrapper with CSRF token, toasts)
      2. Dialogs, dropdowns, confirm prompts
      3. Navigation + reveal-on-scroll
-     4. Effects: custom cursor + particles (desktop + motion allowed only)
+     4. Theme switch + effects: cursor ring, particles, card shine, count-up
      5. Cart (drawer, add/remove via api/cart.php)
      6. Wishlist, quick view, reviews, order status
      7. Forms: password visibility/rules, live email check
@@ -163,6 +163,13 @@
   }
 
   const reveals = $$('.reveal');
+  // Cards in the same grid fade in one after another (small stagger, capped).
+  reveals.forEach((el) => {
+    if (!el.parentElement || el.classList.contains('reveal-stagger')) return;
+    const sibs = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'));
+    if (sibs.length > 1) el.style.transitionDelay = (sibs.indexOf(el) % 8) * 60 + 'ms';
+  });
+  $$('.reveal-stagger').forEach((list) => Array.from(list.children).forEach((c, i) => { if (!c.style.getPropertyValue('--i')) c.style.setProperty('--i', i); }));
   if (reduceMotion || !('IntersectionObserver' in window)) {
     reveals.forEach((el) => el.classList.add('is-visible'));
   } else {
@@ -172,31 +179,66 @@
     reveals.forEach((el) => io.observe(el));
   }
 
-  // ------------------------------------------------- 4. Effects (desktop only)
+  // ------------------------------------------------- 4. Theme switch
+  const themeMeta = $('meta[name="theme-color"]');
+  const syncThemeButtons = () => {
+    const light = document.documentElement.dataset.theme === 'light';
+    $$('[data-theme-toggle]').forEach((b) => {
+      b.setAttribute('aria-pressed', light ? 'true' : 'false');
+      b.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    });
+    if (themeMeta) themeMeta.setAttribute('content', light ? '#cfeeff' : '#05070c');
+  };
+  syncThemeButtons();
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-theme-toggle]')) return;
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('n3-theme', next); } catch (_) {}
+    syncThemeButtons();
+    document.dispatchEvent(new CustomEvent('n3:themechange', { detail: next }));
+  });
+  const accentRgb = () => (getComputedStyle(document.documentElement).getPropertyValue('--rgb-accent').trim() || '91 140 255').split(/\s+/).join(',');
+
+  // ------------------------------------------------- 4b. Effects (desktop only)
   const effectsAllowed = finePointer && !reduceMotion && window.innerWidth >= 1024 && !document.body.classList.contains('no-effects');
 
   if (effectsAllowed) {
-    // Custom cursor: dot follows instantly, ring eases behind. Only runs while the mouse moves.
-    const dot = document.createElement('div');
+    // Cursor ring: a decoration that trails the NATIVE cursor, which always stays visible.
+    // (BUG-001: the old version hid the real cursor, and it vanished over dialogs.)
     const ring = document.createElement('div');
-    dot.className = 'cursor-dot';
     ring.className = 'cursor-ring';
-    dot.setAttribute('aria-hidden', 'true');
     ring.setAttribute('aria-hidden', 'true');
-    document.body.append(dot, ring);
-    document.documentElement.classList.add('has-cursor');
+    document.body.append(ring);
     let mx = -100, my = -100, rx = -100, ry = -100, raf = null;
     const loop = () => {
-      rx += (mx - rx) * 0.22; ry += (my - ry) * 0.22;
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
       raf = (Math.abs(mx - rx) > 0.3 || Math.abs(my - ry) > 0.3) ? requestAnimationFrame(loop) : null;
     };
-    document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+    document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; ring.classList.add('is-active'); if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
     document.addEventListener('mouseover', (e) => {
-      ring.classList.toggle('is-hover', !!e.target.closest('a, button, summary, [role="button"], input, select, textarea, label'));
+      ring.classList.toggle('is-hover', !!e.target.closest('a, button, summary, [role="button"], select, label, .pay-option, .dropzone'));
     });
-    document.addEventListener('mouseleave', () => { mx = my = -100; });
+    document.documentElement.addEventListener('mouseleave', () => ring.classList.remove('is-active'));
+
+    // Product cards: a soft light follows the pointer
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest && e.target.closest('.product-card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+
+    // Hero art drifts a little with the mouse (parallax)
+    const heroArt = $('.hero-art');
+    if (heroArt) {
+      document.addEventListener('mousemove', (e) => {
+        const dx = (e.clientX / window.innerWidth - 0.5) * 18, dy = (e.clientY / window.innerHeight - 0.5) * 12;
+        heroArt.style.transform = `translate(${dx}px, ${dy}px)`;
+      }, { passive: true });
+    }
 
     // Particle network: capped particle count, paused when the tab is hidden.
     const canvas = document.createElement('canvas');
@@ -204,7 +246,8 @@
     canvas.setAttribute('aria-hidden', 'true');
     document.body.prepend(canvas);
     const ctx = canvas.getContext('2d');
-    let particles = [], running = true;
+    let particles = [], running = true, rgb = accentRgb();
+    document.addEventListener('n3:themechange', () => { rgb = accentRgb(); });
     const LINK = 120;
     const resize = () => {
       canvas.width = window.innerWidth; canvas.height = window.innerHeight;
@@ -221,7 +264,7 @@
         p.x += p.dx; p.y += p.dy;
         if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(91,140,255,0.5)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${rgb},0.5)`; ctx.fill();
       }
       ctx.lineWidth = 0.5;
       for (let a = 0; a < particles.length; a++) {
@@ -229,7 +272,7 @@
           const dx = particles[a].x - particles[b].x, dy = particles[a].y - particles[b].y;
           const d = Math.sqrt(dx * dx + dy * dy);
           if (d < LINK) {
-            ctx.strokeStyle = `rgba(61,107,217,${(1 - d / LINK) * 0.35})`;
+            ctx.strokeStyle = `rgba(${rgb},${(1 - d / LINK) * 0.35})`;
             ctx.beginPath(); ctx.moveTo(particles[a].x, particles[a].y); ctx.lineTo(particles[b].x, particles[b].y); ctx.stroke();
           }
         }
@@ -243,6 +286,24 @@
     requestAnimationFrame(frame);
   }
 
+  // Count-up numbers (homepage stats). The real number is already in the HTML.
+  const counters = $$('[data-count-to]');
+  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const fmt = new Intl.NumberFormat('en-US');
+    const cio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      cio.unobserve(en.target);
+      const el = en.target, to = parseInt(el.dataset.countTo, 10) || 0, start = performance.now(), dur = 1400;
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / dur), eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmt.format(Math.round(to * eased));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    counters.forEach((c) => cio.observe(c));
+  }
+
   // (Optional) hero video: never autoplay for reduced-motion users or on small screens (saves mobile data).
   $$('video[data-hero-video]').forEach((v) => {
     if (reduceMotion || window.innerWidth < 768) { v.removeAttribute('autoplay'); v.pause(); v.remove(); return; }
@@ -252,7 +313,11 @@
 
   // ------------------------------------------------- 5. Cart
   function updateCartBadge(count) {
-    $$('[data-cart-count]').forEach((b) => { b.textContent = count; b.hidden = count < 1; });
+    $$('[data-cart-count]').forEach((b) => {
+      const changed = b.textContent !== String(count);
+      b.textContent = count; b.hidden = count < 1;
+      if (changed && !reduceMotion) { b.classList.remove('is-bumped'); void b.offsetWidth; b.classList.add('is-bumped'); }
+    });
     $$('[data-cart-open]').forEach((a) => a.setAttribute('aria-label', `Cart, ${count} item${count === 1 ? '' : 's'}`));
   }
 
@@ -533,11 +598,47 @@
     field.addEventListener('input', update); update();
   });
 
-  // Checkout: show the reference format of the chosen payment method
+  // Checkout: switch the account details + reference hint with the payment method
   $$('input[data-ref-hint]').forEach((radio) => radio.addEventListener('change', () => {
     const out = $('[data-ref-hint-out]');
     if (out) out.textContent = radio.dataset.refHint;
+    $$('[data-pay-account]').forEach((box) => { box.hidden = box.dataset.payAccount !== radio.value; });
+    const payerLabel = $('[data-payer-label]');
+    if (payerLabel) payerLabel.textContent = radio.value === 'bank' ? 'Your account number' : 'Your mobile number';
   }));
+
+  // Copy buttons (account numbers)
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    try { await navigator.clipboard.writeText(btn.dataset.copy); toast('Copied ' + btn.dataset.copy, 'success'); }
+    catch (_) { toast('Copy failed. Select the number and copy it manually.', 'error'); }
+  });
+
+  // Receipt drop zone: preview the chosen image, accept drag & drop
+  $$('[data-dropzone]').forEach((zone) => {
+    const input = $('input[type="file"]', zone);
+    const preview = $('[data-dropzone-preview]', zone);
+    const empty = $('[data-dropzone-empty]', zone);
+    const nameOut = $('[data-dropzone-name]', zone);
+    const show = () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast('Choose a JPG, PNG or WebP image.', 'error'); input.value = ''; return; }
+      if (file.size > 5 * 1024 * 1024) { toast('That image is larger than 5 MB.', 'error'); input.value = ''; return; }
+      if (preview.src.startsWith('blob:')) URL.revokeObjectURL(preview.src);
+      preview.src = URL.createObjectURL(file); preview.alt = 'Preview of ' + file.name; preview.hidden = false;
+      empty.hidden = true; nameOut.hidden = false; nameOut.textContent = file.name + ' · click to change';
+      input.removeAttribute('aria-invalid');
+    };
+    input.addEventListener('change', show);
+    ['dragenter', 'dragover'].forEach((t) => zone.addEventListener(t, (e) => { e.preventDefault(); zone.classList.add('is-dragging'); }));
+    ['dragleave', 'drop'].forEach((t) => zone.addEventListener(t, (e) => { e.preventDefault(); zone.classList.remove('is-dragging'); }));
+    zone.addEventListener('drop', (e) => {
+      if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+      const dt = new DataTransfer(); dt.items.add(e.dataTransfer.files[0]); input.files = dt.files; show();
+    });
+  });
 
   // Prevent double submits on normal forms
   document.addEventListener('submit', (e) => {

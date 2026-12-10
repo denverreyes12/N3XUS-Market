@@ -16,16 +16,20 @@ module.exports = {
   safelist: ['graphics', 'presets', 'templates', 'video', 'audio', 'mockups'].flatMap((c) => [`text-cat-${c}`, `bg-cat-${c}`, `border-cat-${c}`]),
   theme: {
     extend: {
+      // Colours come from CSS variables (RGB triplets in app.src.css), so the light theme
+      // only has to redefine the variables. "white" means "foreground" in our templates:
+      // it is near-white in the dark theme and deep navy in the light theme.
       colors: {
-        void: '#05070c',
-        deep: '#0a0e18',
-        panel: { DEFAULT: '#0d1220', 2: '#121a2e', 3: '#18223a' },
-        y2k: { blue: '#3d6bd9', light: '#5b8cff', dark: '#05123b', cyan: '#00f0ff', magenta: '#ff003c', violet: '#a855f7' },
-        ink: { white: '#f2f4f9', dim: '#aab2c5', faint: '#8a93a8' },
-        success: '#34d399',
-        warning: '#f5b14c',
-        danger: '#f87171',
-        info: '#7aa2ff',
+        white: 'rgb(var(--rgb-fg) / <alpha-value>)',
+        void: 'rgb(var(--rgb-void) / <alpha-value>)',
+        deep: 'rgb(var(--rgb-deep) / <alpha-value>)',
+        panel: { DEFAULT: 'rgb(var(--rgb-panel) / <alpha-value>)', 2: 'rgb(var(--rgb-panel-2) / <alpha-value>)', 3: 'rgb(var(--rgb-panel-3) / <alpha-value>)' },
+        y2k: { blue: '#3d6bd9', light: 'rgb(var(--rgb-accent) / <alpha-value>)', dark: '#05123b', cyan: '#00f0ff', magenta: '#ff003c', violet: '#a855f7' },
+        ink: { DEFAULT: 'rgb(var(--rgb-ink) / <alpha-value>)', white: 'rgb(var(--rgb-ink) / <alpha-value>)', dim: 'rgb(var(--rgb-ink-dim) / <alpha-value>)', faint: 'rgb(var(--rgb-ink-faint) / <alpha-value>)' },
+        success: 'rgb(var(--rgb-success) / <alpha-value>)',
+        warning: 'rgb(var(--rgb-warning) / <alpha-value>)',
+        danger: 'rgb(var(--rgb-danger) / <alpha-value>)',
+        info: 'rgb(var(--rgb-info) / <alpha-value>)',
         cat: {
           graphics: '#00d4ff', presets: '#8b9bff', templates: '#ff5ea8',
           video: '#ff4d6d', audio: '#2ee6b0', mockups: '#ffb347',
@@ -40,11 +44,11 @@ module.exports = {
         // 12px is our minimum for any readable text (tech labels included)
         label: ['0.75rem', { lineHeight: '1.2', letterSpacing: '0.14em' }],
       },
-      borderColor: { line: 'rgba(255,255,255,0.10)', 'line-strong': 'rgba(255,255,255,0.20)' },
+      borderColor: { line: 'var(--line)', 'line-strong': 'var(--line-strong)' },
       boxShadow: {
         'glow-blue': '0 8px 30px -6px rgba(61,107,217,0.55)',
-        card: '0 12px 32px -12px rgba(0,0,0,0.7)',
-        lift: '0 18px 40px -14px rgba(61,107,217,0.45)',
+        card: 'var(--shadow-card)',
+        lift: 'var(--shadow-lift)',
       },
       maxWidth: { site: '80rem' },
       zIndex: { nav: '100', drawer: '1000', toast: '9000', cursor: '9999' },

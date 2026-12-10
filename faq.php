@@ -10,10 +10,10 @@ require __DIR__ . '/includes/bootstrap.php';
 
 $faq = [
     'Ordering & payment' => [
-        ['How do I order a pack?', 'Put the packs you want in your cart, then log in (or sign up, it\'s free). At checkout, pick how you paid and type in your payment reference number. Your order starts as "pending" until one of our admins checks the reference.'],
-        ['Do I really pay anything?', 'No. ' . APP_NAME . ' is our class project, so no money moves. Checkout only imitates the real thing. Just enter a reference in the format shown on the page (for GCash, that\'s 13 digits).'],
-        ['What can I pay with?', 'GCash, Maya, a card, or bank transfer. Every option has its own reference format, which makes it easier for the admin to match your payment to your order.'],
-        ['My order says "pending". Is something wrong?', 'Nothing is wrong. An admin looks at each payment reference personally, so it can take a bit. Open your order under My orders and click "Check status" to see if it has changed.'],
+        ['How do I order a pack?', 'Put the packs you want in your cart, then log in (or sign up, it\'s free). At checkout, send the total to our GCash, Maya or bank account shown on the page, then type in the reference number and upload a screenshot of your receipt.'],
+        ['How do I pay?', 'Choose GCash, Maya or bank transfer at checkout. The page shows our account name and number and the exact amount to send. After paying, upload the screenshot so our team can match it to your order.'],
+        ['Why do you need a screenshot?', 'The screenshot shows the reference number, amount and time of your payment, so we can confirm it quickly. It\'s stored privately and only our payment team can open it.'],
+        ['My order says "pending". Is something wrong?', 'Nothing is wrong. Our team checks every payment by hand, usually within a few hours (always within 24). Open your order under My orders and click "Check status" to see if it has changed.'],
         ['Can I order a pack I already own?', 'You don\'t have to. Packs you\'ve bought are marked "Owned" across the store, and you can re-download them whenever you like from My orders.'],
     ],
     'Downloading your files' => [

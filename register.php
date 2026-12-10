@@ -149,7 +149,7 @@ require __DIR__ . '/includes/header.php';
             <div class="field">
                 <label class="flex items-start gap-3 text-sm text-ink-dim">
                     <input type="checkbox" class="checkbox mt-0.5" name="terms" value="1"<?= !empty($_POST['terms']) ? ' checked' : '' ?><?= field_aria($errors, 'terms') ?>>
-                    <span>I agree to the <a class="link" href="<?= e(url('license.php')) ?>" target="_blank" rel="noopener">license terms</a> and understand this is a school demo store with simulated payments.</span>
+                    <span>I agree to the <a class="link" href="<?= e(url('license.php')) ?>" target="_blank" rel="noopener">license terms</a>.</span>
                 </label>
                 <?= field_error($errors, 'terms') ?>
             </div>

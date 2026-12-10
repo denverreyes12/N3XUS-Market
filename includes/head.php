@@ -12,7 +12,7 @@ $pageTitle = $pageTitle ?? APP_NAME;
 $fullTitle = $pageTitle === APP_NAME ? APP_NAME . ' — Creative assets marketplace' : $pageTitle . ' · ' . APP_NAME;
 $pageDescription = $pageDescription ?? 'Presets, templates, overlays, sound effects, mockups and graphics for designers, video editors and content creators.';
 ?><!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,6 +20,17 @@ $pageDescription = $pageDescription ?? 'Presets, templates, overlays, sound effe
     <meta name="description" content="<?= e($pageDescription) ?>">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <meta name="theme-color" content="#05070c">
+    <meta name="color-scheme" content="dark light">
+    <script>
+        /* Apply the saved theme before the page paints (no flash). Dark is the default look. */
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('n3-theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+            if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#cfeeff');
+        })();
+    </script>
     <?php if (!empty($noIndex)): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
     <meta property="og:title" content="<?= e($fullTitle) ?>">
     <meta property="og:description" content="<?= e($pageDescription) ?>">

@@ -53,8 +53,8 @@ require __DIR__ . '/includes/header.php';
             <h2>5. Refunds</h2>
             <p>Since a digital file can't be returned, refunds only apply if a file is broken or clearly isn't what we described. <a href="<?= e(url('contact.php')) ?>">Contact support</a> within 7 days and we'll replace it or refund you.</p>
 
-            <h2>6. About this being a school project</h2>
-            <p><?= e(APP_NAME) ?> was built by <?= e(APP_TEAM) ?> for <?= e(APP_COURSE) ?>. Payments are only simulated, so no real money is charged, and the files in the store are placeholders.</p>
+            <h2>6. Questions</h2>
+            <p>Not sure if your project is covered? <a href="<?= e(url('contact.php')) ?>">Ask us</a> before you buy and we'll tell you straight away.</p>
         </div>
     </div>
 </main>

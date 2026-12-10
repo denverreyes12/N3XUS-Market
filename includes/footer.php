@@ -6,7 +6,7 @@
  */
 $year = date('Y');
 ?>
-<footer class="relative z-10 mt-24 border-t border-white/10 bg-void/90">
+<footer class="site-footer relative z-10 mt-24 border-t border-white/10 bg-void/90">
     <div class="container-site grid grid-cols-1 gap-10 py-14 md:grid-cols-12">
         <div class="md:col-span-5">
             <p class="display text-3xl text-white"><?= e(APP_SHORT_NAME) ?></p>
@@ -47,6 +47,9 @@ $year = date('Y');
     </div>
     <div class="container-site flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between">
         <p>© <?= $year ?> <?= e(APP_NAME) ?> · <?= e(APP_TEAM) ?>, <?= e(APP_COURSE) ?></p>
+        <?php if (setting('announcement') !== ''): ?>
+            <p class="flex items-center gap-2"><?= icon('info', 'w-4 h-4 shrink-0 text-y2k-light') ?><?= e(setting('announcement')) ?></p>
+        <?php endif; ?>
     </div>
 </footer>
 

@@ -21,6 +21,11 @@ if ($here === 'product.php') {
     <div class="atmosphere-grid"></div>
     <div class="atmosphere-scan"></div>
     <div class="atmosphere-noise"></div>
+    <div class="atmosphere-bubbles">
+        <?php foreach ([[6, 70, 22, 0], [18, 34, 30, 6], [31, 90, 26, 11], [47, 46, 34, 3], [62, 24, 24, 14], [74, 64, 38, 8], [88, 40, 28, 1], [95, 18, 32, 12]] as [$left, $size, $dur, $delay]): ?>
+            <span class="bubble" style="left:<?= $left ?>%;width:<?= $size ?>px;height:<?= $size ?>px;animation-duration:<?= $dur ?>s;animation-delay:-<?= $delay ?>s"></span>
+        <?php endforeach; ?>
+    </div>
 </div>
 
 <header class="site-nav<?= ($solidNav ?? true) ? ' is-solid' : '' ?>" id="site-nav">
@@ -34,6 +39,7 @@ if ($here === 'product.php') {
         </div>
 
         <div class="flex items-center gap-2">
+            <?php require __DIR__ . '/partials/theme-toggle.php'; ?>
             <a href="<?= e(url('products.php')) ?>#catalog-search" class="nav-action hidden sm:inline-flex" aria-label="Search products">
                 <?= icon('search', 'w-[18px] h-[18px]') ?>
             </a>
