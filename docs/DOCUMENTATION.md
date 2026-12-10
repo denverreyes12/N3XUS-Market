@@ -168,6 +168,11 @@ All demo data is made up (`.test` emails); there is no real personal data in the
 
 ---
 
+## A13. Screenshots
+Desktop and mobile screenshots of every main page (store and admin) are in [`docs/screenshots/`](screenshots/) and listed in the **Screenshots** section of the README.
+
+---
+
 # Part B — Technical details
 
 ## 1. Overview
@@ -346,3 +351,12 @@ See [database/erd.md](../database/erd.md) for the diagram. There are 14 tables:
 ## 9. Testing
 
 See [TEST_REPORT.md](TEST_REPORT.md): every item of the course checklist (validation, security, access control, mobile layouts, worst-case data) with how it was tested and the result.
+
+## 10. Change log (final review week)
+
+| Change | Files | Why |
+|---|---|---|
+| FAQ rewritten in the team's own words | `faq.php` | Course requirement: original content |
+| License page rewritten in the team's own words | `license.php` | Same |
+| Renamed the currency constant `CURRENCY_SYMBOL` → `STORE_CURRENCY_SYMBOL` | `config/app.php`, `includes/helpers.php`, `admin/settings.php`, `admin/product-edit.php` | On Linux hosts (like InfinityFree), PHP already defines `CURRENCY_SYMBOL` as the number `262145`, so every price showed as `262145199.00`. It only worked on XAMPP/Windows. |
+| Desktop and mobile screenshots added | `docs/screenshots/`, `README.md` | Documentation requirement |

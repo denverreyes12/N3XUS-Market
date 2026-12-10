@@ -2,44 +2,47 @@
 /**
  * Frequently asked questions. Native <details> accordions: keyboard and screen-reader
  * friendly, no JavaScript needed.
+ *
+ * To add a question, add a ['Question', 'Answer'] pair to a group below. Answers are
+ * plain text and are escaped by e() when printed, so don't put HTML in them.
  */
 require __DIR__ . '/includes/bootstrap.php';
 
 $faq = [
-    'Buying & payment' => [
-        ['How do I buy a pack?', 'Add packs to your cart, log in (or create a free account), choose a payment method at checkout and enter the reference number of your payment. Your order is created as "pending" until an admin verifies the payment.'],
-        ['Is the payment real?', 'No. ' . APP_NAME . ' is a school project, so checkout is simulated and no money is charged. Type any reference in the format shown at checkout (for example 13 digits for GCash).'],
-        ['Which payment methods are supported?', 'GCash, Maya, credit/debit card and bank transfer. Each one asks for its own reference format so admins can match payments quickly.'],
-        ['Why is my order still pending?', 'An admin checks every payment reference by hand. This usually takes less than a day. Open the order in My orders and press "Check status" to refresh it.'],
-        ['Can I buy the same pack twice?', 'No need. Once you own a pack it shows as "Owned" everywhere and you can download it again any time from My orders.'],
+    'Ordering & payment' => [
+        ['How do I order a pack?', 'Put the packs you want in your cart, then log in (or sign up, it\'s free). At checkout, pick how you paid and type in your payment reference number. Your order starts as "pending" until one of our admins checks the reference.'],
+        ['Do I really pay anything?', 'No. ' . APP_NAME . ' is our class project, so no money moves. Checkout only imitates the real thing. Just enter a reference in the format shown on the page (for GCash, that\'s 13 digits).'],
+        ['What can I pay with?', 'GCash, Maya, a card, or bank transfer. Every option has its own reference format, which makes it easier for the admin to match your payment to your order.'],
+        ['My order says "pending". Is something wrong?', 'Nothing is wrong. An admin looks at each payment reference personally, so it can take a bit. Open your order under My orders and click "Check status" to see if it has changed.'],
+        ['Can I order a pack I already own?', 'You don\'t have to. Packs you\'ve bought are marked "Owned" across the store, and you can re-download them whenever you like from My orders.'],
     ],
-    'Downloads' => [
-        ['Where are my downloads?', 'Go to Account → Orders & downloads, open a paid or completed order, and press Download next to each item. Files download as .zip archives.'],
-        ['Can I download again later?', 'Yes. Your purchases stay in your account, so you can download them again whenever you need, on any device where you log in.'],
-        ['The download says "unavailable". What now?', 'That means the file is being replaced or the order isn\'t verified yet. Contact support with your order number and we\'ll sort it out.'],
-        ['Why can\'t I open a direct link to a file?', 'Files are stored outside the public folder and are only sent to the account that bought them. That keeps paid files from being shared by link.'],
+    'Downloading your files' => [
+        ['Where do I find my files?', 'Open Account → Orders & downloads, choose an order that is paid or completed, and click Download beside the pack. Each pack comes as a .zip file.'],
+        ['Can I download a pack again?', 'Yes, as often as you need. Everything you bought stays in your account, so log in on any device and download it again.'],
+        ['It says the download is "unavailable".', 'Either the order hasn\'t been verified yet, or we\'re swapping out the file. Send us a message through support with your order number and we\'ll look into it.'],
+        ['Why doesn\'t a direct link to a file work?', 'We keep the packs in a private folder, and the site only hands a file to the account that paid for it. This stops a purchased pack from being passed around through a link.'],
     ],
-    'Licenses & refunds' => [
-        ['Can I use the assets in client work?', 'Yes. The standard license allows personal and commercial projects, including client work and monetised videos. You can\'t resell or redistribute the files themselves. See the full license.'],
-        ['Do you give refunds?', 'Because downloads can\'t be "returned", refunds are only given for files that are broken or not as described. Contact support within 7 days with your order number.'],
-        ['Can I share a pack with my classmates?', 'Each purchase is for one person. Classmates can buy their own copy. Packs are priced for students on purpose.'],
+    'License & refunds' => [
+        ['Can I use these in paid or client projects?', 'Yes. The standard license covers personal and commercial work, client jobs and monetised videos included. The one rule: you can\'t resell or hand out the original files. Read the full license for details.'],
+        ['Can I get a refund?', 'A download can\'t be sent back, so we only refund packs that are corrupted or different from their description. Message support within 7 days and include your order number.'],
+        ['Can my friends and I split one pack?', 'Not really. A purchase covers one person, so each of you would need your own copy. The prices are kept low so that students can afford that.'],
     ],
-    'Account' => [
-        ['I forgot my password.', 'Use "Forgot password" on the login page and answer your security question. If you don\'t remember the answer, contact support and an admin can give you a one-time reset code.'],
-        ['Why was I logged out?', 'For your security you\'re logged out after 30 minutes without activity. Your cart is saved to your account, so nothing is lost.'],
-        ['How do I change my email or password?', 'Go to Account → Profile to change your email, or Account → Password & security to change your password. Both ask for your current password first.'],
+    'Your account' => [
+        ['I forgot my password. What now?', 'Click "Forgot password" on the login page and answer the security question you chose when you signed up. Can\'t remember it? Contact support and an admin can give you a one-time reset code.'],
+        ['Why did the site log me out?', 'After 30 minutes of doing nothing, we log you out to keep your account safe. Your cart is saved to your account, so you won\'t lose it.'],
+        ['How can I change my email or password?', 'Your email is under Account → Profile, and your password is under Account → Password & security. In both places you\'ll be asked for your current password first.'],
     ],
 ];
 
 $pageTitle = 'FAQ';
-$pageDescription = 'Answers about buying, downloads, payments, licenses and accounts on ' . APP_NAME . '.';
+$pageDescription = 'Answers about ordering, downloads, payments, licenses and accounts on ' . APP_NAME . '.';
 require __DIR__ . '/includes/head.php';
 require __DIR__ . '/includes/header.php';
 ?>
 <main id="main" class="container-site flex-1 pb-20 pt-28 lg:pt-32">
     <div class="mx-auto max-w-3xl">
         <h1 class="display text-4xl text-white sm:text-5xl">FAQ</h1>
-        <p class="mt-3 text-ink-dim">Quick answers about buying, downloads and licenses. Can't find yours? <a class="link" href="<?= e(url('contact.php')) ?>">Ask support</a>.</p>
+        <p class="mt-3 text-ink-dim">The things people ask us most about ordering, downloads and licenses. Don't see your question? <a class="link" href="<?= e(url('contact.php')) ?>">Send it to support</a>.</p>
 
         <?php foreach ($faq as $section => $items): ?>
             <section class="mt-12" aria-labelledby="faq-<?= e(slugify($section)) ?>">
@@ -60,8 +63,8 @@ require __DIR__ . '/includes/header.php';
 
         <div class="panel panel-pad mt-12 flex flex-wrap items-center justify-between gap-4">
             <div>
-                <h2 class="font-semibold text-white">Still stuck?</h2>
-                <p class="mt-1 text-sm text-ink-dim">Send us a message. Include your order number if it's about a purchase.</p>
+                <h2 class="font-semibold text-white">Need a hand?</h2>
+                <p class="mt-1 text-sm text-ink-dim">Write to us and mention your order number if your question is about a purchase.</p>
             </div>
             <a href="<?= e(url('contact.php')) ?>" class="btn btn-primary">Contact support</a>
         </div>

@@ -73,7 +73,7 @@ function input_int(string $key, int $default = 0): int
 /** Format money: 1499.5 → "₱1,499.50" */
 function money($amount): string
 {
-    return CURRENCY_SYMBOL . number_format((float)$amount, 2);
+    return STORE_CURRENCY_SYMBOL . number_format((float)$amount, 2);
 }
 
 /** "2026-12-06 14:30:00" → "Dec 6, 2026" (or with time) */
