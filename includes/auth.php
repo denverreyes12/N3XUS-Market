@@ -118,7 +118,10 @@ function require_admin(): array
             json_response(false, 'Admin login required.', null, 401);
         }
         flash('info', 'Please log in with an administrator account.');
-        redirect('admin/login.php');
+        // Come back to the admin page that was asked for (only GET pages; a POST can't be replayed).
+        $here = ltrim(substr($_SERVER['REQUEST_URI'] ?? '', strlen(BASE_URL)), '/');
+        $back = is_post() || !str_starts_with($here, 'admin/') ? 'admin/index.php' : $here;
+        redirect('login.php?redirect=' . urlencode($back));
     }
     if ($user['role'] !== 'admin') {
         if (is_api_request() || is_ajax()) {
@@ -245,6 +248,10 @@ function after_login_path(string $requested, array $user): string
     $path = safe_internal_path($requested, $fallback);
     // Never bounce back to auth pages.
     if (preg_match('~^(login|register|logout|forgot-password|reset-password)\.php~', $path)) {
+        return $fallback;
+    }
+    // Only admins are sent into the admin panel.
+    if (str_starts_with($path, 'admin/') && $user['role'] !== 'admin') {
         return $fallback;
     }
     return $path;

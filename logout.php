@@ -13,4 +13,4 @@ csrf_verify('index.php');
 $wasAdmin = is_admin();
 logout_user();
 flash('success', 'You have been logged out.');
-redirect($wasAdmin ? 'admin/login.php' : 'index.php');
+redirect($wasAdmin ? 'login.php' : 'index.php');

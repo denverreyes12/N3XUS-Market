@@ -1,6 +1,8 @@
 <?php
 /**
- * Customer login. Handles its own POST (validation errors re-render the form).
+ * The ONE login page for customers and admins. Admins land on the admin dashboard
+ * (or the admin page they were trying to open); customers go to their account.
+ * Handles its own POST (validation errors re-render the form).
  * Security: CSRF token, rate limiting (5 failures / 15 min per email+IP),
  * session ID regenerated on success, only internal ?redirect= targets allowed.
  */
@@ -27,6 +29,9 @@ if (is_post()) {
         $result = attempt_login($old['email'], (string)($_POST['password'] ?? ''));
         if ($result['user']) {
             login_user($result['user']);
+            if ($result['user']['role'] === 'admin') {
+                log_activity('login', 'user', (int)$result['user']['id'], 'Admin signed in');
+            }
             flash('success', 'Welcome back, ' . $result['user']['first_name'] . '!');
             redirect(after_login_path($redirectTo, $result['user']));
         }
@@ -43,7 +48,7 @@ require __DIR__ . '/includes/header.php';
 <main id="main" class="container-site flex flex-1 items-start justify-center pb-16 pt-32">
     <div class="w-full max-w-md">
         <h1 class="display text-4xl text-white">Log in</h1>
-        <p class="mt-2 text-ink-dim">Access your orders, downloads and wishlist.</p>
+        <p class="mt-2 text-ink-dim">Access your orders, downloads and wishlist. Store admins sign in here too.</p>
 
         <form method="post" action="<?= e(url('login.php')) ?>" class="panel panel-pad mt-8 space-y-5" novalidate>
             <?= csrf_field() ?>
@@ -78,7 +83,6 @@ require __DIR__ . '/includes/header.php';
             New to <?= e(APP_NAME) ?>?
             <a class="link" href="<?= e(url('register.php' . ($redirectTo !== '' ? '?redirect=' . urlencode($redirectTo) : ''))) ?>">Create an account</a>
         </p>
-        <p class="mt-2 text-center text-[0.8125rem] text-ink-faint">Store staff? Use the <a class="link" href="<?= e(url('admin/login.php')) ?>">admin login</a>.</p>
     </div>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>
