@@ -5,7 +5,7 @@
  * $toggleClass lets the admin header use a different button style.
  */
 ?>
-<button type="button" class="<?= e($toggleClass ?? 'nav-action') ?> theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false" title="Light / dark theme">
+<button type="button" class="<?= e($toggleClass ?? 'nav-action') ?> theme-toggle" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="true" title="Light / dark theme">
     <?= icon('moon', 'icon-moon w-[18px] h-[18px]') ?>
     <?= icon('sun', 'icon-sun w-[18px] h-[18px]') ?>
 </button>

@@ -1,25 +1,34 @@
 ---
 name: N3XUS Market
-description: Dark Y2K/cyber storefront for affordable digital creative assets
+description: Glassy "Frutiger Aero" storefront (light by default, with a matching night theme) for affordable digital creative assets
 colors:
-  void: "#05070c"
-  deep: "#0a0e18"
-  panel: "#0d1220"
-  panel-2: "#121a2e"
-  panel-3: "#18223a"
-  blue: "#3d6bd9"
-  blue-hi: "#5b8cff"
-  blue-dark: "#05123b"
-  cyan: "#00f0ff"
-  magenta: "#ff003c"
+  # Light theme (default). Dark theme values are in assets/css/src/app.src.css (:root).
+  void: "#e8f6ff"
+  deep: "#d6ecfc"
+  panel: "#ffffff"
+  panel-2: "#f0f9ff"
+  panel-3: "#e2f2fe"
+  blue: "#0a7ae6"
+  blue-hi: "#1a8cff"
+  accent-text: "#0062cc"
+  aqua: "#2aa6ff"
+  leaf: "#5fd068"
+  cyan: "#22e3ff"
+  magenta: "#ff2f6d"
   violet: "#a855f7"
-  ink: "#f2f4f9"
-  ink-dim: "#aab2c5"
-  ink-faint: "#8a93a8"
-  success: "#34d399"
-  warning: "#f5b14c"
-  danger: "#f87171"
-  info: "#7aa2ff"
+  ink: "#0a284a"
+  ink-dim: "#305074"
+  ink-faint: "#506c8c"
+  success: "#0f8254"
+  warning: "#a05e00"
+  danger: "#c42424"
+  info: "#0062cc"
+  # Dark theme ("night sky")
+  dark-void: "#030e22"
+  dark-panel: "#0a1e3c"
+  dark-blue: "#1a8cff"
+  dark-accent-text: "#66c4ff"
+  dark-ink: "#ecf6ff"
   star: "#ffc857"
   cat-graphics: "#00d4ff"
   cat-presets: "#8b9bff"
@@ -114,11 +123,23 @@ components:
 Source of truth: `tailwind.config.js` (tokens) and `assets/css/src/app.src.css` (component classes). After any class change, rebuild with `tools\build-css.bat`; the compiled `assets/css/app.css` is committed so the host needs no build.
 
 ## Overview
-A night-mode creative studio with early-2000s tech nostalgia. Near-black "void" surfaces, one electric blue as the brand accent, chrome display lettering (Planet Kosmos), a pixel-tech label face (Intranet), and Figma-style selection boxes as the signature motif. The storefront home and About pages carry the world at full volume: hero rings, scanline and noise atmosphere, glowing headline. Shopping, account and admin screens keep the palette but turn the volume down so prices, status and actions read first.
+Early-2000s optimism, "Frutiger Aero" style:
+- sky gradients, frosted glass panels, glossy aqua buttons and floating bubbles;
+- one azure blue (#1a8cff) as the brand accent, with aqua and leaf green as atmosphere;
+- chrome display lettering (Planet Kosmos), a pixel-tech label face (Intranet), and Figma-style selection boxes as the signature motif.
+
+**Two themes, one design.** Light (default) is a daylight sky. Dark is the same sky at night: deep navy to teal, with the same glass, gloss and bubbles. Components never fork per theme. Only the colour tokens change (`:root` = dark, `html[data-theme="light"]` = light), and the glass layer (section 4c of `app.src.css`) reads them.
+
+The home and About pages carry the world at full volume:
+- the animated SVG hero;
+- 3D pop-out team cards;
+- count-up stats.
+
+Shopping, account and admin screens keep the palette but turn the volume down, so prices, status and actions read first.
 
 ## Colors
 - **Void / deep / panel 1–3**: the tonal ladder for page, sections, cards, table headers and dropdowns. Elevation goes up by getting lighter, never by adding white borders on top of shadows.
-- **Blue (#3d6bd9) / blue-hi (#5b8cff)**: the only interactive accent: primary buttons, links, focus rings, the active chip/pill, selection. Hover moves blue to blue-hi.
+- **Azure blue (#0a7ae6 light / #1a8cff dark)**: the only interactive accent, used for links, focus rings and selection. Primary buttons, the active chip/pill and step dots use the glossy **aqua** gradient (`--aqua`): light top, darker bottom, white inner highlight.
 - **Cyan, violet**: atmosphere only (hero light, ring strokes). Never on text or controls.
 - **Magenta (#ff003c)**: counters (cart badge, admin unread counts) and the active wishlist heart. Not for errors.
 - **Status**: success, warning, danger, info. Each badge or alert uses a 10% tint, a 40% border and the full colour for text.

@@ -93,7 +93,7 @@
       rect.setAttribute('x', x); rect.setAttribute('y', pad.t + ih - h);
       rect.setAttribute('width', Math.max(bw * 0.64, 1)); rect.setAttribute('height', Math.max(h, d.revenue > 0 ? 2 : 0));
       rect.setAttribute('rx', Math.min(4, bw * 0.2));
-      rect.setAttribute('fill', d.revenue > 0 ? '#5b8cff' : 'transparent');
+      rect.setAttribute('fill', d.revenue > 0 ? 'var(--blue)' : 'transparent'); // follows the theme
       const title = document.createElementNS(NS, 'title');
       title.textContent = `${d.label}: ${peso(d.revenue)} · ${d.orders} order${d.orders === 1 ? '' : 's'}`;
       rect.appendChild(title);

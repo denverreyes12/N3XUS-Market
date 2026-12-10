@@ -87,22 +87,30 @@ require __DIR__ . '/includes/header.php';
         <?php if (!$team): ?>
             <p class="mt-8 text-ink-dim">Team details are coming soon.</p>
         <?php else: ?>
-            <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <?php foreach ($team as $m): $photo = team_photo_url($m['photo']); ?>
-                    <li class="panel group overflow-hidden reveal">
-                        <div class="relative aspect-square overflow-hidden bg-deep">
-                            <?php if ($photo): ?>
-                                <img src="<?= e($photo) ?>" alt="Photo of <?= e($m['name']) ?>" width="600" height="600" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
-                            <?php else: ?>
-                                <div class="flex h-full w-full items-center justify-center bg-panel-2" role="img" aria-label="<?= e($m['name']) ?> (photo coming soon)">
-                                    <span class="font-tech text-6xl tracking-[0.08em] text-white/85" aria-hidden="true"><?= e(initials($m['name'])) ?></span>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                        <div class="p-5">
-                            <h3 class="text-lg font-semibold text-white"><?= e($m['name']) ?></h3>
-                            <p class="mt-0.5 text-sm font-medium text-y2k-light"><?= e($m['role']) ?></p>
-                            <?php if ($m['bio']): ?><p class="mt-3 text-sm leading-relaxed text-ink-dim"><?= e($m['bio']) ?></p><?php endif; ?>
+            <!-- 3D pop-out team cards: the cut-out photo stands in a glossy "Aero" frame and
+                 breaks out of its top edge; the card tilts toward the pointer (assets/js/app.js). -->
+            <ul class="team-grid mt-14">
+                <?php foreach ($team as $i => $m):
+                    $photo = team_photo_url($m['photo']);
+                    $cutout = team_cutout_url($m['photo']);
+                    $tone = ['sky', 'aqua', 'leaf'][$i % 3]; ?>
+                    <li class="team-card reveal" data-tilt style="--i:<?= (int)$i ?>">
+                        <div class="team-tilt">
+                            <div class="team-stage<?= $cutout ? '' : ' is-flat' ?>">
+                                <div class="team-frame team-frame-<?= $tone ?>" aria-hidden="true"><span class="team-gloss"></span><span class="team-bubbles"></span></div>
+                                <?php if ($cutout): ?>
+                                    <div class="team-cutout-clip"><img class="team-cutout" src="<?= e($cutout) ?>" alt="Photo of <?= e($m['name']) ?>" width="720" height="720" loading="lazy" decoding="async"></div>
+                                <?php elseif ($photo): ?>
+                                    <img class="team-photo" src="<?= e($photo) ?>" alt="Photo of <?= e($m['name']) ?>" width="600" height="600" loading="lazy" decoding="async">
+                                <?php else: ?>
+                                    <div class="team-photo team-initials" role="img" aria-label="<?= e($m['name']) ?> (photo coming soon)"><span aria-hidden="true"><?= e(initials($m['name'])) ?></span></div>
+                                <?php endif; ?>
+                            </div>
+                            <div class="team-plate">
+                                <h3 class="team-name"><?= e($m['name']) ?></h3>
+                                <p class="team-role"><?= e($m['role']) ?></p>
+                                <?php if ($m['bio']): ?><p class="team-bio"><?= e($m['bio']) ?></p><?php endif; ?>
+                            </div>
                         </div>
                     </li>
                 <?php endforeach; ?>

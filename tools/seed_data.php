@@ -176,11 +176,11 @@ return [
 
     // Team (feeds About page). Photos are added later by the team.
     'team' => [
-        ['Denver Reyes',          'Project Lead / Front End Developer', 'Led the project plan and built the storefront layout, design system and JavaScript.', 'assets/img/team/member1.jpg'],
-        ['Joshua Rei Cofreros',   'Backend Developer 1',                'Built the PHP logic for checkout, orders, secure downloads and the internal APIs.',    'assets/img/team/member2.jpg'],
-        ['Austin Calcita',        'Database',                           'Designed the normalized MySQL schema, relationships and the seed data.',               'assets/img/team/member3.jpg'],
-        ['Aira Peralta',          'QA Tester',                          'Wrote and ran the test checklist: security, validation and mobile layouts.',           'assets/img/team/member4.jpg'],
-        ['Allen Adrian Magluyan', 'Documentation',                      'Wrote the README, user guide, ERD notes and presentation script.',                   'assets/img/team/member5.jpg'],
-        ['Isaiah Anduyan',        'Deployment',                         'Prepared the hosting setup and the deployment and post-launch checklist.',             'assets/img/team/member6.jpg'],
+        ['Denver Reyes',          'Project Lead & Front-End Developer', 'Leads the team and builds the storefront: the design system, page layouts, animations and the light and dark themes.', 'assets/img/team/member1.jpg'],
+        ['Joshua Rei Cofreros',   'Back-End Developer',                 'Builds the PHP behind checkout, payment-proof uploads, orders, secure downloads and the JSON APIs.',                 'assets/img/team/member2.jpg'],
+        ['Austin Calcita',        'Database Engineer',                  'Designs the MySQL schema, table relationships and ERD, and prepares the product and sample data.',                 'assets/img/team/member3.jpg'],
+        ['Aira Peralta',          'Quality Assurance Lead',             'Plans and runs the test cases (security, validation, payments and mobile layouts) and tracks every bug to a fix.', 'assets/img/team/member4.jpg'],
+        ['Allen Adrian Magluyan', 'Technical Writer',                   'Writes the README, user guide, ERD notes and presentation script, and keeps the change log up to date.',           'assets/img/team/member5.jpg'],
+        ['Isaiah Anduyan',        'Deployment & Release Engineer',      'Sets up the InfinityFree hosting, publishes each release and runs the post-launch checks.',                       'assets/img/team/member6.jpg'],
     ],
 ];

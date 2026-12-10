@@ -352,3 +352,60 @@ function team_photo_url(?string $photo): ?string
     }
     return is_file(APP_ROOT . '/' . $photo) ? asset($photo) : null;
 }
+
+/**
+ * Save an uploaded payment screenshot (already checked with check_image_upload) into the
+ * private folder storage/payment-receipts/ under a random name.
+ * Returns the relative path to store in orders.receipt_path, or null if it couldn't be saved.
+ */
+function store_payment_receipt(array $file, string $mime): ?string
+{
+    $dir = APP_ROOT . '/storage/payment-receipts';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0750, true);
+    }
+    if (!is_file($dir . '/.htaccess')) {
+        @file_put_contents($dir . '/.htaccess', "Require all denied\n", LOCK_EX);
+    }
+    $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? null;
+    if (!$ext || !is_dir($dir)) {
+        return null;
+    }
+    $name = bin2hex(random_bytes(20)) . '.' . $ext;
+    return move_uploaded_file($file['tmp_name'], $dir . '/' . $name) ? 'storage/payment-receipts/' . $name : null;
+}
+
+/** Delete a stored payment screenshot (only paths inside storage/payment-receipts/). */
+function delete_payment_receipt(?string $path): void
+{
+    if ($path && preg_match('#^storage/payment-receipts/[a-f0-9]{40}\.(jpg|png|webp)$#', $path) && is_file(APP_ROOT . '/' . $path)) {
+        @unlink(APP_ROOT . '/' . $path);
+    }
+}
+
+/**
+ * Cut-out (transparent background) version of a team photo for the 3D pop-out card on the
+ * About page, or null when there is none. Looks for, in order:
+ *   1. "<photo name>-cutout.webp" / "-cutout.png" next to the photo (assets/img/team/member1-cutout.webp)
+ *   2. the photo itself, when it is a PNG with an alpha channel (upload one in Admin → Team)
+ */
+function team_cutout_url(?string $photo): ?string
+{
+    if (!$photo || str_contains($photo, '..') || !is_file(APP_ROOT . '/' . $photo)) {
+        return null;
+    }
+    $base = preg_replace('/\.(jpe?g|png|webp)$/i', '', $photo);
+    foreach (['-cutout.webp', '-cutout.png'] as $suffix) {
+        if (is_file(APP_ROOT . '/' . $base . $suffix)) {
+            return asset($base . $suffix);
+        }
+    }
+    if (preg_match('/\.png$/i', $photo)) {
+        // PNG header: byte 25 is the colour type; 4 = grey + alpha, 6 = RGB + alpha
+        $head = @file_get_contents(APP_ROOT . '/' . $photo, false, null, 0, 26);
+        if ($head !== false && strlen($head) === 26 && in_array(ord($head[25]), [4, 6], true)) {
+            return asset($photo);
+        }
+    }
+    return null;
+}

@@ -24,7 +24,7 @@ module.exports = {
         void: 'rgb(var(--rgb-void) / <alpha-value>)',
         deep: 'rgb(var(--rgb-deep) / <alpha-value>)',
         panel: { DEFAULT: 'rgb(var(--rgb-panel) / <alpha-value>)', 2: 'rgb(var(--rgb-panel-2) / <alpha-value>)', 3: 'rgb(var(--rgb-panel-3) / <alpha-value>)' },
-        y2k: { blue: '#3d6bd9', light: 'rgb(var(--rgb-accent) / <alpha-value>)', dark: '#05123b', cyan: '#00f0ff', magenta: '#ff003c', violet: '#a855f7' },
+        y2k: { blue: 'rgb(var(--rgb-blue) / <alpha-value>)', light: 'rgb(var(--rgb-accent) / <alpha-value>)', dark: 'rgb(var(--rgb-blue-dark) / <alpha-value>)', cyan: '#22e3ff', magenta: '#ff2f6d', violet: '#a855f7' },
         ink: { DEFAULT: 'rgb(var(--rgb-ink) / <alpha-value>)', white: 'rgb(var(--rgb-ink) / <alpha-value>)', dim: 'rgb(var(--rgb-ink-dim) / <alpha-value>)', faint: 'rgb(var(--rgb-ink-faint) / <alpha-value>)' },
         success: 'rgb(var(--rgb-success) / <alpha-value>)',
         warning: 'rgb(var(--rgb-warning) / <alpha-value>)',
@@ -46,7 +46,7 @@ module.exports = {
       },
       borderColor: { line: 'var(--line)', 'line-strong': 'var(--line-strong)' },
       boxShadow: {
-        'glow-blue': '0 8px 30px -6px rgba(61,107,217,0.55)',
+        'glow-blue': '0 8px 30px -6px rgb(var(--rgb-blue) / 0.55)',
         card: 'var(--shadow-card)',
         lift: 'var(--shadow-lift)',
       },

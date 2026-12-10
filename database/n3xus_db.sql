@@ -1,6 +1,6 @@
 -- ============================================================================
 -- N3XUS Market — full database export (schema + demo data)
--- Generated 2026-12-10 17:51 by tools/build_sql.php
+-- Generated 2026-12-10 18:56 by tools/build_sql.php
 --
 -- HOW TO IMPORT
 --   phpMyAdmin → select your (empty) database on the left → Import → choose this file → Go.
@@ -328,14 +328,14 @@ CREATE TABLE settings (
 SET FOREIGN_KEY_CHECKS = 0;
 
 INSERT INTO users (id, first_name, last_name, email, password_hash, role, status, security_question, security_answer_hash, created_at, last_login_at) VALUES
-(1, 'Admin', 'Account', 'admin@n3xus.test', '$2y$10$FxKWnd6j1fcmWX9IBq.GmuawP79srFy7nvGpOLcFD4lpb8q9nWN0e', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$.lLq5HxZiz5UnzcjXCki7.hhrK5Dp3x13aUuqrpM745cCIjSLWZH2', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(2, 'Casey', 'Lim', 'customer@n3xus.test', '$2y$10$5AgJ6SzTmL3hOEhfG5CdGepthFxuny9tZmxYSqwphI23bcB2g46WC', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$oZXNfgpn.lql/mvLD3THIuq7I3i3WfJkAdNUH152E334QYNvTioke', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
-(3, 'Alex', 'Santos', 'alex.santos@n3xus.test', '$2y$10$W/ef7y8N.CGYp/cQUkb.VOfK/z4anxagzEl2k3zqJ4RD3/o3UB53W', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
-(4, 'Bea', 'Villanueva', 'bea.villanueva@n3xus.test', '$2y$10$zRwbf8BXgKZxA.ayTmqKq.yLEqcJEbJ0o.fr4CdfcXJEDxzGacrZC', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
-(5, 'Carlo', 'Mendoza', 'carlo.mendoza@n3xus.test', '$2y$10$C6vy4OU/zYaSCLD4Eyyyu.3dUJyM8Gsce12W.EHrCZdpK3cUsCdNa', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
-(6, 'Dani', 'Aquino', 'dani.aquino@n3xus.test', '$2y$10$Xk42tlsVtT9W9Ql56URS5.j708LLi121SZ8sxBfwGwFhyGzn3028K', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
-(7, 'Eli', 'Navarro', 'eli.navarro@n3xus.test', '$2y$10$JdgShNTakd0a.dovbYDLCO9kxQ6CUYdB8jrrzQMld6p8lOk6EiKua', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
-(8, 'Faye', 'Bautista', 'faye.bautista@n3xus.test', '$2y$10$rumGLr/qdout0utUXzERmeI2QvFHM6LjwVV1LMCquK1QaN1WyUNtm', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
+(1, 'Admin', 'Account', 'admin@n3xus.test', '$2y$10$Y0em4/Ti8l67Jt0MWoZNWOMnxV3FTG/tn8Ajk2PxcMCaf2vHCqI7i', 'admin', 'active', 'What was the name of your first pet?', '$2y$10$Ct8jQErjrYyHCae7oUHJpeS86.k5ijkeaFJLkC0yNaUyQMHThk6SK', NOW() - INTERVAL 288000 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(2, 'Casey', 'Lim', 'customer@n3xus.test', '$2y$10$/YfIqLpjZLTfPG0u8OK5.eti5T.AF4anO3Ycua2TIQcWbHIi3lpz.', 'customer', 'active', 'What was the name of your first pet?', '$2y$10$CsY6X.L6mgQlhR3lz7CnROOhPH69a8nNrUdlk7EGmc84ysB/KJFTe', NOW() - INTERVAL 129600 MINUTE, NOW() - INTERVAL 1440 MINUTE),
+(3, 'Alex', 'Santos', 'alex.santos@n3xus.test', '$2y$10$iVMgyQntkgREzLveDXk2e.LFYD5IpTqkYOotTrk0B.P1NLPDgqPa.', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 115200 MINUTE, NOW() - INTERVAL 38400 MINUTE),
+(4, 'Bea', 'Villanueva', 'bea.villanueva@n3xus.test', '$2y$10$E7dtL7WWL2HrPvoo5XuTyOfgni45E21IOjLundtZ/dfyKrMi9DvZS', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 103680 MINUTE, NOW() - INTERVAL 34560 MINUTE),
+(5, 'Carlo', 'Mendoza', 'carlo.mendoza@n3xus.test', '$2y$10$ySVMkXScjUnG3TmaaSz1y.q167khC3Us6G1HfTX17kLGFhgUXPExu', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 92160 MINUTE, NOW() - INTERVAL 30720 MINUTE),
+(6, 'Dani', 'Aquino', 'dani.aquino@n3xus.test', '$2y$10$u2qt.Al4Vyf/2Dao/BwZE.Qa/Oc2rDYP043yHaOHi2z7fkZmSs99S', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 79200 MINUTE, NOW() - INTERVAL 26400 MINUTE),
+(7, 'Eli', 'Navarro', 'eli.navarro@n3xus.test', '$2y$10$L/javYbnDXmHWdalNhtNne0j1VZGGRcQi1AsSpmnt6G5zvtHwVhXu', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 59040 MINUTE, NOW() - INTERVAL 19680 MINUTE),
+(8, 'Faye', 'Bautista', 'faye.bautista@n3xus.test', '$2y$10$gpsiYEe8I50FUvbZzPqjpera0euk4.bjaD9PVNoqPgXHk.1YiTqlu', 'customer', 'active', NULL, NULL, NOW() - INTERVAL 36000 MINUTE, NOW() - INTERVAL 12000 MINUTE);
 
 INSERT INTO categories (id, name, slug, description, sort_order, created_at) VALUES
 (1, 'Graphics', 'graphics', 'Posters, textures, icons, stickers and type effects.', 1, NOW() - INTERVAL 302400 MINUTE),
@@ -593,12 +593,12 @@ INSERT INTO inquiries (user_id, name, email, order_no, subject, message, status,
 (5, 'Carlo Mendoza', 'carlo.mendoza@n3xus.test', NULL, 'Request: more audio packs', 'The Cinematic SFX Bundle is great. Any plans for a UI sound pack?', 'read', NULL, NULL, NOW() - INTERVAL 4320 MINUTE);
 
 INSERT INTO team_members (name, role, bio, photo, sort_order) VALUES
-('Denver Reyes', 'Project Lead / Front End Developer', 'Led the project plan and built the storefront layout, design system and JavaScript.', 'assets/img/team/member1.jpg', 10),
-('Joshua Rei Cofreros', 'Backend Developer 1', 'Built the PHP logic for checkout, orders, secure downloads and the internal APIs.', 'assets/img/team/member2.jpg', 20),
-('Austin Calcita', 'Database', 'Designed the normalized MySQL schema, relationships and the seed data.', 'assets/img/team/member3.jpg', 30),
-('Aira Peralta', 'QA Tester', 'Wrote and ran the test checklist: security, validation and mobile layouts.', 'assets/img/team/member4.jpg', 40),
-('Allen Adrian Magluyan', 'Documentation', 'Wrote the README, user guide, ERD notes and presentation script.', 'assets/img/team/member5.jpg', 50),
-('Isaiah Anduyan', 'Deployment', 'Prepared the hosting setup and the deployment and post-launch checklist.', 'assets/img/team/member6.jpg', 60);
+('Denver Reyes', 'Project Lead & Front-End Developer', 'Leads the team and builds the storefront: the design system, page layouts, animations and the light and dark themes.', 'assets/img/team/member1.jpg', 10),
+('Joshua Rei Cofreros', 'Back-End Developer', 'Builds the PHP behind checkout, payment-proof uploads, orders, secure downloads and the JSON APIs.', 'assets/img/team/member2.jpg', 20),
+('Austin Calcita', 'Database Engineer', 'Designs the MySQL schema, table relationships and ERD, and prepares the product and sample data.', 'assets/img/team/member3.jpg', 30),
+('Aira Peralta', 'Quality Assurance Lead', 'Plans and runs the test cases (security, validation, payments and mobile layouts) and tracks every bug to a fix.', 'assets/img/team/member4.jpg', 40),
+('Allen Adrian Magluyan', 'Technical Writer', 'Writes the README, user guide, ERD notes and presentation script, and keeps the change log up to date.', 'assets/img/team/member5.jpg', 50),
+('Isaiah Anduyan', 'Deployment & Release Engineer', 'Sets up the InfinityFree hosting, publishes each release and runs the post-launch checks.', 'assets/img/team/member6.jpg', 60);
 
 INSERT INTO settings (setting_key, setting_value) VALUES
 ('support_email', 'support@n3xus.test'),

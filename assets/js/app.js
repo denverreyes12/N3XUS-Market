@@ -187,7 +187,7 @@
       b.setAttribute('aria-pressed', light ? 'true' : 'false');
       b.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
     });
-    if (themeMeta) themeMeta.setAttribute('content', light ? '#cfeeff' : '#05070c');
+    if (themeMeta) themeMeta.setAttribute('content', light ? '#cfeeff' : '#030e22');
   };
   syncThemeButtons();
   document.addEventListener('click', (e) => {
@@ -199,6 +199,23 @@
     document.dispatchEvent(new CustomEvent('n3:themechange', { detail: next }));
   });
   const accentRgb = () => (getComputedStyle(document.documentElement).getPropertyValue('--rgb-accent').trim() || '91 140 255').split(/\s+/).join(',');
+
+  // Team cards (About page): tilt in 3D toward the pointer
+  if (finePointer && !reduceMotion) {
+    $$('[data-tilt]').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        card.classList.add('is-tilting');
+        card.style.setProperty('--ry', (px * 16).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (-py * 12).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.classList.remove('is-tilting');
+        card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
 
   // ------------------------------------------------- 4b. Effects (desktop only)
   const effectsAllowed = finePointer && !reduceMotion && window.innerWidth >= 1024 && !document.body.classList.contains('no-effects');
