@@ -37,7 +37,10 @@ N3XUS Market puts affordable, ready-to-use packs in one local store, with:
 - Product catalog: 6 categories, live search, filters, sorting and pagination.
 - Product pages: preview, what's included, software requirements, ratings and related packs.
 - Cart: works for guests and logged-in users, and merges at login.
-- Checkout: payment method plus payment reference.
+- Checkout with proof of payment: GCash, Maya or bank transfer to the store's account, then the reference number, sender details, amount sent and a screenshot of the receipt.
+- Light and dark themes (switch in the navbar; the choice is remembered).
+- One login page for customers and admins.
+- Printable receipt for every order; admin sales reports with CSV export.
 - Order tracking (Pending → Paid → Completed) and **secure downloads** after payment.
 - Customer accounts with a password reset by security question (no email needed).
 - Reviews from verified buyers only, a wishlist, and a support/contact form.
@@ -54,7 +57,8 @@ N3XUS Market puts affordable, ready-to-use packs in one local store, with:
 | Browse, search, filter and sort products | `products.php` |
 | View product details, quick view, related products | `product.php` |
 | Add/remove products in the cart | Cart drawer, `cart.php` |
-| Check out with GCash, Maya, card or bank transfer | `checkout.php` |
+| Check out with GCash, Maya or bank transfer and upload the payment screenshot | `checkout.php` |
+| Print or save a receipt (own orders only) | `invoice.php?no=…` |
 | Track orders and see the status | `orders.php` |
 | Download purchased files (after payment is verified) | `orders.php` → `download.php` |
 | Write and edit a review (buyers only) | `product.php` |
@@ -65,7 +69,9 @@ N3XUS Market puts affordable, ready-to-use packs in one local store, with:
 ## A7. Administrator functions
 | Function | Where |
 |---|---|
-| Separate admin login | `admin/login.php` |
+| Admin sign-in (same login page as customers; admins are sent to the dashboard) | `login.php` |
+| Verify payments: compare the uploaded screenshot, reference and amount, then mark paid | `admin/order.php` |
+| Sales reports: by category, by month, top customers, top products; CSV export | `admin/reports.php` |
 | Dashboard: revenue, orders, customers, pending payments, sales chart, best sellers, latest inquiries | `admin/index.php` |
 | Add, edit, feature, archive and delete products; upload images and product files | `admin/products.php`, `admin/product-edit.php` |
 | Add, edit and delete categories | `admin/categories.php` |
@@ -103,6 +109,7 @@ Customers who open any admin page are blocked on the server (403), and guests ar
 | Page | File |
 |---|---|
 | Checkout | `checkout.php` |
+| Printable receipt | `invoice.php` |
 | My Orders / order details | `orders.php`, `orders.php?no=…` |
 | Download (no page; it sends the file) | `download.php?item=…` |
 | My Account: profile, wishlist, support messages, password & security | `account.php?tab=…` |
@@ -110,7 +117,8 @@ Customers who open any admin page are blocked on the server (403), and guests ar
 **Admin pages (admin login required)**
 | Page | File |
 |---|---|
-| Admin login | `admin/login.php` |
+| Admin login (redirects to the shared `login.php`) | `admin/login.php` |
+| Reports | `admin/reports.php` |
 | Dashboard | `admin/index.php` |
 | Products / add-edit product | `admin/products.php`, `admin/product-edit.php` |
 | Categories | `admin/categories.php` |
@@ -162,7 +170,7 @@ Main relationships:
 |---|---|---|
 | Admin | `admin@n3xus.test` | `Admin@12345` |
 | Customer (has orders, reviews and a wishlist) | `customer@n3xus.test` | `Customer@12345` (security answer: `pixel`) |
-| Other demo customers | `alex.demo@n3xus.test`, `bea.sample@n3xus.test`, `carlo.tester@n3xus.test`, `dani.example@n3xus.test`, `eli.placeholder@n3xus.test`, `faye.mockdata@n3xus.test` | `Demo@12345` |
+| Other demo customers | `alex.santos@n3xus.test`, `bea.villanueva@n3xus.test`, `carlo.mendoza@n3xus.test`, `dani.aquino@n3xus.test`, `eli.navarro@n3xus.test`, `faye.bautista@n3xus.test` | `Demo@12345` |
 
 All demo data is made up (`.test` emails); there is no real personal data in the database.
 
@@ -245,9 +253,15 @@ It returns an array of field → message. Forms show each message under its fiel
   - Owned products and inactive products can't be added.
 
 ### 3.4 Checkout and orders
-`checkout.php` (login required) validates the payment method and its reference format, plus the license checkbox. Then, in **one transaction**, it:
+`checkout.php` (login required) shows the store's receiving account for the chosen method (GCash, Maya or bank; the numbers are set in Admin → Settings). The customer sends the exact total, then enters:
+- the reference number (format checked per method),
+- the sender's name and mobile/account number,
+- the amount sent (must be at least the total),
+- a screenshot of the payment (JPG/PNG/WebP, max 5 MB, checked with `finfo` + `getimagesize`).
+
+The screenshot is saved under `storage/payment-receipts/` with a random name, only after every other field is valid. That folder is blocked from the web (`.htaccess`); admins see the image through `admin/receipt.php`. Then, in **one transaction**, it:
 1. re-reads the cart prices from the database and compares them with the total the user saw (`expected_total`). If a price changed, it stops and shows the new total;
-2. inserts the `orders` row (status `pending`), then sets the order number `N3-<year>-<id padded to 6>`;
+2. inserts the `orders` row (status `pending`, with the payer details and `receipt_path`), then sets the order number `N3-<year>-<id padded to 6>`;
 3. inserts one `order_items` row per product, with a snapshot of the name and price;
 4. clears the cart.
 
@@ -280,12 +294,13 @@ The folder itself returns 403 to browsers. Each download increments `products.do
 
 ## 4. Admin panel
 
-Every admin page and admin API calls `require_admin()` first. Guests go to `admin/login.php`; customers get 403. Every change is written to `activity_logs` by `log_activity()`.
+Every admin page and admin API calls `require_admin()` first. Guests are sent to the shared `login.php` and come back to the page they asked for; customers get 403. A customer can't use `login.php?redirect=admin/...` to reach the panel. Every change is written to `activity_logs` by `log_activity()`.
 
 | Page | What it does |
 |---|---|
 | Dashboard | Revenue, orders, customers and pending counts; sales chart (7/30/90 days, `admin/api/stats.php`); pending payments with "Mark paid"; best sellers; latest inquiries |
-| Orders | Filter by status, search by order no/customer/reference, date range, CSV export. The detail page has items, payment info, status change with a note, and the customer link. |
+| Orders | Filter by status, search by order no/customer/reference, date range, CSV export. The detail page has items, payment info (sender, amount sent, a warning if it is short), the uploaded screenshot (click to enlarge), status change with a note, a printable receipt and the customer link. Marking an order paid records `verified_at`. |
+| Reports | Date range (quick picks: 30 days, 90 days, this year). Revenue, paid orders, items sold, average order; sales by category, monthly sales, top customers, top products. Each table downloads as CSV (formula cells are neutralised). |
 | Products | List with filters and sort, feature toggle, archive. The edit page has all fields, an image upload (JPG/PNG/WebP ≤ 2 MB, checked with `getimagesize` + `finfo`) and a ZIP upload (≤ 8 MB, checked by magic bytes). An active product must have a file. |
 | Categories | Add/edit/delete. You can't delete a category that still has products. |
 | Customers | Search and role/status filters. Detail: orders, total spent, suspend/activate, role, reset code, delete (only without orders). Admins can't demote, suspend or delete themselves. |
@@ -293,7 +308,7 @@ Every admin page and admin API calls `require_admin()` first. Guests go to `admi
 | Reviews | Hide or show, delete |
 | Team | The "Meet the Team" cards on the About page: name, role, contribution, photo upload, order |
 | Activity log | Who changed what and when, filterable |
-| Settings | Support email, homepage tagline, footer notice (stored in `settings`) |
+| Settings | Support email, homepage tagline, footer notice, and the GCash / Maya / bank accounts customers pay to (stored in `settings`) |
 
 ## 5. JSON APIs
 
@@ -329,10 +344,10 @@ All APIs answer `{"success": bool, "message": string, "data": …}` with a match
 
 ## 7. Database
 
-See [database/erd.md](../database/erd.md) for the diagram. There are 14 tables:
+See [database/erd.md](../database/erd.md) for the diagram (an image export is in `database/erd.png`). There are 15 tables:
 - users and auth: `users`, `password_resets`, `login_attempts`;
 - catalog: `categories`, `products`;
-- shopping and orders: `cart_items`, `wishlists`, `orders`, `order_items`, `reviews`;
+- shopping and orders: `cart_items`, `wishlists`, `orders`, `order_items`, `reviews`, `review_votes`;
 - support and site content: `inquiries`, `team_members`, `settings`;
 - admin audit: `activity_logs`.
 
@@ -360,3 +375,14 @@ See [TEST_REPORT.md](TEST_REPORT.md): every item of the course checklist (valida
 | License page rewritten in the team's own words | `license.php` | Same |
 | Renamed the currency constant `CURRENCY_SYMBOL` → `STORE_CURRENCY_SYMBOL` | `config/app.php`, `includes/helpers.php`, `admin/settings.php`, `admin/product-edit.php` | On Linux hosts (like InfinityFree), PHP already defines `CURRENCY_SYMBOL` as the number `262145`, so every price showed as `262145199.00`. It only worked on XAMPP/Windows. |
 | Desktop and mobile screenshots added | `docs/screenshots/`, `README.md` | Documentation requirement |
+| Payment proof upload at checkout; admin receipt viewer | `checkout.php`, `admin/receipt.php`, `admin/order.php`, `storage/payment-receipts/` | Admins can verify a payment against a real screenshot |
+| Helpful / not helpful votes on reviews (you can't vote on your own) | `api/review-vote.php`, `product.php`, `review_votes` table | Feature request |
+| Real checkout flow: store accounts in Settings, sender name/number, amount sent, required screenshot, `verified_at`; card option removed | `checkout.php`, `includes/helpers.php`, `admin/settings.php`, `database/schema.sql` | Matches how GCash/Maya/bank payments are actually checked |
+| One login page for customers and admins | `login.php`, `admin/login.php`, `includes/auth.php`, `logout.php` | Simpler; no separate admin login screen |
+| Light theme (glass / Frutiger Aero style) with a theme switch | `assets/css/src/app.src.css`, `tailwind.config.js`, `includes/head.php`, `includes/partials/theme-toggle.php`, `assets/js/app.js` | Feature request |
+| Animated SVG hero instead of a video; homepage stats, trust strip, entrance and hover animations | `includes/partials/hero-art.php`, `index.php`, `assets/js/app.js` | No hero video available; better first impression |
+| BUG-001 fixed: the mouse cursor disappeared over buttons (cart page) | `assets/css/src/app.src.css`, `assets/js/app.js` | The custom cursor hid the real one, and it vanished behind dialogs. The real cursor now always shows (pointer on clickable items); the ring is only decoration. |
+| Footer notice setting is now shown in the footer | `includes/footer.php` | It was saved but never displayed |
+| Admin sales reports and printable receipts | `admin/reports.php`, `invoice.php` | Reporting requirement |
+| New product photos for all 20 new products | `assets/products/*.jpg`, `tools/build_sql.php` | Real previews instead of placeholders |
+| ERD image and import test script moved into the project folders | `database/erd.png`, `tools/test_import.sh` | Were in a separate `nexus files/` folder with outdated copies of the SQL |

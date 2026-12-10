@@ -20,7 +20,7 @@ A team member does these steps in their own browser. Nobody else ever needs your
 2. Create a database named `n3xus`. InfinityFree adds a prefix, so the full name will look like `if0_12345678_n3xus`.
 3. Note the **MySQL hostname** shown in the list (looks like `sql123.infinityfree.com`).
 4. Click **Admin** (phpMyAdmin) next to the new database.
-5. In phpMyAdmin, select the database on the left → **Import** → choose `database/n3xus_db.sql` → **Go**. You should see 14 tables.
+5. In phpMyAdmin, select the database on the left → **Import** → choose `database/n3xus_db.sql` → **Go**. You should see 15 tables.
    - The file has no `CREATE DATABASE` line on purpose: free hosts don't allow it.
    - If the import times out, run it once more. The file drops and recreates every table.
 
@@ -72,6 +72,8 @@ return [
 ## 6. Make the storage folders writable
 In File Manager, make sure these folders exist and are writable (permission `755`):
 - `storage/logs/`
+- `storage/payment-receipts/` (customer payment screenshots; private, blocked by its `.htaccess`)
+- `storage/payment-receipts/` (customer payment screenshots; private, blocked by its `.htaccess`)
 - `uploads/products/`
 - `uploads/team/`
 
@@ -86,7 +88,7 @@ Open your subdomain and check:
 | `/products.php`, then a product | Cards and images show |
 | Log in as `customer@n3xus.test` / `Customer@12345` | My Orders lists orders; a **Download** button works on a paid order |
 | `/admin/` | Admin login. Log in as `admin@n3xus.test` / `Admin@12345` and the dashboard and chart load. |
-| `/config/config.php`, `/storage/downloads/`, `/database/n3xus_db.sql` | **403 Forbidden** (private) |
+| `/config/config.php`, `/storage/downloads/`, `/storage/payment-receipts/`, `/database/n3xus_db.sql` | **403 Forbidden** (private) |
 | A made-up URL like `/nope` | The N3XUS 404 page |
 
 Then, right away:

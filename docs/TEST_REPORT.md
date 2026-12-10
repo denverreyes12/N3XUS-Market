@@ -101,6 +101,14 @@ The worst-case rows went into the database (the same place real data comes from)
 | F5 | `1fr` tracks grow with content (B3) | Every `1fr` grid track changed to `minmax(0,1fr)` | PASS |
 | F6 | sr-only text escaping the table scroll box (B4) | `.table-wrap { position: relative }` | PASS |
 
+## Defects from QA (final review week)
+
+| # | Defect | Cause | Fix | Re-test |
+|---|---|---|---|---|
+| BUG-001 | Cart page: the mouse cursor disappears over buttons (guest and logged-in, Chrome) | The custom cursor set `cursor: none` on the whole page and drew a small dot instead. The dot was hidden by modal dialogs (top layer) and was hard to see on light buttons. | Removed `cursor: none` and the dot. The real cursor always shows, with `cursor: pointer` on every clickable element; the trailing ring is decoration only and hides while a dialog is open. | PASS: every button on `cart.php` reports `cursor: pointer`, guest and customer, dark and light theme |
+| BUG-002 | Users could vote "helpful" on their own review | No owner check in `api/review-vote.php` | API returns 403; the page shows the counts without buttons on your own review | PASS |
+| BUG-003 | Payment screenshot saved even when the rest of the checkout form was invalid (orphan files) | Upload handled before validation | File is saved only after all fields pass, and deleted if the order insert fails | PASS |
+
 ## How to re-run
 1. Import `database/n3xus_db.sql` into a fresh `n3xus_db`.
 2. Run `php -l` over every file: `for f in $(git ls-files '*.php'); do php -l "$f"; done`.

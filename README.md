@@ -85,7 +85,7 @@ To reset the demo data at any time, import `database/n3xus_db.sql` again.
 |---|---|---|
 | Admin | `admin@n3xus.test` | `Admin@12345` |
 | Customer (has orders, reviews, wishlist) | `customer@n3xus.test` | `Customer@12345` (security answer: `pixel`) |
-| Other demo customers | `alex.demo@n3xus.test`, `bea.sample@n3xus.test`, … | `Demo@12345` |
+| Other demo customers | `alex.santos@n3xus.test`, `bea.villanueva@n3xus.test`, … | `Demo@12345` |
 
 The admin panel is at `/admin/` (a separate login page). These are demo values for the class: change the admin password after deploying.
 
