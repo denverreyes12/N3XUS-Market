@@ -128,6 +128,46 @@ function product_reviews(int $productId): array
               WHERE r.product_id = ? AND r.status = 'visible' ORDER BY r.created_at DESC", [$productId])->fetchAll();
 }
 
+
+/** Helpful and not-helpful vote counts for a product's visible reviews. */
+function review_vote_summaries(array $reviewIds, ?int $userId = null): array
+{
+    $reviewIds = array_values(array_unique(array_filter(
+        array_map('intval', $reviewIds),
+        fn($id) => $id > 0
+    )));
+
+    if (!$reviewIds) {
+        return [];
+    }
+
+    $placeholders = implode(',', array_fill(0, count($reviewIds), '?'));
+
+    $rows = q(
+        "SELECT review_id,
+                SUM(vote = 'helpful') AS helpful_count,
+                SUM(vote = 'not_helpful') AS not_helpful_count,
+                MAX(CASE WHEN user_id = ? THEN vote ELSE NULL END) AS user_vote
+         FROM review_votes
+         WHERE review_id IN ($placeholders)
+         GROUP BY review_id",
+        array_merge([$userId ?? 0], $reviewIds)
+    )->fetchAll();
+
+    $summaries = [];
+
+    foreach ($rows as $row) {
+        $summaries[(int)$row['review_id']] = [
+            'helpful_count' => (int)$row['helpful_count'],
+            'not_helpful_count' => (int)$row['not_helpful_count'],
+            'user_vote' => $row['user_vote'],
+        ];
+    }
+
+    return $summaries;
+}
+
+
 /** "What's included" column → array of lines. */
 function included_list(?string $text): array
 {

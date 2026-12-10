@@ -436,6 +436,30 @@
     if (res.ok) { window.location.hash = 'reviews'; window.location.reload(); }
     else if (out) { out.hidden = false; out.textContent = Object.values(res.body.data?.errors || {})[0] || res.body.message; }
   });
+  // Review helpful voting: AJAX submit with normal POST fallback
+  document.addEventListener('submit', async (e) => {
+    const form = e.target.closest('form[data-review-vote-form]');
+    if (!form) return;
+
+    e.preventDefault();
+
+    const btn = form.querySelector('button[type="submit"]');
+    const data = Object.fromEntries(new FormData(form).entries());
+    delete data.csrf_token;
+
+    setLoading(btn, true);
+    const res = await api('api/review-vote.php', { method: 'POST', data });
+    setLoading(btn, false);
+
+    if (res.ok) {
+      toast(res.body.message || 'Your vote was saved.', 'success');
+      setTimeout(() => window.location.reload(), 700);
+    } else if (res.status === 401 && res.body.data?.login_url) {
+      window.location.href = res.body.data.login_url;
+    } else {
+      toast(res.body.message || 'Could not save your vote.', 'error');
+    }
+  });
 
   // "Check status" buttons for pending orders (api/order-status.php)
   document.addEventListener('click', async (e) => {

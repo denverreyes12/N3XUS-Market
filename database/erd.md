@@ -8,6 +8,8 @@ erDiagram
     USERS ||--o{ CART_ITEMS : "has in cart"
     USERS ||--o{ WISHLISTS : saves
     USERS ||--o{ REVIEWS : writes
+    USERS ||--o{ REVIEW_VOTES : casts
+    REVIEWS ||--o{ REVIEW_VOTES : receives
     USERS |o--o{ INQUIRIES : sends
     USERS ||--o{ PASSWORD_RESETS : requests
     USERS ||--o{ ACTIVITY_LOGS : "admin performs"
@@ -95,6 +97,14 @@ erDiagram
         varchar comment
         enum status "visible | hidden"
     }
+    REVIEW_VOTES {
+        int id PK
+        int review_id FK
+        int user_id FK
+        enum vote "helpful | not_helpful"
+        datetime created_at
+        datetime updated_at
+    }
     INQUIRIES {
         int id PK
         int user_id FK "nullable (guests)"
@@ -157,6 +167,7 @@ erDiagram
 | `orders` | One checkout | `order_no` = `N3-<year>-<id>`. `user_id` is **RESTRICT**: customers with orders can't be deleted (suspend them instead). |
 | `order_items` | Products in an order | Unique (order, product). Name and price are **snapshots** taken at checkout, so later price changes don't rewrite history. `product_id` is **RESTRICT**. Deleted with its order (**CASCADE**). |
 | `reviews` | 1–5 star reviews | Unique (product, user): one review each. Only buyers with a paid or completed order can review (checked in PHP). |
+| `review_votes` | Helpful/not-helpful feedback on reviews | Unique (review, user): one vote per user per review. Deleted with the review or user (**CASCADE**). |
 | `inquiries` | Support messages | `user_id` is **SET NULL**: messages stay if the account is deleted. Guests may send too. |
 | `password_resets` | One-time reset tokens | Only the SHA-256 hash is stored. Tokens expire and are single-use. |
 | `login_attempts` | Failed logins | Used for the 5-per-15-minutes lock |
