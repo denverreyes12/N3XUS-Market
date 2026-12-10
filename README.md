@@ -1,142 +1,150 @@
 # N3XUS Market
 
-A web store for affordable digital creative assets: Lightroom presets and LUTs, Photoshop/Canva templates, VHS overlays, Premiere transitions, sound effects, mockups and vector graphics. Prices are in pesos and payment is by GCash, Maya, card or bank transfer. Buyers download their files after an admin verifies the payment.
+**Creative assets for designers, editors and creators.** N3XUS Market is an online store for affordable digital packs: Lightroom presets and LUTs, Photoshop and Canva templates, overlays, transitions, sound effects, mockups and graphics. Prices are in pesos. Customers pay by **GCash, Maya or bank transfer**, upload a screenshot of the payment, and download their files as soon as the team confirms it.
 
-**Final project of Group 1 — BSIT 3-2, Web Development**
+Final project of **Group 1 · BSIT 3-2 · Web Development**
 
-| Member | Role |
-|---|---|
-| Denver Reyes | Project Lead / Front End Developer |
-| Joshua Rei Cofreros | Backend Developer 1 |
-| Austin Calcita | Database |
-| Aira Peralta | QA Tester |
-| Allen Adrian Magluyan | Documentation |
-| Isaiah Anduyan | Deployment |
+![N3XUS Market home page](docs/screenshots/desktop/01-home.png)
 
-**Stack:**
-- Plain PHP 8 with PDO, MySQL/MariaDB.
-- Tailwind CSS, compiled ahead of time; the compiled file is committed.
-- Vanilla JavaScript.
+## The team
 
-It runs on free PHP hosting (InfinityFree) with **no build step and no Node on the server**.
+| Member | Role | What they own |
+|---|---|---|
+| Denver Reyes | Project Lead & Front-End Developer | Project plan, storefront, design system, themes and animations |
+| Joshua Rei Cofreros | Back-End Developer | Checkout, payment-proof uploads, orders, secure downloads, APIs |
+| Austin Calcita | Database Engineer | MySQL schema, relationships, ERD and sample data |
+| Aira Peralta | Quality Assurance Lead | Test cases, bug reports and re-tests |
+| Allen Adrian Magluyan | Technical Writer | README, user guide, ERD notes, presentation script |
+| Isaiah Anduyan | Deployment & Release Engineer | InfinityFree hosting, releases and post-launch checks |
+
+## Built with
+
+- **PHP 8** (no framework) with PDO and **MySQL/MariaDB**
+- **Tailwind CSS 3**, compiled ahead of time (the compiled CSS is committed)
+- **Vanilla JavaScript**, no libraries
+- Runs on free shared hosting (InfinityFree): **no build step and no Node on the server**
 
 ---
 
 ## Features
 
-**Customers**
-- Account: register (with a security question), log in and out, profile, change email/password.
-- Forgot password: answer the security question, or use a reset code from an admin.
-- Shopping:
-  - Catalog with live search, category filters, sorting and pagination; product pages with a preview, what's included, requirements, reviews and related packs.
-  - Quick view.
-  - Cart: a side drawer plus a full page. It's kept in the session for guests and in the database once logged in, and merges at login.
-  - Checkout: choose a payment method and enter the payment reference; each method's reference format is validated. Prices always come from the database.
-- After buying: My Orders, with status tracking (Pending → Paid → Completed) and **secure downloads** once the order is paid. Downloads are checked against the owner and the order status, and served from a private folder.
-- Reviews (verified buyers only, one per product), wishlist, and the support/contact form with your message history.
-- About page with Meet the Team; FAQ and License pages; a custom 404 page.
+### For customers
+- **Catalog:** live search, category filters, sorting, pagination, quick view, and product pages with previews, contents, requirements, reviews and related packs.
+- **Cart:** side drawer plus a full cart page. Guests keep their cart in the session; it merges into the account at login.
+- **Checkout with proof of payment:**
+  1. Pick GCash, Maya or bank transfer. The store's account number is shown, with a copy button.
+  2. Send the exact total.
+  3. Enter the reference number, sender name and number, and the amount sent, and upload the payment screenshot (drag and drop, with a preview).
+- **My Orders:** status tracking (Pending → Paid → Completed); you can replace the screenshot while the order is pending. **Secure downloads** unlock once the order is paid, and you can print a receipt.
+- **Account:** profile, email and password changes, and a security question for password recovery (no email needed).
+- **Reviews** (verified buyers only) with *helpful / not helpful* votes, a **wishlist**, and **support messages** with replies from the team.
+- **Light and dark themes** (glassy "Frutiger Aero" style); light is the default, and the choice is remembered.
+- About page with a **3D pop-out Meet the Team** section, plus FAQ, License and a custom 404 page.
 
-**Admins** (`/admin/`)
-- Dashboard:
-  - Revenue/orders cards and an SVG sales chart (7/30/90 days).
-  - Pending payments to verify, with one-click "Mark paid".
-  - Best sellers and new inquiries.
-- Products:
-  - Create, edit, feature, draft and archive. Ordered products are archived, never deleted.
-  - Image and ZIP uploads, checked by file content.
-- Catalog management:
-  - Categories.
-  - Orders: filters, search, date range, status changes with fixed rules, notes, CSV export.
-  - Customers: details, orders, suspend, role, a one-time reset code, safe delete.
-- Customer contact: inquiries (reply and status), and reviews (hide or show).
-- Store pages:
-  - The Team editor for the About page, with photo upload.
-  - Settings: support email, homepage tagline, footer notice.
-- Activity log of every admin change.
+### For admins (same login page as customers)
+- **Dashboard:** revenue and order cards, a sales chart (7/30/90 days), payments waiting for verification, best sellers, new inquiries.
+- **Orders:**
+  - Search, filters, date range and CSV export. The list shows which orders have proof attached and flags short payments.
+  - Each order shows the payment screenshot (click to enlarge), sender details and amount sent; marking it paid records the time.
+- **Reports:** sales by category and by month, top customers and top products for any date range, each downloadable as CSV.
+- **Catalog:** products (image and ZIP uploads checked by content; ordered products are archived, never deleted) and categories.
+- **Customers:** details, order history, suspend, role, one-time reset codes.
+- **Inquiries, reviews, Meet the Team editor**, and an **activity log** of every admin change.
+- **Settings:** support email, homepage tagline, footer notice, and the **GCash / Maya / bank accounts** customers pay to.
 
-**Security**
-- PDO prepared statements everywhere; `password_hash` for passwords.
-- CSRF tokens on every form and API.
-- Output escaping.
-- Session hardening: regenerated on login, 30-minute idle timeout, HttpOnly/SameSite cookies.
-- Login rate limiting (5 attempts / 15 min).
+### Security
+- PDO prepared statements everywhere; passwords and security answers stored with `password_hash`.
+- CSRF tokens on every form and API call; all output escaped.
+- Sessions: new ID at login, 30-minute idle timeout, HttpOnly + SameSite cookies.
+- Login rate limiting: 5 attempts per 15 minutes.
 - Role checks on every admin page and API.
-- Upload checks by content, with no PHP execution in `uploads/`.
-- Private folders blocked by `.htaccess`.
-- IDOR-safe orders and downloads.
+- Order and download checks against the owner (IDOR-safe).
+- Uploads: checked by content (`finfo` + `getimagesize`), saved under random names.
+  - Payment screenshots are kept in a private folder and shown only to admins.
+  - Scripts can't run in `uploads/`, and private folders are blocked by `.htaccess`.
 
 ---
 
 ## Run it locally (XAMPP)
 
 1. Install XAMPP (PHP 8.0 or newer) and start **Apache** and **MySQL**.
-2. Put this folder in `C:\xampp\htdocs\Final-Project`.
-3. Open <http://localhost/phpmyadmin>:
+2. Put this folder at `C:\xampp\htdocs\Final-Project`.
+3. Open <http://localhost/phpmyadmin> and set up the database:
    - Click **New** and create a database named `n3xus_db` (collation `utf8mb4_unicode_ci`).
-   - Select it, then use **Import** to import `database/n3xus_db.sql`.
+   - Select it, open **Import**, and import `database/n3xus_db.sql`.
 4. Copy `config/config.sample.php` to `config/config.php`. The XAMPP defaults (user `root`, no password) already match.
 5. Open <http://localhost/Final-Project/>.
 
-To reset the demo data at any time, import `database/n3xus_db.sql` again.
+Importing `database/n3xus_db.sql` again resets everything to the starting data. **Pulled new changes?** Import it again, because the database changes with the code.
 
-### Demo accounts
+### Sample accounts
 
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@n3xus.test` | `Admin@12345` |
 | Customer (has orders, reviews, wishlist) | `customer@n3xus.test` | `Customer@12345` (security answer: `pixel`) |
-| Other demo customers | `alex.santos@n3xus.test`, `bea.villanueva@n3xus.test`, … | `Demo@12345` |
+| Other customers | `alex.santos@n3xus.test`, `bea.villanueva@n3xus.test`, … | `Demo@12345` |
 
-The admin panel is at `/admin/` (a separate login page). These are demo values for the class: change the admin password after deploying.
+Admins and customers use the same login page (`login.php`); admins land on the dashboard. **Change the admin password after deploying.**
 
-### Payment reference formats (for testing checkout)
+### Before going live: set the payment accounts
+
+The GCash, Maya and bank account numbers in the sample data are placeholders. Put the real ones in **Admin → Settings → Receiving accounts**.
+
+Reference number formats checked at checkout:
 
 | Method | Format | Example |
 |---|---|---|
 | GCash | 13 digits | `1234567890123` |
 | Maya | 12 letters/numbers | `AB12CD34EF56` |
-| Card | 4 digits, dash, 6 digits | `1234-567890` |
-| Bank transfer | 8–20 letters/numbers | `BDO20261206` |
-
-No real payment is processed. An admin checks the reference and marks the order **Paid**, which unlocks the downloads.
+| Bank transfer | 8–20 letters/numbers | `TRX123456789` |
 
 ### Changing styles
 
-The compiled CSS (`assets/css/app.css`) is committed, so you only rebuild it after changing Tailwind classes:
+The compiled CSS (`assets/css/app.css`) is committed. Rebuild it only after you change Tailwind classes or `assets/css/src/app.src.css`:
 
 ```
 tools\build-css.bat
 ```
 
-That script uses the Tailwind standalone CLI in `tools/bin/`, which is not in git. Download `tailwindcss-windows-x64.exe` v3.4.x from the Tailwind GitHub releases and save it as `tools/bin/tailwindcss.exe`. Design tokens and rules are in [DESIGN.md](DESIGN.md).
+The script uses the Tailwind standalone CLI in `tools/bin/`, which is not in git. Download `tailwindcss-windows-x64.exe` (v3.4.x) from the Tailwind GitHub releases and save it as `tools/bin/tailwindcss.exe`.
+
+How the two themes work:
+- Both themes share the same components; only the colour tokens differ (top of `app.src.css`, section 2).
+- The design rules are in [DESIGN.md](DESIGN.md).
+
+### Meet the Team photos
+
+Team photos are in `assets/img/team/`. The pop-out effect uses a transparent cut-out next to each photo (`member1-cutout.webp`). If you upload a new photo in **Admin → Team**:
+- A **transparent PNG** pops out automatically.
+- A normal JPG is shown inside the frame instead.
 
 ---
 
 ## Project structure
 
 ```
-index.php, products.php, product.php, cart.php, checkout.php, orders.php, download.php,
-account.php, login.php, register.php, forgot-password.php, reset-password.php, logout.php,
-about.php, contact.php, faq.php, license.php, 404.php      ← pages (each handles its own form)
-api/            JSON endpoints used by app.js (cart, wishlist, live search, reviews, …)
-admin/          admin pages + admin/api/ (stats, quick status) + admin/includes/admin.php (layout)
-includes/       bootstrap, db, auth, csrf, validation, helpers, cart, catalog, header/footer, icons
-config/         app.php (store settings), config.sample.php (copy to config.php — not in git)
-assets/         css (compiled + source), js, fonts, img, products (preview images)
-storage/        downloads/ (product ZIPs, not web-accessible), logs/
+index.php  products.php  product.php  cart.php  checkout.php  orders.php  invoice.php
+download.php  account.php  login.php  register.php  forgot-password.php  reset-password.php
+logout.php  about.php  contact.php  faq.php  license.php  404.php    ← pages (each handles its own form)
+api/            JSON endpoints used by app.js (cart, wishlist, live search, review votes, …)
+admin/          admin pages (dashboard, orders, reports, products, …), admin/api/, admin/includes/
+includes/       bootstrap, db, auth, csrf, validation, helpers, cart, catalog, layout, icons
+includes/partials/  hero art (animated SVG), theme switch, product card
+config/         app.php (store settings), config.sample.php (copy to config.php; not in git)
+assets/         css (compiled + source), js, fonts, img (team, tools), products (preview images)
+storage/        downloads/ (product ZIPs), payment-receipts/ (customer screenshots), logs/  ← all private
 uploads/        admin-uploaded images (scripts can't run here)
-database/       n3xus_db.sql (schema + demo data), schema.sql, erd.md
-docs/           system documentation, deployment guide, test report
-tools/          build scripts (CSS, SQL seed) — never uploaded to the host
+database/       n3xus_db.sql (schema + sample data), schema.sql, erd.md, erd.png
+docs/           system documentation, deployment guide, test report, QA evidence, screenshots
+tools/          build scripts (CSS, SQL), import test; never uploaded to the host
 ```
 
 ## Screenshots
 
-Full-page captures with the demo data, on desktop (1440 px wide) and phone (375 px wide) layouts. Files are in `docs/screenshots/`.
+Full-page captures on desktop (1440 px) and phone (375 px). Files are in `docs/screenshots/`.
 
-![Home page, desktop](docs/screenshots/desktop/01-home.png)
-
-**Store (customer side)**
+**Store**
 
 | Page | Desktop | Mobile |
 |---|---|---|
@@ -177,26 +185,28 @@ Full-page captures with the demo data, on desktop (1440 px wide) and phone (375 
 
 | File | What's in it |
 |---|---|
-| [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) | Project summary (purpose, users, features, pages, database, demo accounts) and how the system works |
-| [database/erd.md](database/erd.md) | Database diagram (Mermaid) and table guide |
+| [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) | Project summary (purpose, users, features, pages, database, accounts) and how the system works |
+| [database/erd.md](database/erd.md) | Database diagram (Mermaid) and table guide; image export in `database/erd.png` |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Step-by-step InfinityFree deployment |
-| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Full test checklist with PASS/FAIL |
-| [PRODUCT.md](PRODUCT.md) / [DESIGN.md](DESIGN.md) | Who it's for, and the design system |
+| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Test checklist with PASS/FAIL and the bugs fixed |
+| [docs/QA/](docs/QA) | QA test cases (Excel) and evidence |
+| [PRODUCT.md](PRODUCT.md) / [DESIGN.md](DESIGN.md) | Who the store is for, and the design system |
 
 ---
 
-## Contributing (team workflow)
+## Team workflow
 
-1. **Repo owner: add every member as a collaborator.** On GitHub go to the repo → **Settings → Collaborators → Add people** and enter each member's GitHub username. Each member must accept the email invite, or they can't push.
-2. Clone the repo: `git clone <repo-url>`. Then copy `config/config.sample.php` to `config/config.php` (it is gitignored, so never commit it).
+1. **Repo owner: add every member as a collaborator.** On GitHub, open the repo → **Settings → Collaborators → Add people** and enter each member's username. Each member must accept the invite before they can push.
+2. Clone the repo (`git clone <repo-url>`), then copy `config/config.sample.php` to `config/config.php`. It is gitignored, so it never gets committed.
 3. Work on a branch: `git checkout -b feature/short-name`. Commit small, clear changes and push the branch.
-4. Open a Pull Request on GitHub, and ask another member to review before merging into `main`.
+4. Open a Pull Request and ask another member to review it before merging into `main`.
 5. Before you push:
    - Run `php -l` on the files you changed.
    - Rebuild the CSS if you changed classes.
-   - Never commit passwords, `config/config.php`, `.env` files or big raw media.
+   - Re-import the SQL if you changed `tools/seed_data.php` or the schema.
+   - Never commit passwords, `config/config.php`, `.env` files or large raw media.
 6. Write commit messages that say what changed, e.g. "Fix cart total rounding on checkout".
 
 ## License
 
-The code is a school project by Group 1 (BSIT 3-2). The product files and preview images are demo content for the class. See `license.php` for the store's asset license text.
+Code © 2026 Group 1, BSIT 3-2. Customers' rights to use purchased assets are described on the store's License page (`license.php`).

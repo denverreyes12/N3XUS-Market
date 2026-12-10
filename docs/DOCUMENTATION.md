@@ -306,7 +306,7 @@ Every admin page and admin API calls `require_admin()` first. Guests are sent to
 | Customers | Search and role/status filters. Detail: orders, total spent, suspend/activate, role, reset code, delete (only without orders). Admins can't demote, suspend or delete themselves. |
 | Inquiries | Inbox with status (new/read/resolved), reply, delete |
 | Reviews | Hide or show, delete |
-| Team | The "Meet the Team" cards on the About page: name, role, contribution, photo upload, order |
+| Team | The "Meet the Team" cards on the About page: name, role, contribution, photo upload, order. A transparent PNG photo (or a `-cutout.webp` file next to the photo) gets the 3D pop-out effect. |
 | Activity log | Who changed what and when, filterable |
 | Settings | Support email, homepage tagline, footer notice, and the GCash / Maya / bank accounts customers pay to (stored in `settings`) |
 
@@ -385,4 +385,8 @@ See [TEST_REPORT.md](TEST_REPORT.md): every item of the course checklist (valida
 | Footer notice setting is now shown in the footer | `includes/footer.php` | It was saved but never displayed |
 | Admin sales reports and printable receipts | `admin/reports.php`, `invoice.php` | Reporting requirement |
 | New product photos for all 20 new products | `assets/products/*.jpg`, `tools/build_sql.php` | Real previews instead of placeholders |
+| Light theme is now the default; dark theme redone as a "night sky" version of the same glass design; brand blue changed to azure | `assets/css/src/app.src.css`, `tailwind.config.js`, `includes/head.php`, `assets/js/app.js`, `assets/js/admin.js` | Both themes now look like one brand |
+| Meet the Team: 3D pop-out cards (cut-out photos break out of glossy frames and tilt toward the pointer); clearer role titles | `about.php`, `assets/img/team/*-cutout.webp`, `includes/helpers.php` (`team_cutout_url`), `tools/seed_data.php` | Presentation |
+| Customers can replace the payment screenshot while an order is pending; admin order list shows "Proof attached" and short payments | `orders.php`, `admin/orders.php`, `includes/helpers.php` (`store_payment_receipt`, `delete_payment_receipt`) | Wrong screenshots no longer need a support message |
+| Quick-view image had an empty `src`, so every page requested itself a second time | `includes/footer.php` | Bug fix (wasted request on every page) |
 | ERD image and import test script moved into the project folders | `database/erd.png`, `tools/test_import.sh` | Were in a separate `nexus files/` folder with outdated copies of the SQL |
