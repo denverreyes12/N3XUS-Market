@@ -384,10 +384,10 @@ function delete_payment_receipt(?string $path): void
 }
 
 /**
- * Cut-out (transparent background) version of a team photo for the 3D pop-out card on the
+ * Transparent-background version of a team photo for the 3D pop-out card on the
  * About page, or null when there is none. Looks for, in order:
- *   1. "<photo name>-cutout.webp" / "-cutout.png" next to the photo (assets/img/team/member1-cutout.webp)
- *   2. the photo itself, when it is a PNG with an alpha channel (upload one in Admin → Team)
+ *   1. a transparent PNG with the same name (assets/img/team/member1.png), or the photo itself if it is one
+ *   2. "<photo name>-cutout.webp" / "-cutout.png" next to the photo
  */
 function team_cutout_url(?string $photo): ?string
 {
@@ -395,16 +395,21 @@ function team_cutout_url(?string $photo): ?string
         return null;
     }
     $base = preg_replace('/\.(jpe?g|png|webp)$/i', '', $photo);
+    // 1. A transparent PNG with the same name (assets/img/team/member1.png next to member1.jpg),
+    //    or the photo itself when it is a transparent PNG
+    foreach (array_unique([$base . '.png', $photo]) as $png) {
+        if (preg_match('/\.png$/i', $png) && is_file(APP_ROOT . '/' . $png)) {
+            // PNG header: byte 25 is the colour type; 4 = grey + alpha, 6 = RGB + alpha
+            $head = @file_get_contents(APP_ROOT . '/' . $png, false, null, 0, 26);
+            if ($head !== false && strlen($head) === 26 && in_array(ord($head[25]), [4, 6], true)) {
+                return asset($png);
+            }
+        }
+    }
+    // 2. A separate cut-out file
     foreach (['-cutout.webp', '-cutout.png'] as $suffix) {
         if (is_file(APP_ROOT . '/' . $base . $suffix)) {
             return asset($base . $suffix);
-        }
-    }
-    if (preg_match('/\.png$/i', $photo)) {
-        // PNG header: byte 25 is the colour type; 4 = grey + alpha, 6 = RGB + alpha
-        $head = @file_get_contents(APP_ROOT . '/' . $photo, false, null, 0, 26);
-        if ($head !== false && strlen($head) === 26 && in_array(ord($head[25]), [4, 6], true)) {
-            return asset($photo);
         }
     }
     return null;
