@@ -20,6 +20,7 @@ function admin_nav(): array
 {
     return [
         'index.php'      => ['chart', 'Dashboard', null],
+        'reports.php'    => ['file', 'Reports', null],
         'orders.php'     => ['package', 'Orders', "SELECT COUNT(*) FROM orders WHERE status = 'pending'"],
         'products.php'   => ['grid', 'Products', null],
         'categories.php' => ['tag', 'Categories', null],
