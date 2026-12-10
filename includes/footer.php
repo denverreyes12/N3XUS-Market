@@ -81,7 +81,7 @@ $year = date('Y');
     <div class="relative grid grid-cols-1 max-h-[calc(100dvh-2rem)] overflow-y-auto md:grid-cols-2">
         <button type="button" class="dialog-close absolute right-3 top-3 z-10 bg-void/70" data-dialog-close aria-label="Close preview"><?= icon('x', 'w-5 h-5') ?></button>
         <div class="flex items-center bg-deep">
-            <img data-qv-image src="" alt="" class="aspect-[4/3] w-full object-cover" width="800" height="600">
+            <img data-qv-image alt="" class="aspect-[4/3] w-full object-cover" width="800" height="600">
         </div>
         <div class="flex flex-col gap-3 p-6 sm:p-8">
             <p class="tech-label text-y2k-light" data-qv-category></p>

@@ -102,7 +102,9 @@ admin_start('Orders', 'orders.php', '<a href="' . e(url('admin/orders.php' . que
                             <p class="text-xs text-ink-faint"><?= e(format_date($o['created_at'], true)) ?> · <?= (int)$o['item_count'] ?> item<?= (int)$o['item_count'] === 1 ? '' : 's' ?></p>
                         </td>
                         <td data-label="Customer"><a class="hover:text-white" href="<?= e(url('admin/user.php?id=' . (int)$o['user_id'])) ?>"><?= e($o['first_name'] . ' ' . $o['last_name']) ?></a><p class="hidden text-xs text-ink-faint md:block"><?= e($o['email']) ?></p></td>
-                        <td data-label="Payment"><?= e(payment_label($o['payment_method'])) ?><p class="font-mono text-xs text-ink-faint"><?= e($o['payment_ref']) ?></p></td>
+                        <td data-label="Payment"><?= e(payment_label($o['payment_method'])) ?><p class="font-mono text-xs text-ink-faint"><?= e($o['payment_ref']) ?></p>
+                            <?php if ($o['receipt_path']): ?><span class="mt-1 inline-flex items-center gap-1 text-xs text-success"><?= icon('receipt', 'w-3.5 h-3.5') ?> Proof attached</span><?php endif; ?>
+                            <?php if ($o['amount_paid'] !== null && (float)$o['amount_paid'] < (float)$o['total']): ?><span class="mt-1 block text-xs font-medium text-danger">Sent <?= e(money($o['amount_paid'])) ?> (short)</span><?php endif; ?></td>
                         <td data-label="Total" class="num font-medium text-white"><?= e(money($o['total'])) ?></td>
                         <td data-label="Status"><span data-status-badge class="badge <?= ['pending' => 'badge-warning', 'paid' => 'badge-info', 'completed' => 'badge-success', 'cancelled' => 'badge-muted', 'refunded' => 'badge-danger'][$o['status']] ?>"><?= e(ucfirst($o['status'])) ?></span></td>
                         <td data-label="Actions">

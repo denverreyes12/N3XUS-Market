@@ -97,18 +97,9 @@ if (is_post()) {
 
     $savedFile = null;
     if (!$errors) {
-        $dir = APP_ROOT . '/storage/payment-receipts';
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0750, true);
-        }
-        if (!is_file($dir . '/.htaccess')) {
-            @file_put_contents($dir . '/.htaccess', "Require all denied\n", LOCK_EX);
-        }
-        $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime];
-        $name = bin2hex(random_bytes(20)) . '.' . $ext;
-        if (is_dir($dir) && move_uploaded_file($_FILES['payment_receipt']['tmp_name'], $dir . '/' . $name)) {
-            $savedFile = $dir . '/' . $name;
-            $receiptPath = 'storage/payment-receipts/' . $name;
+        $receiptPath = store_payment_receipt($_FILES['payment_receipt'], $mime);
+        if ($receiptPath) {
+            $savedFile = APP_ROOT . '/' . $receiptPath;
         } else {
             $errors['payment_receipt'] = 'We couldn\'t save your screenshot. Please try again.';
         }

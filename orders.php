@@ -9,6 +9,34 @@ require __DIR__ . '/includes/bootstrap.php';
 
 $user = require_login();
 $uid = (int)$user['id'];
+
+// Replace the payment screenshot (wrong image uploaded). Only while the order is pending,
+// only for the customer's own order. The old file is deleted after the new one is saved.
+if (is_post() && input('action') === 'replace_receipt') {
+    $no = strtoupper(input('order_no'));
+    csrf_verify('orders.php?no=' . urlencode($no));
+    $target = preg_match('/^[A-Z0-9]{1,5}-\d{4}-\d{6}$/', $no)
+        ? q("SELECT id, order_no, receipt_path FROM orders WHERE order_no = ? AND user_id = ? AND status = 'pending'", [$no, $uid])->fetch()
+        : null;
+    if (!$target) {
+        flash('error', 'You can only change the screenshot of an order that is still waiting for verification.');
+        redirect('orders.php');
+    }
+    [$uploadError, $mime] = check_image_upload($_FILES['payment_receipt'] ?? []);
+    if ($uploadError) {
+        flash('error', $uploadError);
+        redirect('orders.php?no=' . urlencode($target['order_no']));
+    }
+    $newPath = store_payment_receipt($_FILES['payment_receipt'], $mime);
+    if (!$newPath) {
+        flash('error', 'We couldn\'t save your screenshot. Please try again.');
+        redirect('orders.php?no=' . urlencode($target['order_no']));
+    }
+    q('UPDATE orders SET receipt_path = ? WHERE id = ?', [$newPath, $target['id']]);
+    delete_payment_receipt($target['receipt_path']);
+    flash('success', 'Screenshot updated. Our team will check the new one.');
+    redirect('orders.php?no=' . urlencode($target['order_no']));
+}
 $accountTab = 'orders';
 $methods = payment_methods();
 $orderNo = strtoupper(input('no'));
@@ -103,6 +131,22 @@ require __DIR__ . '/includes/header.php';
                         <div><dt class="text-ink-faint">Reference</dt><dd class="mt-0.5 break-all font-mono text-white"><?= e($order['payment_ref']) ?></dd></div>
                         <div><dt class="text-ink-faint">Total</dt><dd class="mt-0.5 font-semibold text-white"><?= e(money($order['total'])) ?></dd></div>
                     </dl>
+                    <?php if ($order['status'] === 'pending'): ?>
+                        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white/[0.03] p-4 text-sm">
+                            <p class="flex items-center gap-2 text-ink-dim">
+                                <?= icon($order['receipt_path'] ? 'check' : 'info', 'w-4 h-4 shrink-0 ' . ($order['receipt_path'] ? 'text-success' : 'text-warning')) ?>
+                                <?= $order['receipt_path'] ? 'Payment screenshot received.' : 'No payment screenshot on file yet.' ?>
+                            </p>
+                            <form method="post" enctype="multipart/form-data" class="flex flex-wrap items-center gap-2">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="action" value="replace_receipt">
+                                <input type="hidden" name="order_no" value="<?= e($order['order_no']) ?>">
+                                <label class="sr-only" for="replace-receipt">Payment screenshot</label>
+                                <input id="replace-receipt" type="file" name="payment_receipt" accept="image/jpeg,image/png,image/webp" required class="max-w-[220px] text-xs text-ink-dim file:mr-2 file:rounded-lg file:border-0 file:bg-y2k-blue/15 file:px-3 file:py-1.5 file:text-y2k-light">
+                                <button type="submit" class="btn btn-secondary btn-sm"><?= icon('upload', 'w-4 h-4') ?> <?= $order['receipt_path'] ? 'Replace screenshot' : 'Upload screenshot' ?></button>
+                            </form>
+                        </div>
+                    <?php endif; ?>
                     <?php if ($order['admin_note']): ?>
                         <p class="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-ink-dim"><span class="text-ink-faint">Note from the store:</span> <?= e($order['admin_note']) ?></p>
                     <?php endif; ?>
