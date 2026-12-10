@@ -217,7 +217,9 @@ require __DIR__ . '/includes/header.php';
                                 <div class="mt-4 flex flex-wrap items-center gap-2">
                                     <span class="text-xs text-ink-faint">Was this review helpful?</span>
 
-                                    <?php if ($user): ?>
+                                    <?php if ($user && (int)$r['user_id'] === (int)$user['id']): ?>
+                                        <span class="text-xs text-ink-faint">Helpful: <?= (int)$voteSummary['helpful_count'] ?> · Not helpful: <?= (int)$voteSummary['not_helpful_count'] ?> (your review)</span>
+                                    <?php elseif ($user): ?>
                                         <?php foreach (['helpful' => 'Helpful', 'not_helpful' => 'Not Helpful'] as $voteValue => $voteLabel): ?>
                                             <form method="POST" action="<?= e(url('api/review-vote.php')) ?>" data-review-vote-form>
                                                 <?= csrf_field() ?>

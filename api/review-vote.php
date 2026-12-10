@@ -1,4 +1,3 @@
-
 <?php
 /**
  * POST api/review-vote.php
@@ -22,7 +21,7 @@ if ($errors) {
 }
 
 $review = q(
-    "SELECT r.id, p.slug
+    "SELECT r.id, r.user_id, p.slug
      FROM reviews r
      JOIN products p ON p.id = r.product_id
      WHERE r.id = ? AND r.status = 'visible'",
@@ -43,6 +42,9 @@ csrf_verify($back);
 
 if (!$review) {
     api_reply(false, 'This review is no longer available.', null, 404, $back);
+}
+if ((int)$review['user_id'] === (int)$user['id']) {
+    api_reply(false, 'You can\'t vote on your own review.', null, 403, $back);
 }
 
 q(

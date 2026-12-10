@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Admin-only payment receipt viewer.
