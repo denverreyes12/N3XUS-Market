@@ -4,7 +4,7 @@
 
 Final project of **Group 1 · BSIT 3-2 · Web Development**
 
-![N3XUS Market home page](docs/screenshots/desktop/01-home.png)
+![N3XUS Market home page](docs/screenshots/desktop/01-home.jpg)
 
 ## The team
 
@@ -148,36 +148,38 @@ Full-page captures on desktop (1440 px) and phone (375 px). Files are in `docs/s
 
 | Page | Desktop | Mobile |
 |---|---|---|
-| Home | [view](docs/screenshots/desktop/01-home.png) | [view](docs/screenshots/mobile/01-home.png) |
-| Products | [view](docs/screenshots/desktop/02-products.png) | [view](docs/screenshots/mobile/02-products.png) |
-| Product details | [view](docs/screenshots/desktop/03-product-details.png) | [view](docs/screenshots/mobile/03-product-details.png) |
-| About / Meet the Team | [view](docs/screenshots/desktop/04-about-team.png) | [view](docs/screenshots/mobile/04-about-team.png) |
-| FAQ | [view](docs/screenshots/desktop/05-faq.png) | [view](docs/screenshots/mobile/05-faq.png) |
-| License | [view](docs/screenshots/desktop/06-license.png) | [view](docs/screenshots/mobile/06-license.png) |
-| Contact support | [view](docs/screenshots/desktop/07-contact.png) | [view](docs/screenshots/mobile/07-contact.png) |
-| Log in | [view](docs/screenshots/desktop/08-login.png) | [view](docs/screenshots/mobile/08-login.png) |
-| Register | [view](docs/screenshots/desktop/09-register.png) | [view](docs/screenshots/mobile/09-register.png) |
-| Cart | [view](docs/screenshots/desktop/10-cart.png) | [view](docs/screenshots/mobile/10-cart.png) |
-| Checkout | [view](docs/screenshots/desktop/11-checkout.png) | [view](docs/screenshots/mobile/11-checkout.png) |
-| My Orders | [view](docs/screenshots/desktop/12-my-orders.png) | [view](docs/screenshots/mobile/12-my-orders.png) |
-| Order details | [view](docs/screenshots/desktop/13-order-details.png) | [view](docs/screenshots/mobile/13-order-details.png) |
-| My Account | [view](docs/screenshots/desktop/14-account.png) | [view](docs/screenshots/mobile/14-account.png) |
+| Home | [view](docs/screenshots/desktop/01-home.jpg) | [view](docs/screenshots/mobile/01-home.jpg) |
+| Products | [view](docs/screenshots/desktop/02-products.jpg) | [view](docs/screenshots/mobile/02-products.jpg) |
+| Product details | [view](docs/screenshots/desktop/03-product-details.jpg) | [view](docs/screenshots/mobile/03-product-details.jpg) |
+| About / Meet the Team | [view](docs/screenshots/desktop/04-about-team.jpg) | [view](docs/screenshots/mobile/04-about-team.jpg) |
+| FAQ | [view](docs/screenshots/desktop/05-faq.jpg) | [view](docs/screenshots/mobile/05-faq.jpg) |
+| License | [view](docs/screenshots/desktop/06-license.jpg) | [view](docs/screenshots/mobile/06-license.jpg) |
+| Contact support | [view](docs/screenshots/desktop/07-contact.jpg) | [view](docs/screenshots/mobile/07-contact.jpg) |
+| Log in | [view](docs/screenshots/desktop/08-login.jpg) | [view](docs/screenshots/mobile/08-login.jpg) |
+| Register | [view](docs/screenshots/desktop/09-register.jpg) | [view](docs/screenshots/mobile/09-register.jpg) |
+| Cart | [view](docs/screenshots/desktop/10-cart.jpg) | [view](docs/screenshots/mobile/10-cart.jpg) |
+| Checkout | [view](docs/screenshots/desktop/11-checkout.jpg) | [view](docs/screenshots/mobile/11-checkout.jpg) |
+| My Orders | [view](docs/screenshots/desktop/12-my-orders.jpg) | [view](docs/screenshots/mobile/12-my-orders.jpg) |
+| Order details | [view](docs/screenshots/desktop/13-order-details.jpg) | [view](docs/screenshots/mobile/13-order-details.jpg) |
+| My Account | [view](docs/screenshots/desktop/14-account.jpg) | [view](docs/screenshots/mobile/14-account.jpg) |
+| Order receipt | [view](docs/screenshots/desktop/15-receipt.jpg) | [view](docs/screenshots/mobile/15-receipt.jpg) |
 
 **Admin panel**
 
 | Page | Desktop | Mobile |
 |---|---|---|
-| Dashboard | [view](docs/screenshots/desktop/20-admin-dashboard.png) | [view](docs/screenshots/mobile/20-admin-dashboard.png) |
-| Products | [view](docs/screenshots/desktop/21-admin-products.png) | [view](docs/screenshots/mobile/21-admin-products.png) |
-| Edit product | [view](docs/screenshots/desktop/22-admin-product-edit.png) | [view](docs/screenshots/mobile/22-admin-product-edit.png) |
-| Orders | [view](docs/screenshots/desktop/23-admin-orders.png) | [view](docs/screenshots/mobile/23-admin-orders.png) |
-| Order details | [view](docs/screenshots/desktop/24-admin-order-details.png) | [view](docs/screenshots/mobile/24-admin-order-details.png) |
-| Customers | [view](docs/screenshots/desktop/25-admin-customers.png) | [view](docs/screenshots/mobile/25-admin-customers.png) |
-| Inquiries | [view](docs/screenshots/desktop/26-admin-inquiries.png) | [view](docs/screenshots/mobile/26-admin-inquiries.png) |
-| Reviews | [view](docs/screenshots/desktop/27-admin-reviews.png) | [view](docs/screenshots/mobile/27-admin-reviews.png) |
-| Team editor | [view](docs/screenshots/desktop/28-admin-team.png) | [view](docs/screenshots/mobile/28-admin-team.png) |
-| Activity log | [view](docs/screenshots/desktop/29-admin-activity.png) | [view](docs/screenshots/mobile/29-admin-activity.png) |
-| Settings | [view](docs/screenshots/desktop/30-admin-settings.png) | [view](docs/screenshots/mobile/30-admin-settings.png) |
+| Dashboard | [view](docs/screenshots/desktop/20-admin-dashboard.jpg) | [view](docs/screenshots/mobile/20-admin-dashboard.jpg) |
+| Products | [view](docs/screenshots/desktop/21-admin-products.jpg) | [view](docs/screenshots/mobile/21-admin-products.jpg) |
+| Edit product | [view](docs/screenshots/desktop/22-admin-product-edit.jpg) | [view](docs/screenshots/mobile/22-admin-product-edit.jpg) |
+| Orders | [view](docs/screenshots/desktop/23-admin-orders.jpg) | [view](docs/screenshots/mobile/23-admin-orders.jpg) |
+| Order details | [view](docs/screenshots/desktop/24-admin-order-details.jpg) | [view](docs/screenshots/mobile/24-admin-order-details.jpg) |
+| Customers | [view](docs/screenshots/desktop/25-admin-customers.jpg) | [view](docs/screenshots/mobile/25-admin-customers.jpg) |
+| Inquiries | [view](docs/screenshots/desktop/26-admin-inquiries.jpg) | [view](docs/screenshots/mobile/26-admin-inquiries.jpg) |
+| Reviews | [view](docs/screenshots/desktop/27-admin-reviews.jpg) | [view](docs/screenshots/mobile/27-admin-reviews.jpg) |
+| Team editor | [view](docs/screenshots/desktop/28-admin-team.jpg) | [view](docs/screenshots/mobile/28-admin-team.jpg) |
+| Activity log | [view](docs/screenshots/desktop/29-admin-activity.jpg) | [view](docs/screenshots/mobile/29-admin-activity.jpg) |
+| Settings | [view](docs/screenshots/desktop/30-admin-settings.jpg) | [view](docs/screenshots/mobile/30-admin-settings.jpg) |
+| Reports | [view](docs/screenshots/desktop/31-admin-reports.jpg) | [view](docs/screenshots/mobile/31-admin-reports.jpg) |
 
 ---
 
