@@ -30,6 +30,7 @@ function admin_nav(): array
         'team.php'       => ['user', 'Team', null],
         'activity.php'   => ['activity', 'Activity log', null],
         'settings.php'   => ['settings', 'Settings', null],
+        'account.php'    => ['key', 'My account', null],
     ];
 }
 
@@ -69,6 +70,11 @@ function admin_start(string $title, string $active, string $actionsHtml = ''): v
     <div class="flex min-w-0 flex-col">
         <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-void/85 px-4 backdrop-blur sm:px-6">
             <button type="button" class="btn btn-ghost btn-icon lg:hidden" data-admin-menu aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open admin menu"><?= icon('menu', 'w-5 h-5') ?></button>
+            <?php
+            $adminParents = ['order.php' => 'orders.php', 'receipt.php' => 'orders.php', 'product-edit.php' => 'products.php', 'user.php' => 'users.php'];
+            if (current_page() !== 'index.php'): ?>
+                <a href="<?= e(url('admin/' . ($adminParents[current_page()] ?? 'index.php'))) ?>" class="back-btn" data-back><?= icon('arrow-left', 'w-4 h-4') ?> <span class="hidden sm:inline">Back</span></a>
+            <?php endif; ?>
             <h1 class="min-w-0 flex-1 truncate text-lg font-semibold text-white"><?= e($title) ?></h1>
             <div class="flex items-center gap-2"><?= $actionsHtml ?></div>
             <?php $toggleClass = 'btn btn-ghost btn-icon'; require APP_ROOT . '/includes/partials/theme-toggle.php'; ?>

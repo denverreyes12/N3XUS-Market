@@ -182,6 +182,37 @@ function user_owns_product(int $userId, int $productId): bool
                    [$userId, $productId])->fetchColumn();
 }
 
+/**
+ * A customer may rate a pack once they own it AND have downloaded it at least once
+ * (or an admin already marked the order completed).
+ */
+function user_can_review(int $userId, int $productId): bool
+{
+    return (bool)q("SELECT 1 FROM orders o JOIN order_items oi ON oi.order_id = o.id
+                    WHERE o.user_id = ? AND oi.product_id = ?
+                      AND (o.status = 'completed' OR (o.status = 'paid' AND oi.downloaded_at IS NOT NULL))
+                    LIMIT 1", [$userId, $productId])->fetchColumn();
+}
+
+/**
+ * Marks the customer's PAID orders as COMPLETED when every item in them has been
+ * downloaded and rated by that customer. Returns the order numbers that changed.
+ */
+function complete_finished_orders(int $userId): array
+{
+    $orders = q("SELECT o.id, o.order_no FROM orders o
+                 WHERE o.user_id = ? AND o.status = 'paid'
+                   AND NOT EXISTS (
+                       SELECT 1 FROM order_items oi
+                       LEFT JOIN reviews r ON r.product_id = oi.product_id AND r.user_id = o.user_id
+                       WHERE oi.order_id = o.id AND (oi.downloaded_at IS NULL OR r.id IS NULL)
+                   )", [$userId])->fetchAll();
+    foreach ($orders as $o) {
+        q("UPDATE orders SET status = 'completed' WHERE id = ? AND status = 'paid'", [$o['id']]);
+    }
+    return array_column($orders, 'order_no');
+}
+
 /** Product ids the user owns (paid/completed) or has a pending order for. */
 function user_product_states(int $userId): array
 {

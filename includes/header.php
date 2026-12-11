@@ -53,11 +53,13 @@ if ($here === 'product.php') {
                     </summary>
                     <div class="dropdown z-drawer">
                         <p class="truncate px-3 pb-2 pt-1.5 text-xs text-ink-faint">Signed in as <?= e($navUser['email']) ?></p>
-                        <a href="<?= e(url('account.php')) ?>"><?= icon('user', 'w-4 h-4') ?> My account</a>
-                        <a href="<?= e(url('orders.php')) ?>"><?= icon('package', 'w-4 h-4') ?> My orders &amp; downloads</a>
-                        <a href="<?= e(url('account.php?tab=wishlist')) ?>"><?= icon('heart', 'w-4 h-4') ?> Wishlist</a>
                         <?php if ($navUser['role'] === 'admin'): ?>
                             <a href="<?= e(url('admin/index.php')) ?>"><?= icon('shield', 'w-4 h-4') ?> Admin panel</a>
+                            <a href="<?= e(url('admin/account.php')) ?>"><?= icon('key', 'w-4 h-4') ?> My account &amp; password</a>
+                        <?php else: ?>
+                            <a href="<?= e(url('account.php')) ?>"><?= icon('user', 'w-4 h-4') ?> My account</a>
+                            <a href="<?= e(url('orders.php')) ?>"><?= icon('package', 'w-4 h-4') ?> My orders &amp; downloads</a>
+                            <a href="<?= e(url('account.php?tab=wishlist')) ?>"><?= icon('heart', 'w-4 h-4') ?> Wishlist</a>
                         <?php endif; ?>
                         <div class="divider my-1.5"></div>
                         <form method="post" action="<?= e(url('logout.php')) ?>">
@@ -73,11 +75,13 @@ if ($here === 'product.php') {
                 </a>
             <?php endif; ?>
 
+            <?php if (!is_admin()): /* admins can't order, so no cart for them */ ?>
             <a href="<?= e(url('cart.php')) ?>" class="nav-action" data-cart-open aria-label="Cart, <?= $navCartCount ?> item<?= $navCartCount === 1 ? '' : 's' ?>">
                 <?= icon('cart', 'w-[18px] h-[18px]') ?>
                 <span class="hidden text-sm md:inline lg:hidden xl:inline">Cart</span>
                 <span class="cart-badge" data-cart-count<?= $navCartCount ? '' : ' hidden' ?>><?= $navCartCount ?></span>
             </a>
+            <?php endif; ?>
 
             <button type="button" class="nav-action lg:hidden" data-dialog-open="mobile-menu" aria-label="Open menu" aria-haspopup="dialog">
                 <?= icon('menu', 'w-5 h-5') ?>
@@ -85,6 +89,17 @@ if ($here === 'product.php') {
         </div>
     </nav>
 </header>
+
+<?php
+// Back button on every page except the homepage. JS goes back in history when the visitor
+// came from this site; otherwise (or without JS) the link opens a sensible parent page.
+$backParents = ['product.php' => 'products.php', 'orders.php' => input('no') !== '' ? 'orders.php' : 'account.php',
+                'checkout.php' => 'cart.php', 'reset-password.php' => 'forgot-password.php', 'forgot-password.php' => 'login.php'];
+if (current_page() !== 'index.php'): ?>
+<div class="back-bar container-site">
+    <a href="<?= e(url($backParents[current_page()] ?? 'index.php')) ?>" class="back-btn" data-back><?= icon('arrow-left', 'w-4 h-4') ?> Back</a>
+</div>
+<?php endif; ?>
 
 <dialog id="mobile-menu" class="mobile-menu" aria-label="Menu">
     <div class="container-site flex h-[var(--nav-h)] items-center justify-between">
@@ -97,10 +112,12 @@ if ($here === 'product.php') {
         <?php endforeach; ?>
         <a href="<?= e(url('faq.php')) ?>" class="mobile-link">FAQ <?= icon('chevron-right', 'w-5 h-5 text-ink-faint') ?></a>
         <?php if ($navUser): ?>
-            <a href="<?= e(url('account.php')) ?>" class="mobile-link">My account <?= icon('chevron-right', 'w-5 h-5 text-ink-faint') ?></a>
-            <a href="<?= e(url('orders.php')) ?>" class="mobile-link">My orders <?= icon('chevron-right', 'w-5 h-5 text-ink-faint') ?></a>
             <?php if ($navUser['role'] === 'admin'): ?>
                 <a href="<?= e(url('admin/index.php')) ?>" class="mobile-link">Admin panel <?= icon('chevron-right', 'w-5 h-5 text-ink-faint') ?></a>
+                <a href="<?= e(url('admin/account.php')) ?>" class="mobile-link">My account &amp; password <?= icon('chevron-right', 'w-5 h-5 text-ink-faint') ?></a>
+            <?php else: ?>
+                <a href="<?= e(url('account.php')) ?>" class="mobile-link">My account <?= icon('chevron-right', 'w-5 h-5 text-ink-faint') ?></a>
+                <a href="<?= e(url('orders.php')) ?>" class="mobile-link">My orders <?= icon('chevron-right', 'w-5 h-5 text-ink-faint') ?></a>
             <?php endif; ?>
             <form method="post" action="<?= e(url('logout.php')) ?>" class="mt-6">
                 <?= csrf_field() ?>

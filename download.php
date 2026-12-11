@@ -40,6 +40,10 @@ if (!$baseDir || !$file || !str_starts_with($file, $baseDir . DIRECTORY_SEPARATO
 }
 
 q('UPDATE products SET downloads_count = downloads_count + 1 WHERE id = ?', [$row['product_id']]);
+// First download of this item unlocks rating it; an order whose items are all
+// downloaded and rated becomes "completed".
+q('UPDATE order_items SET downloaded_at = NOW() WHERE id = ? AND downloaded_at IS NULL', [$row['id']]);
+complete_finished_orders((int)$user['id']);
 
 $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION)) ?: 'zip';
 $downloadName = preg_replace('/[^a-z0-9-]/', '', $row['slug']) . '.' . preg_replace('/[^a-z0-9]/', '', $ext);

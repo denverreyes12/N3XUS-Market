@@ -170,6 +170,7 @@ CREATE TABLE order_items (
   product_id    INT UNSIGNED NOT NULL,
   product_name  VARCHAR(120) NOT NULL,
   unit_price    DECIMAL(10,2) NOT NULL,
+  downloaded_at DATETIME NULL DEFAULT NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_order_items_order_product (order_id, product_id),
   KEY idx_order_items_product (product_id),

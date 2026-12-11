@@ -33,6 +33,9 @@ function cart_add(int $productId): array
         return [false, 'That product is no longer available.'];
     }
     $user = current_user();
+    if ($user && $user['role'] === 'admin') {
+        return [false, 'Admin accounts can\'t place orders. Log in with a customer account to buy.'];
+    }
     if ($user) {
         if (user_owns_product((int)$user['id'], $productId)) {
             return [false, 'You already own ' . $product['name'] . '. Find it in My Orders.'];
@@ -141,6 +144,10 @@ function cart_public_data(): array
 function cart_merge_session_into_db(int $userId): void
 {
     $ids = array_map('intval', array_keys($_SESSION['cart'] ?? []));
+    $role = (string)q('SELECT role FROM users WHERE id = ?', [$userId])->fetchColumn();
+    if ($role === 'admin') {
+        $ids = []; // admins never get a cart
+    }
     foreach ($ids as $pid) {
         if (find_product_by_id($pid) && !user_owns_product($userId, $pid)) {
             q('INSERT IGNORE INTO cart_items (user_id, product_id) VALUES (?, ?)', [$userId, $pid]);

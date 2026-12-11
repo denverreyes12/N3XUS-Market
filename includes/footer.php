@@ -92,7 +92,7 @@ $year = date('Y');
             <ul class="space-y-1.5 text-sm text-ink-dim" data-qv-included></ul>
             <p class="text-[0.8125rem] text-ink-faint" data-qv-software></p>
             <div class="mt-auto flex flex-col gap-2 pt-3 sm:flex-row">
-                <button type="button" class="btn btn-primary flex-1" data-qv-add><?= icon('cart', 'w-4 h-4') ?> <span data-btn-label>Add to cart</span></button>
+                <button type="button" class="btn btn-primary flex-1" data-qv-add<?= is_admin() ? ' data-admin-hide hidden' : '' ?>><?= icon('cart', 'w-4 h-4') ?> <span data-btn-label>Add to cart</span></button>
                 <a href="<?= e(url('orders.php')) ?>" class="btn btn-primary flex-1" data-qv-state hidden></a>
                 <a href="<?= e(url('products.php')) ?>" class="btn btn-secondary flex-1" data-qv-link>Full details</a>
             </div>

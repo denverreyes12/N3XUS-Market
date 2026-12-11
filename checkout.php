@@ -15,6 +15,10 @@
 require __DIR__ . '/includes/bootstrap.php';
 
 $user = require_login();
+if ($user['role'] === 'admin') {
+    flash('error', 'Admin accounts can\'t place orders. Log in with a customer account to buy.');
+    redirect('admin/index.php');
+}
 $uid = (int)$user['id'];
 $methods = payment_methods();
 $accounts = payment_accounts();

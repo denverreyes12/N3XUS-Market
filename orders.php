@@ -8,6 +8,9 @@
 require __DIR__ . '/includes/bootstrap.php';
 
 $user = require_login();
+if ($user['role'] === 'admin') {
+    redirect('admin/orders.php'); // admins don't buy; customer orders are managed in the admin panel
+}
 $uid = (int)$user['id'];
 
 // Replace the payment screenshot (wrong image uploaded). Only while the order is pending,
@@ -56,6 +59,15 @@ if ($orderNo !== '') {
     $items = q('SELECT oi.*, p.slug, p.image, p.file_path, p.file_size, p.status AS product_status, c.slug AS category_slug
                 FROM order_items oi JOIN products p ON p.id = oi.product_id JOIN categories c ON c.id = p.category_id
                 WHERE oi.order_id = ? ORDER BY oi.id', [$order['id']])->fetchAll();
+    // This customer's existing ratings for the products in this order.
+    $myReviews = [];
+    if ($items) {
+        $pids = array_map('intval', array_column($items, 'product_id'));
+        $marks = implode(',', array_fill(0, count($pids), '?'));
+        foreach (q("SELECT product_id, rating, comment, status FROM reviews WHERE user_id = ? AND product_id IN ($marks)", array_merge([$uid], $pids))->fetchAll() as $rv) {
+            $myReviews[(int)$rv['product_id']] = $rv;
+        }
+    }
 } else {
     $statusFilter = in_array(input('status'), ['pending', 'paid', 'completed', 'cancelled', 'refunded'], true) ? input('status') : '';
     $where = 'o.user_id = ?' . ($statusFilter ? ' AND o.status = ?' : '');
@@ -147,6 +159,12 @@ require __DIR__ . '/includes/header.php';
                             </form>
                         </div>
                     <?php endif; ?>
+                    <?php if ($order['status'] === 'paid'): ?>
+                        <p class="mt-5 flex items-start gap-2 rounded-xl border border-y2k-light/25 bg-y2k-light/5 p-4 text-sm text-ink-dim">
+                            <?= icon('star', 'w-4 h-4 mt-0.5 shrink-0 text-[#f5a623]') ?>
+                            <span>Download your files, then rate each pack below. When every item is downloaded and rated, this order is marked <strong class="text-white">Completed</strong>.</span>
+                        </p>
+                    <?php endif; ?>
                     <?php if ($order['admin_note']): ?>
                         <p class="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-ink-dim"><span class="text-ink-faint">Note from the store:</span> <?= e($order['admin_note']) ?></p>
                     <?php endif; ?>
@@ -166,11 +184,51 @@ require __DIR__ . '/includes/header.php';
                                 <p class="mt-0.5 text-[0.8125rem] text-ink-faint"><?= e(money($it['unit_price'])) ?><?= $it['file_size'] ? ' · ' . e(format_bytes((int)$it['file_size'])) : '' ?></p>
                             </div>
                             <?php if ($canDownload && $it['file_path']): ?>
-                                <a href="<?= e(url('download.php?item=' . (int)$it['id'])) ?>" class="btn btn-primary btn-sm" data-no-lock><?= icon('download', 'w-4 h-4') ?> Download</a>
+                                <a href="<?= e(url('download.php?item=' . (int)$it['id'])) ?>" class="btn btn-primary btn-sm" data-no-lock<?= $it['downloaded_at'] === null ? ' data-refresh-after-download' : '' ?>><?= icon('download', 'w-4 h-4') ?> Download</a>
                             <?php elseif ($canDownload): ?>
                                 <span class="text-[0.8125rem] text-ink-faint">File coming soon</span>
                             <?php elseif ($order['status'] === 'pending'): ?>
                                 <span class="inline-flex items-center gap-1.5 text-[0.8125rem] text-warning"><?= icon('lock', 'w-4 h-4') ?> Unlocks after verification</span>
+                            <?php endif; ?>
+
+                            <?php if ($canDownload):
+                                $pid = (int)$it['product_id'];
+                                $myReview = $myReviews[$pid] ?? null;
+                                $mayRate = $order['status'] === 'completed' || $it['downloaded_at'] !== null;
+                                $orderBack = 'orders.php?no=' . urlencode($order['order_no']);
+                            ?>
+                                <div class="w-full border-t border-white/10 pt-3">
+                                    <?php if (!$mayRate): ?>
+                                        <p class="flex items-center gap-2 text-[0.8125rem] text-ink-faint"><?= icon('star', 'w-4 h-4') ?> Download this pack to rate it.</p>
+                                    <?php else: ?>
+                                        <?php if ($myReview): ?>
+                                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-ink-dim">
+                                                <span>Your rating</span><?= star_rating((float)$myReview['rating']) ?>
+                                                <?php if ($myReview['status'] === 'hidden'): ?><span class="text-ink-faint">(hidden by a moderator)</span><?php endif; ?>
+                                            </div>
+                                            <?php if (trim($myReview['comment']) !== ''): ?>
+                                                <p class="mt-1.5 whitespace-pre-line break-words text-sm text-ink-dim"><?= e($myReview['comment']) ?></p>
+                                            <?php endif; ?>
+                                        <?php endif; ?>
+                                        <details class="rate-box mt-2"<?= $myReview ? '' : ' open' ?>>
+                                            <summary class="link text-[0.8125rem]"><?= $myReview ? 'Edit your rating' : 'Rate this pack' ?></summary>
+                                            <form method="post" action="<?= e(url('api/review.php')) ?>" class="mt-3 space-y-3" novalidate>
+                                                <?= csrf_field() ?>
+                                                <input type="hidden" name="product_id" value="<?= $pid ?>">
+                                                <input type="hidden" name="redirect" value="<?= e($orderBack) ?>">
+                                                <fieldset>
+                                                    <legend class="label">Your rating for <?= e($it['product_name']) ?></legend>
+                                                    <div class="mt-1"><?php $ratingId = 'rate-' . (int)$it['id']; $ratingValue = (int)($myReview['rating'] ?? 0); require __DIR__ . '/includes/partials/rating-input.php'; ?></div>
+                                                </fieldset>
+                                                <div class="field">
+                                                    <label class="label" for="comment-<?= (int)$it['id'] ?>">Review <span class="font-normal text-ink-faint">(optional)</span></label>
+                                                    <textarea class="textarea" id="comment-<?= (int)$it['id'] ?>" name="comment" rows="3" maxlength="1000" placeholder="How did this pack work for you?"><?= e($myReview['comment'] ?? '') ?></textarea>
+                                                </div>
+                                                <button type="submit" class="btn btn-primary btn-sm"><?= icon('star', 'w-4 h-4') ?> <?= $myReview ? 'Update rating' : 'Submit rating' ?></button>
+                                            </form>
+                                        </details>
+                                    <?php endif; ?>
+                                </div>
                             <?php endif; ?>
                         </li>
                     <?php endforeach; ?>

@@ -35,7 +35,9 @@ $back = e($cardBack ?? safe_internal_path(substr($_SERVER['REQUEST_URI'] ?? '', 
             </span>
         </div>
         <div class="product-actions">
-            <?php if ($state === 'owned'): ?>
+            <?php if (is_admin()): ?>
+                <a href="<?= e(url('product.php?slug=' . urlencode($p['slug']))) ?>" class="btn btn-secondary btn-sm flex-1"><?= icon('eye', 'w-4 h-4') ?> View</a>
+            <?php elseif ($state === 'owned'): ?>
                 <a href="<?= e(url('orders.php')) ?>" class="btn btn-secondary btn-sm flex-1"><?= icon('download', 'w-4 h-4') ?> Owned</a>
             <?php else: ?>
                 <form method="post" action="<?= e(url('api/cart.php')) ?>" class="flex-1" data-cart-add>

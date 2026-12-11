@@ -5,6 +5,10 @@
  */
 require __DIR__ . '/includes/bootstrap.php';
 
+if (is_admin()) {
+    flash('info', 'Admin accounts can\'t place orders. Log in with a customer account to buy.');
+    redirect('admin/index.php');
+}
 $cart = cart_summary();
 $pageTitle = 'Your cart';
 $noIndex = true;

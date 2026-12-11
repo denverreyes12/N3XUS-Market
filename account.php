@@ -7,6 +7,9 @@
 require __DIR__ . '/includes/bootstrap.php';
 
 $user = require_login();
+if ($user['role'] === 'admin') {
+    redirect('admin/account.php'); // admins manage their name, email and password in the admin panel
+}
 $uid = (int)$user['id'];
 $tabs = ['profile', 'wishlist', 'inquiries', 'security'];
 $accountTab = in_array(input('tab'), $tabs, true) ? input('tab') : 'profile';

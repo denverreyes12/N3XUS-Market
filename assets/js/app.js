@@ -494,7 +494,7 @@
     $('[data-qv-link]', dlg).href = p.url;
     // Already bought (or waiting for payment check)? Show that instead of "Add to cart".
     const qvState = $('[data-qv-state]', dlg), qvBtn = $('[data-qv-add]', dlg);
-    qvBtn.hidden = !!p.state;
+    qvBtn.hidden = !!p.state || qvBtn.hasAttribute('data-admin-hide'); // admins can't buy
     qvState.hidden = !p.state;
     qvState.textContent = p.state === 'owned' ? 'Owned · Download' : p.state === 'pending' ? 'Payment being verified' : '';
     const qvLabel = $('[data-btn-label]', qvBtn); if (qvLabel) qvLabel.textContent = 'Add to cart';
@@ -631,6 +631,23 @@
     try { await navigator.clipboard.writeText(btn.dataset.copy); toast('Copied ' + btn.dataset.copy, 'success'); }
     catch (_) { toast('Copy failed. Select the number and copy it manually.', 'error'); }
   });
+
+  // Back button: return to the previous page of this site when there is one; otherwise the
+  // link's own href (a sensible parent page) is followed.
+  document.addEventListener('click', (e) => {
+    const back = e.target.closest('[data-back]');
+    if (!back || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    let ref = null;
+    try { ref = document.referrer ? new URL(document.referrer) : null; } catch (_) { ref = null; }
+    const sameSite = ref && ref.origin === window.location.origin;
+    const samePage = ref && ref.pathname + ref.search === window.location.pathname + window.location.search;
+    if (sameSite && !samePage && window.history.length > 1) { e.preventDefault(); window.history.back(); }
+  });
+
+  // First download of an item unlocks rating it: refresh the order page once the download has started.
+  $$('[data-refresh-after-download]').forEach((a) => a.addEventListener('click', () => {
+    setTimeout(() => window.location.reload(), 1800);
+  }));
 
   // Receipt drop zone: preview the chosen image, accept drag & drop
   $$('[data-dropzone]').forEach((zone) => {

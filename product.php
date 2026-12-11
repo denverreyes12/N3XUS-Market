@@ -25,6 +25,8 @@ $reviewVoteSummaries = review_vote_summaries(
     $user ? (int)$user['id'] : null
 );
 $myReview = $user ? q('SELECT * FROM reviews WHERE product_id = ? AND user_id = ?', [$pid, $user['id']])->fetch() : null;
+$isAdmin = $user && $user['role'] === 'admin';
+$canReview = $user && !$isAdmin && $state === 'owned' && user_can_review((int)$user['id'], $pid);
 $distribution = array_fill(1, 5, 0);
 foreach ($reviews as $r) {
     $distribution[(int)$r['rating']]++;
@@ -80,7 +82,9 @@ require __DIR__ . '/includes/header.php';
             <p class="leading-relaxed text-ink-dim"><?= e($product['short_desc']) ?></p>
 
             <div class="flex flex-col gap-3 sm:flex-row">
-                <?php if ($state === 'owned'): ?>
+                <?php if ($isAdmin): ?>
+                    <a href="<?= e(url('admin/product-edit.php?id=' . $pid)) ?>" class="btn btn-secondary btn-lg flex-1"><?= icon('edit', 'w-5 h-5') ?> Edit in admin panel</a>
+                <?php elseif ($state === 'owned'): ?>
                     <a href="<?= e(url('orders.php')) ?>" class="btn btn-primary btn-lg flex-1"><?= icon('download', 'w-5 h-5') ?> You own this · Download</a>
                 <?php elseif ($state === 'pending'): ?>
                     <a href="<?= e(url('orders.php')) ?>" class="btn btn-secondary btn-lg flex-1"><?= icon('clock', 'w-5 h-5') ?> Payment being verified</a>
@@ -103,6 +107,9 @@ require __DIR__ . '/includes/header.php';
                     <button type="submit" class="btn btn-secondary btn-lg wish-btn w-full" aria-pressed="<?= $inWish ? 'true' : 'false' ?>" aria-label="<?= $inWish ? 'Remove from' : 'Save to' ?> wishlist"><?= icon('heart', 'w-5 h-5') ?> <span data-btn-label><?= $inWish ? 'Saved' : 'Save' ?></span></button>
                 </form>
             </div>
+            <?php if ($isAdmin): ?>
+                <p class="alert alert-info"><?= icon('info', 'w-5 h-5 shrink-0') ?><span>You're signed in as an administrator. Admin accounts can't buy or review products; use a customer account to test buying.</span></p>
+            <?php endif; ?>
             <?php if ($state === 'pending'): ?>
                 <p class="alert alert-warning"><?= icon('info', 'w-5 h-5 shrink-0') ?><span>You already ordered this pack. Downloads unlock as soon as an admin verifies your payment.</span></p>
             <?php endif; ?>
@@ -152,7 +159,7 @@ require __DIR__ . '/includes/header.php';
                     </ul>
                 </div>
 
-                <?php if ($state === 'owned'): ?>
+                <?php if ($canReview): ?>
                     <form method="post" action="<?= e(url('api/review.php')) ?>" class="panel panel-pad space-y-4" data-review-form novalidate>
                         <?= csrf_field() ?>
                         <input type="hidden" name="product_id" value="<?= $pid ?>">
@@ -160,23 +167,22 @@ require __DIR__ . '/includes/header.php';
                         <p class="alert alert-error" data-review-errors role="alert" hidden></p>
                         <fieldset>
                             <legend class="label">Your rating</legend>
-                            <div class="rating-input mt-1 flex flex-row-reverse justify-end gap-1">
-                                <?php for ($s = 5; $s >= 1; $s--): ?>
-                                    <input type="radio" class="peer sr-only" id="rate-<?= $s ?>" name="rating" value="<?= $s ?>"<?= (int)($myReview['rating'] ?? 5) === $s ? ' checked' : '' ?> required>
-                                    <label for="rate-<?= $s ?>" class="cursor-pointer" title="<?= $s ?> star<?= $s === 1 ? '' : 's' ?>"><?= icon('star', 'w-7 h-7') ?><span class="sr-only"><?= $s ?> star<?= $s === 1 ? '' : 's' ?></span></label>
-                                <?php endfor; ?>
-                            </div>
+                            <div class="mt-1"><?php $ratingId = 'rate'; $ratingValue = (int)($myReview['rating'] ?? 0); require __DIR__ . '/includes/partials/rating-input.php'; ?></div>
                         </fieldset>
                         <div class="field">
-                            <label class="label" for="review-comment">Your review</label>
-                            <textarea class="textarea" id="review-comment" name="comment" rows="4" minlength="10" maxlength="1000" required data-counter="review-count"><?= e($myReview['comment'] ?? '') ?></textarea>
+                            <label class="label" for="review-comment">Your review <span class="font-normal text-ink-faint">(optional)</span></label>
+                            <textarea class="textarea" id="review-comment" name="comment" rows="4" maxlength="1000" data-counter="review-count" placeholder="What did you make with it? How easy was it to use?"><?= e($myReview['comment'] ?? '') ?></textarea>
                             <p class="help text-right" id="review-count"></p>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block"><?= $myReview ? 'Update review' : 'Post review' ?></button>
+                        <button type="submit" class="btn btn-primary btn-block"><?= $myReview ? 'Update rating' : 'Submit rating' ?></button>
                         <?php if ($myReview && $myReview['status'] === 'hidden'): ?>
                             <p class="help">Your review is currently hidden by a moderator.</p>
                         <?php endif; ?>
                     </form>
+                <?php elseif ($isAdmin): ?>
+                    <p class="text-sm text-ink-dim">Admin accounts can't review products.</p>
+                <?php elseif ($state === 'owned'): ?>
+                    <p class="panel panel-pad text-sm text-ink-dim"><?= icon('download', 'w-4 h-4 inline -mt-0.5') ?> Download this pack from <a class="link" href="<?= e(url('orders.php')) ?>">My Orders</a> first, then you can rate it here or on the order page.</p>
                 <?php elseif ($user): ?>
                     <p class="text-sm text-ink-dim">Only customers who bought this pack can review it.</p>
                 <?php else: ?>
@@ -205,7 +211,11 @@ require __DIR__ . '/includes/header.php';
                                     </div>
                                     <?= star_rating((float)$r['rating']) ?>
                                 </div>
-                                <p class="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-ink-dim"><?= e($r['comment']) ?></p>
+                                <?php if (trim($r['comment']) !== ''): ?>
+                                    <p class="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-ink-dim"><?= e($r['comment']) ?></p>
+                                <?php else: ?>
+                                    <p class="mt-3 text-sm italic text-ink-faint">Rated <?= (int)$r['rating'] ?> out of 5 stars without a written review.</p>
+                                <?php endif; ?>
                                 <?php
                                     $voteSummary = $reviewVoteSummaries[(int)$r['id']] ?? [
                                         'helpful_count' => 0,
